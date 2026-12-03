@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="dynamic_dashboard_builder.QueryBuilderDialog">
+        <Dialog title="'Tạo Query Mới'" size="'md'">
+            <div class="o_query_builder_dialog">
+                <div class="o_prop_group">
+                    <label>Tên Query</label>
+                    <input type="text" class="o_qb_name_input" t-att-value="state.name" t-on-change="onNameChange"/>
+                </div>
+                <div class="o_prop_group">
+                    <label>Chọn nguồn dữ liệu</label>
+                    <ModelSelector value="state.modelLabel" models="props.allowedModels" onModelSelected.bind="onModelSelected"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_qb_save" t-on-click="onSaveClick">Lưu Query</button>
+                <button class="btn btn-secondary" t-on-click="() => props.close()">Hủy</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

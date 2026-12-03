@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="dynamic_dashboard_builder.WidgetPalette">
+        <aside class="o_dashboard_palette">
+            <h3>Thêm Widget</h3>
+            <t t-foreach="widgetTypes" t-as="item" t-key="item.type">
+                <div class="o_palette_item" t-on-click="() => props.onAddWidget(item.type)">
+                    <i t-attf-class="fa {{item.icon}}"/>
+                    <span t-esc="item.label"/>
+                </div>
+            </t>
+        </aside>
+    </t>
+</templates>

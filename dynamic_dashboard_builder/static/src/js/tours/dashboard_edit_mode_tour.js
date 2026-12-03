@@ -1,0 +1,15 @@
+import { registry } from "@web/core/registry";
+
+registry.category("web_tour.tours").add("dynamic_dashboard_builder_edit_mode_tour", {
+    test: true,
+    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    steps: () => [
+        {
+            trigger: "button.o_dashboard_edit_toggle",
+            run: "click",
+        },
+        {
+            trigger: ".o_dashboard_palette",
+        },
+    ],
+});

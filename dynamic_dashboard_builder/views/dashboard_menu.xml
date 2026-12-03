@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dynamic_dashboard_builder" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">dynamic_dashboard_builder.action</field>
+    </record>
+
+    <!-- Ẩn app "Dashboard" chung: mỗi app nghiệp vụ (Sales, CRM, POS...) đã có mục
+         Dashboard riêng ở đầu menu, nên app này chỉ gây trùng lặp.
+         Chỉ ẩn MENU, action vẫn sống — toàn bộ tour và mọi link
+         /odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder vẫn chạy bình thường.
+         Giữ sequence=1 để nếu ai bật active lại thì nó về đúng đầu danh sách. -->
+    <menuitem id="menu_dynamic_dashboard_builder_root"
+              name="Dashboard"
+              action="action_dynamic_dashboard_builder"
+              active="False"
+              sequence="1"/>
+</odoo>

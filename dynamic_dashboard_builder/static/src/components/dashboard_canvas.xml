@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="dynamic_dashboard_builder.DashboardCanvas">
+        <div class="o_dashboard_canvas" t-ref="canvas">
+            <t t-foreach="props.widgets" t-as="widget" t-key="widget.id">
+                <DashboardWidget
+                    widget="widget"
+                    isEditMode="props.isEditMode"
+                    isSelected="widget.id === props.selectedWidgetId"
+                    onDelete="props.onDelete"
+                    onSelect="props.onSelect"
+                    onResize="props.onResize"
+                />
+            </t>
+        </div>
+    </t>
+</templates>

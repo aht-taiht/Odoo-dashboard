@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
+         Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
+    <record id="dashboard_crm_main" model="dynamic.dashboard.builder">
+        <field name="name">Dashboard CRM</field>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+
+    <!-- ===== Query ===== -->
+    <record id="query_crm_open_opportunities" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_So_Co_Hoi_Mo</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__id"/>
+        <field name="aggregator">count</field>
+    </record>
+
+    <record id="query_crm_expected_revenue" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Doanh_Thu_Ky_Vong</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_crm_prorated_revenue" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Du_Bao_Co_Trong_So</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__prorated_revenue"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_crm_unassigned" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Co_Hoi_Chua_Gan_Nguoi</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity'), ('user_id', '=', False)]</field>
+    </record>
+
+    <record id="query_crm_pipeline_by_stage" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Pipeline_Theo_Giai_Doan</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="crm.field_crm_lead__stage_id"/>
+    </record>
+
+    <record id="query_crm_by_source" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Co_Hoi_Theo_Nguon</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__id"/>
+        <field name="aggregator">count</field>
+        <field name="group_by_field_id" ref="crm.field_crm_lead__source_id"/>
+    </record>
+
+    <record id="query_crm_by_salesperson" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Doanh_Thu_Theo_NV</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="crm.field_crm_lead__user_id"/>
+    </record>
+
+    <record id="query_crm_top_opportunities" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Co_Hoi_Gia_Tri_Cao_Nhat</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <!-- Doanh thu dự kiến theo NGÀY trong năm nay. Nhóm theo date_deadline
+         (Ngày dự kiến chốt) chứ không phải create_date: câu hỏi là "dự kiến thu
+         được bao nhiêu vào ngày nào", không phải "cơ hội được tạo ngày nào".
+         Domain dùng biểu thức ngày động giống hệt thứ DomainSelector tự sinh —
+         relativedelta(month=1, day=1) đưa về 1/1 của năm hiện tại. -->
+    <record id="query_crm_expected_revenue_daily" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Doanh_Thu_Du_Kien_Theo_Ngay</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity'), ('date_deadline', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d')), ('date_deadline', '&lt;=', (context_today() + relativedelta(month=12, day=31)).strftime('%Y-%m-%d'))]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="crm.field_crm_lead__date_deadline"/>
+        <field name="group_by_granularity">day</field>
+    </record>
+
+    <record id="query_crm_recent" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_CRM_Co_Hoi_Moi_Nhat</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+    </record>
+
+    <!-- ===== Hàng 1: KPI ===== -->
+    <record id="widget_crm_kpi_open" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_open_opportunities"/>
+        <field name="type">kpi</field>
+        <field name="title">Số cơ hội đang mở</field>
+        <field name="icon">fa-handshake-o</field>
+        <field name="color">primary</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="widget_crm_kpi_expected" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_expected_revenue"/>
+        <field name="type">kpi</field>
+        <field name="title">Doanh thu kỳ vọng</field>
+        <field name="icon">fa-money</field>
+        <field name="color">jade</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="widget_crm_kpi_prorated" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_prorated_revenue"/>
+        <field name="type">kpi</field>
+        <field name="title">Dự báo có trọng số</field>
+        <field name="icon">fa-crosshairs</field>
+        <field name="color">indigo</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="widget_crm_alert_unassigned" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_unassigned"/>
+        <field name="type">alert</field>
+        <field name="title">Cơ hội chưa có người phụ trách</field>
+        <field name="icon">fa-user-times</field>
+        <field name="color">gold</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- ===== Hàng 2: Pipeline ===== -->
+    <record id="widget_crm_chart_pipeline" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_pipeline_by_stage"/>
+        <field name="type">chart</field>
+        <field name="chart_type">bar</field>
+        <field name="title">Pipeline theo giai đoạn</field>
+        <field name="icon">fa-filter</field>
+        <field name="color">primary</field>
+        <field name="grid_column">8</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="widget_crm_chart_source" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_by_source"/>
+        <field name="type">chart</field>
+        <field name="chart_type">pie</field>
+        <field name="title">Cơ hội theo nguồn</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="color">gold</field>
+        <field name="grid_column">4</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="widget_crm_chart_expected_daily" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_expected_revenue_daily"/>
+        <field name="type">chart</field>
+        <field name="chart_type">line</field>
+        <field name="cumulative" eval="True"/>
+        <field name="title">Doanh thu dự kiến cộng dồn theo ngày (năm nay)</field>
+        <field name="icon">fa-line-chart</field>
+        <field name="color">jade</field>
+        <field name="grid_column">12</field>
+        <field name="sequence">65</field>
+    </record>
+
+    <!-- ===== Hàng 3: Phân tích ===== -->
+    <record id="widget_crm_table_salesperson" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_by_salesperson"/>
+        <field name="type">table</field>
+        <field name="title">Doanh thu kỳ vọng theo nhân viên</field>
+        <field name="icon">fa-user</field>
+        <field name="color">jade</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="widget_crm_list_top" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_top_opportunities"/>
+        <field name="type">list</field>
+        <field name="title">Cơ hội giá trị cao nhất</field>
+        <field name="icon">fa-trophy</field>
+        <field name="color">plum</field>
+        <field name="limit">5</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">80</field>
+    </record>
+
+    <!-- ===== Hàng 4 ===== -->
+    <record id="widget_crm_activity_recent" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_crm_main"/>
+        <field name="query_id" ref="query_crm_recent"/>
+        <field name="type">activity</field>
+        <field name="title">Cơ hội mới nhất</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="color">indigo</field>
+        <field name="limit">10</field>
+        <field name="grid_column">12</field>
+        <field name="sequence">90</field>
+    </record>
+</odoo>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
+         Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
+    <record id="dashboard_stock_main" model="dynamic.dashboard.builder">
+        <field name="name">Dashboard Kho vận</field>
+        <field name="group_ids" eval="[(6, 0, [ref('stock.group_stock_user')])]"/>
+    </record>
+
+    <!-- ===== Query: tồn kho (stock.quant) ===== -->
+    <record id="query_stock_total_qty" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Tong_Ton_Kho</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="measure_field_id" ref="stock.field_stock_quant__quantity"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_stock_reserved_qty" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_So_Luong_Giu_Cho</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="measure_field_id" ref="stock.field_stock_quant__reserved_quantity"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_stock_out_of_stock" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_San_Pham_Het_Hang</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="domain">[('location_id.usage', '=', 'internal'), ('quantity', '&lt;=', 0)]</field>
+    </record>
+
+    <record id="query_stock_by_location" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Ton_Kho_Theo_Vi_Tri</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="measure_field_id" ref="stock.field_stock_quant__quantity"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="stock.field_stock_quant__location_id"/>
+    </record>
+
+    <record id="query_stock_by_product" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Ton_Kho_Theo_San_Pham</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="measure_field_id" ref="stock.field_stock_quant__quantity"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="stock.field_stock_quant__product_id"/>
+    </record>
+
+    <!-- ===== Query: vận hành giao nhận (stock.picking) ===== -->
+    <record id="query_stock_picking_ready" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Phieu_San_Sang</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain">[('state', '=', 'assigned')]</field>
+        <field name="measure_field_id" ref="stock.field_stock_picking__id"/>
+        <field name="aggregator">count</field>
+    </record>
+
+    <!-- Domain ngày động: DomainSelector của Odoo cũng sinh dạng này cho toán tử
+         ngày tương đối; JS Domain() tính context_today() lúc render widget. -->
+    <record id="query_stock_picking_late" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Phieu_Qua_Han</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain">[('state', 'not in', ['done', 'cancel']), ('scheduled_date', '&lt;', context_today().strftime('%Y-%m-%d'))]</field>
+    </record>
+
+    <record id="query_stock_picking_by_type" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Phieu_Theo_Loai</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain">[('state', 'not in', ['done', 'cancel'])]</field>
+        <field name="measure_field_id" ref="stock.field_stock_picking__id"/>
+        <field name="aggregator">count</field>
+        <field name="group_by_field_id" ref="stock.field_stock_picking__picking_type_id"/>
+    </record>
+
+    <record id="query_stock_picking_recent" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Stock_Phieu_Gan_Day</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain">[('state', 'not in', ['done', 'cancel'])]</field>
+    </record>
+
+    <!-- ===== Hàng 1: KPI ===== -->
+    <record id="widget_stock_kpi_total" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_total_qty"/>
+        <field name="type">kpi</field>
+        <field name="title">Tổng số lượng tồn kho</field>
+        <field name="icon">fa-cubes</field>
+        <field name="color">primary</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="widget_stock_kpi_reserved" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_reserved_qty"/>
+        <field name="type">kpi</field>
+        <field name="title">Số lượng đang giữ chỗ</field>
+        <field name="icon">fa-lock</field>
+        <field name="color">indigo</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="widget_stock_kpi_picking_ready" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_picking_ready"/>
+        <field name="type">kpi</field>
+        <field name="title">Phiếu sẵn sàng xử lý</field>
+        <field name="icon">fa-truck</field>
+        <field name="color">jade</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="widget_stock_alert_late" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_picking_late"/>
+        <field name="type">alert</field>
+        <field name="title">Phiếu giao nhận quá hạn</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="color">gold</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- ===== Hàng 2: Phân bố ===== -->
+    <record id="widget_stock_chart_location" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_by_location"/>
+        <field name="type">chart</field>
+        <field name="chart_type">bar</field>
+        <field name="title">Tồn kho theo vị trí</field>
+        <field name="icon">fa-map-marker</field>
+        <field name="color">primary</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="widget_stock_chart_picking_type" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_picking_by_type"/>
+        <field name="type">chart</field>
+        <field name="chart_type">pie</field>
+        <field name="title">Phiếu đang mở theo loại hoạt động</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="color">gold</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- ===== Hàng 3: Chi tiết ===== -->
+    <record id="widget_stock_table_product" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_by_product"/>
+        <field name="type">table</field>
+        <field name="title">Tồn kho theo sản phẩm</field>
+        <field name="icon">fa-table</field>
+        <field name="color">jade</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="widget_stock_activity_picking" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_stock_main"/>
+        <field name="query_id" ref="query_stock_picking_recent"/>
+        <field name="type">activity</field>
+        <field name="title">Phiếu giao nhận đang mở</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="color">plum</field>
+        <field name="limit">10</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">80</field>
+    </record>
+</odoo>

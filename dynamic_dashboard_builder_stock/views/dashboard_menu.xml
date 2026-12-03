@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dashboard_stock" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">dynamic_dashboard_builder.action</field>
+        <field name="context" eval="{'dashboard_id': ref('dashboard_stock_main')}"/>
+    </record>
+
+    <!-- Đẩy app Inventory lên đầu danh sách Apps (mặc định sequence=140). Bản ghi
+         này do module `stock` sở hữu, nên chạy `-u stock` riêng lẻ sẽ trả về 140;
+         phải `-u dynamic_dashboard_builder_stock` để áp lại. -->
+    <record id="stock.menu_stock_root" model="ir.ui.menu">
+        <field name="sequence">1</field>
+    </record>
+
+    <menuitem id="menu_dashboard_stock"
+              name="Dashboard"
+              parent="stock.menu_stock_root"
+              action="action_dashboard_stock"
+              sequence="-10"/>
+</odoo>

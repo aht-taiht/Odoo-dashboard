@@ -1,0 +1,522 @@
+.o_dynamic_dashboard_builder_action {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_dashboard_toolbar {
+    padding: 8px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+// Nhóm hành động dồn về mép phải (theo mockup: dãy nút icon rồi tới nút
+// "Chế độ sửa" ngoài cùng bên phải).
+.o_dashboard_actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.o_dashboard_action_btn {
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
+    padding: 4px 10px;
+    line-height: 1.2;
+
+    &:hover {
+        color: #C8102E;
+        border-color: #C8102E;
+        background: #fff;
+    }
+}
+
+.o_dashboard_toolbar_divider {
+    width: 1px;
+    height: 20px;
+    background: #e5e7eb;
+    margin: 0 4px;
+}
+
+.o_dashboard_main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.o_dashboard_palette {
+    width: 220px;
+    flex-shrink: 0;
+    border-right: 1px solid #e5e7eb;
+    padding: 12px;
+    overflow-y: auto;
+
+    h3 {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+}
+
+.o_palette_item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 12.5px;
+
+    &:hover {
+        background: #f3f4f6;
+    }
+}
+
+.o_dashboard_canvas {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+    align-content: start;
+}
+
+.o_property_panel {
+    width: 320px;
+    flex-shrink: 0;
+    border-left: 1px solid #e5e7eb;
+    padding: 12px;
+    overflow-y: auto;
+
+    h3 {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    // DomainSelector (Odoo core) đặt field/operator/value cạnh nhau bằng
+    // Bootstrap grid column (col-md-4/col-md-2/col) trong 1 hàng flex —
+    // ở breakpoint md (>=768px) chúng chia %, nhưng panel này chỉ rộng
+    // 320px nên breakpoint -md- không kích hoạt, cột rơi về flex-basis:0%
+    // mặc định của .col. flex-basis:0% khiến flex-wrap KHÔNG bao giờ tự
+    // xuống dòng (trình duyệt tính chỗ trống dựa trên basis 0%, không phải
+    // kích thước sau khi grow), nên 3 cột tràn ra ngoài panel thay vì xuống
+    // dòng — đây chính là nguyên nhân "input chồng chéo". Ép mỗi cột chiếm
+    // trọn 1 hàng để field/operator/value xếp chồng dọc thay vì tràn ngang.
+    .o_tree_editor_condition {
+        flex-wrap: wrap;
+
+        > div {
+            flex: 1 0 100%;
+            max-width: 100%;
+        }
+    }
+
+    .o_tree_editor_row {
+        flex-wrap: wrap;
+    }
+
+    // Mỗi điều kiện lọc giờ xếp dọc 3 dòng (field/toán tử/giá trị) nên rất
+    // dễ nhìn lẫn điều kiện này với điều kiện kế tiếp nếu không có ranh
+    // giới rõ. Đóng khung từng điều kiện — ".o_tree_editor_node" xuất hiện
+    // ở CẢ node gốc (có class d-flex flex-column, bọc toàn bộ cây điều
+    // kiện) LẪN từng điều kiện con (không có d-flex) — dùng :not(.d-flex)
+    // để chỉ nhắm đúng cấp điều kiện con, không đóng khung cả cây.
+    .o_tree_editor_node:not(.d-flex) {
+        border: 1px solid #e5e7eb;
+        border-left: 3px solid #C8102E;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        background: #fafafa;
+    }
+}
+
+.o_prop_group {
+    margin-bottom: 12px;
+
+    label {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin-bottom: 4px;
+    }
+}
+
+// width:100% CHỈ áp dụng cho input/select do chính property_panel render
+// (tiêu đề, target, refresh interval, granularity...) — không dùng selector
+// rộng ".o_prop_group input, select" vì nó tràn cả vào bên trong
+// DomainSelector/ModelFieldSelector/ModelSelector của Odoo core, ép mọi
+// input con của chúng cùng đòi 100% chiều rộng trong 1 hàng flex → chồng
+// chéo lên nhau ở panel hẹp. Đây chính là nguyên nhân bug "bộ lọc chồng chéo".
+.o_widget_title_input,
+.o_widget_target_input,
+.o_widget_content_input,
+.o_widget_refresh_interval_select,
+.o_groupby_granularity_select {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    font: inherit;
+}
+
+body.edit-mode .o_dashboard_widget,
+.o_dynamic_dashboard_builder_action.o_edit_mode .o_dashboard_widget {
+    cursor: pointer;
+}
+
+.o_widget_selected {
+    outline: 2px solid #C8102E;
+    outline-offset: 2px;
+}
+
+.o_widget_resize_h {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    cursor: ew-resize;
+    z-index: 5;
+}
+
+.o_color_picker {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.o_color_swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+
+    &_primary { background: #C8102E; }
+    &_gold { background: #B8860B; }
+    &_jade { background: #0F766E; }
+    &_indigo { background: #3730A3; }
+    &_plum { background: #831843; }
+}
+
+.o_icon_picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f9fafb;
+}
+
+.o_icon_swatch {
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #6b7280;
+    font-size: 14px;
+
+    &:hover {
+        color: #C8102E;
+        border-color: #C8102E;
+    }
+}
+
+.o_icon_primary { color: #C8102E; }
+.o_icon_gold { color: #B8860B; }
+.o_icon_jade { color: #0F766E; }
+.o_icon_indigo { color: #3730A3; }
+.o_icon_plum { color: #831843; }
+
+.o_widget_resize_v {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    cursor: se-resize;
+    background: linear-gradient(135deg, transparent 50%, #D97706 50%);
+    z-index: 5;
+}
+
+.o_dashboard_widget {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.o_dashboard_widget_header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 700;
+
+    h3 {
+        margin: 0;
+        font-size: 13px;
+        flex: 1;
+    }
+}
+
+.o_widget_drag_handle {
+    cursor: grab;
+    color: #6b7280;
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+.o_widget_delete {
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 2px 6px;
+
+    &:hover {
+        color: #dc2626;
+    }
+}
+
+.o_dashboard_widget_body {
+    font-size: 12px;
+}
+
+.o_chart_box {
+    position: relative;
+    height: 220px;
+
+    // Biểu đồ bấm được để xem danh sách bản ghi đứng sau con số.
+    canvas {
+        cursor: pointer;
+    }
+}
+
+.o_kpi_box {
+    .o_kpi_value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #C8102E;
+    }
+}
+
+.o_progress_box {
+    .o_progress_bar_track {
+        height: 10px;
+        border-radius: 5px;
+        background: #e5e7eb;
+        overflow: hidden;
+        margin-bottom: 6px;
+    }
+    .o_progress_bar_fill {
+        height: 100%;
+        background: #C8102E;
+        transition: width 0.3s ease;
+    }
+    .o_progress_label {
+        font-size: 12px;
+        color: #6b7280;
+    }
+}
+
+.o_table_box {
+    width: 100%;
+    border-collapse: collapse;
+
+    td {
+        padding: 4px 8px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+}
+
+.o_list_box {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .o_list_value {
+        font-weight: 600;
+    }
+}
+
+.o_activity_box {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        padding: 4px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+}
+
+.o_alert_box {
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+// Dòng/khối bấm được để đi tới bản ghi phía sau con số.
+.o_dashboard_clickable_row {
+    cursor: pointer;
+
+    &:hover {
+        background: #f9fafb;
+    }
+}
+
+.o_alert_box.o_dashboard_clickable_row:hover {
+    // Giữ nền vàng cảnh báo, chỉ đậm lên một chút khi rê chuột.
+    background: #fde68a;
+}
+
+.o_text_box {
+    white-space: pre-wrap;
+    color: #374151;
+}
+
+// ===== In / Xuất PDF =====
+// Cả hai nút đều đi qua window.print(); phần dưới quyết định bản in trông ra
+// sao. Không ẩn được các vùng chỉ dùng khi dựng dashboard thì bản in sẽ dính
+// cả thư viện widget và bảng thuộc tính — vô nghĩa với người nhận báo cáo.
+// Lỗi tải dữ liệu của MỘT widget — báo tại chỗ thay vì hộp thoại toàn trang.
+// Dùng biến Bootstrap 5.3 để tự đổi màu theo dark mode (data-bs-theme).
+.o_widget_error {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--bs-danger-text-emphasis);
+    background: var(--bs-danger-bg-subtle);
+    border: 1px solid var(--bs-danger-border-subtle);
+
+    .fa {
+        margin-top: 0.15rem;
+    }
+}
+
+@media print {
+    // Vùng chrome của Odoo và các control chỉ phục vụ việc sửa.
+    .o_main_navbar,
+    .o_control_panel,
+    .o_dashboard_toolbar,
+    .o_dashboard_palette,
+    .o_property_panel,
+    .o_widget_delete,
+    .o_widget_drag_handle,
+    .o_widget_resize_h,
+    .o_widget_resize_v {
+        display: none !important;
+    }
+
+    // Layout chạy bằng flex + overflow:hidden/auto để vừa 1 màn hình. Khi in
+    // phải mở khoá, nếu không chỉ ra được đúng phần nhìn thấy trên màn hình.
+    .o_dynamic_dashboard_builder_action,
+    .o_dashboard_main,
+    .o_dashboard_canvas {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .o_dashboard_canvas {
+        // Giữ lưới 12 cột để bố cục in giống trên màn hình.
+        display: grid !important;
+        padding: 0;
+    }
+
+    // Mặc định trình duyệt bỏ nền/màu khi in để tiết kiệm mực — với dashboard
+    // thì mất luôn màu biểu đồ và màu KPI, nên bắt buộc giữ lại.
+    .o_dashboard_canvas,
+    .o_dashboard_canvas * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    // Không để một widget bị cắt đôi qua 2 trang giấy.
+    .o_dashboard_widget {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+
+    // Viền chọn khi đang sửa không thuộc về bản in.
+    .o_widget_selected {
+        outline: none !important;
+    }
+}
+
+// ===== Điện thoại =====
+// Ngưỡng 767.98px trùng đúng ngưỡng SM của Odoo (thứ chi phối env.isSmall), để
+// CSS và JS không bao giờ bất đồng. Nếu lệch sẽ có một dải bề rộng mà thanh
+// điều hướng Odoo đã chuyển sang mobile còn dashboard vẫn bố cục desktop.
+//
+// Không có tầng riêng cho tablet: đo ở 900px thì mỗi cột được 61px, tức KPI
+// (span 3) rộng 208px, tròn (span 4) 281px, cột (span 8) 574px — đều đọc tốt.
+@media (max-width: 767.98px) {
+    .o_dashboard_canvas {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 12px;
+        gap: 10px;
+    }
+
+    // grid-column được sinh bằng INLINE style trong dashboard_widget.js, mà
+    // inline style thắng mọi selector đến từ stylesheet. Media query KHÔNG làm
+    // tăng độ ưu tiên, nó chỉ bật/tắt rule — nên !important ở đây là bắt buộc
+    // về mặt kỹ thuật, không phải viết ẩu.
+    .o_dashboard_widget {
+        grid-column: 1 / -1 !important;
+        // Chiều cao ai đó kéo tay ở bề rộng ~1100px không còn ý nghĩa ở ~350px.
+        // Giá trị trong DB vẫn nguyên, quay lại desktop là có lại.
+        height: auto !important;
+    }
+
+    .o_dashboard_widget.o_widget_compact {
+        grid-column: span 1 !important;
+    }
+
+    .o_kpi_box .o_kpi_value {
+        font-size: 22px;
+        // Thà xuống dòng còn hơn bị cắt. .o_dashboard_canvas có overflow-y:auto,
+        // mà theo spec CSS khi một trục khác `visible` thì trục kia cũng không
+        // thể là `visible` — nên số tràn ngang bị cắt âm thầm thành một con số
+        // KHÁC (1.234.567 hiện ra "1.234"), nguy hiểm hơn hẳn việc hiển thị xấu.
+        overflow-wrap: anywhere;
+    }
+}
+
+// Ô chọn "Cộng dồn" — nhãn nằm ngang cạnh checkbox thay vì xuống dòng như
+// các label khác trong .o_prop_group.
+.o_cumulative_toggle {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 400;
+    text-transform: none;
+    color: #374151;
+    cursor: pointer;
+    margin-bottom: 0;
+}

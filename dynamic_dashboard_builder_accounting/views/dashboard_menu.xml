@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dashboard_accounting" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">dynamic_dashboard_builder.action</field>
+        <field name="context" eval="{'dashboard_id': ref('dashboard_accounting_main')}"/>
+    </record>
+
+    <!-- Đẩy app Invoicing lên đầu danh sách Apps (mặc định sequence=55). Bản ghi
+         này do module `account` sở hữu, nên chạy `-u account` riêng lẻ sẽ trả về
+         55; phải `-u dynamic_dashboard_builder_accounting` để áp lại. -->
+    <record id="account.menu_finance" model="ir.ui.menu">
+        <field name="sequence">2</field>
+    </record>
+
+    <!-- Accounting đã có sẵn menu tên "Dashboard" (account.menu_board_journal_1,
+         chỉ hiện với nhóm account.group_account_basic). Đặt tên khác để user
+         thuộc nhóm đó không thấy hai mục trùng tên. -->
+    <menuitem id="menu_dashboard_accounting"
+              name="Dashboard tổng quan"
+              parent="account.menu_finance"
+              action="action_dashboard_accounting"
+              sequence="-10"/>
+</odoo>

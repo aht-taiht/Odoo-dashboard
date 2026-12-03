@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_dashboard" model="res.groups.privilege">
+        <field name="name">Dynamic Dashboard</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+    </record>
+
+    <record id="group_dashboard_editor" model="res.groups">
+        <field name="name">Dashboard Editor</field>
+        <field name="privilege_id" ref="res_groups_privilege_dashboard"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <!-- Cài xong là quản trị viên dựng được dashboard ngay. Thiếu dòng này thì
+             trên DB mới KHÔNG ai thấy nút "Chế độ sửa" (nút chỉ hiện cho editor). -->
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- DÙNG user.all_group_ids, KHÔNG DÙNG user.group_ids.
+         Odoo 19: `group_ids` chỉ là nhóm GÁN TRỰC TIẾP; `all_group_ids` mới là
+         bao đóng bắc cầu qua implied_ids. Dùng group_ids khiến người dùng cấp
+         manager không thấy dashboard giới hạn cho nhóm user, dù manager implies
+         user — vd admin tenant có sales_team.group_sale_manager (implies
+         group_sale_salesman_all_leads -> group_sale_salesman) nhưng dashboard
+         "Bán hàng" gắn group_sale_salesman thì vẫn bị ẩn -> canvas trống.
+         (Đo trên tenant thật: 8 nhóm trực tiếp vs 25 nhóm sau khi mở rộng, cả 4
+         nhóm mà các dashboard mẫu yêu cầu đều chỉ nằm trong phần mở rộng.) -->
+    <record id="dynamic_dashboard_builder_visibility_rule" model="ir.rule">
+        <field name="name">Dashboard: hiển thị theo Visible To</field>
+        <field name="model_id" ref="model_dynamic_dashboard_builder"/>
+        <field name="domain_force">['|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids)]</field>
+    </record>
+
+    <record id="dynamic_dashboard_builder_widget_visibility_rule" model="ir.rule">
+        <field name="name">Dashboard Widget: hiển thị theo Visible To của dashboard cha</field>
+        <field name="model_id" ref="model_dynamic_dashboard_builder_widget"/>
+        <field name="domain_force">['|', ('dashboard_id.group_ids', '=', False), ('dashboard_id.group_ids', 'in', user.all_group_ids.ids)]</field>
+    </record>
+
+    <record id="dynamic_dashboard_builder_query_visibility_rule" model="ir.rule">
+        <field name="name">Dashboard Query: hiển thị nếu chưa gắn dashboard nào hoặc có ít nhất 1 widget truy cập được</field>
+        <field name="model_id" ref="model_dynamic_dashboard_builder_query"/>
+        <field name="domain_force">['|', ('widget_ids', '=', False), '|', ('widget_ids.dashboard_id.group_ids', '=', False), ('widget_ids.dashboard_id.group_ids', 'in', user.all_group_ids.ids)]</field>
+    </record>
+</odoo>

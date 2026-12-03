@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dashboard_hr" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">dynamic_dashboard_builder.action</field>
+        <field name="context" eval="{'dashboard_id': ref('dashboard_hr_main')}"/>
+    </record>
+
+    <!-- Đẩy app Employees lên đầu danh sách Apps (mặc định sequence=185). Bản ghi
+         này do module `hr` sở hữu, nên chạy `-u hr` riêng lẻ sẽ trả về 185; phải
+         `-u dynamic_dashboard_builder_hr` để áp lại. -->
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="sequence">1</field>
+    </record>
+
+    <menuitem id="menu_dashboard_hr"
+              name="Dashboard"
+              parent="hr.menu_hr_root"
+              action="action_dashboard_hr"
+              sequence="-10"/>
+</odoo>

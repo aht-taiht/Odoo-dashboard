@@ -1,0 +1,22 @@
+from odoo.tests import tagged
+from odoo.tests.common import HttpCase
+
+
+@tagged('post_install', '-at_install')
+class TestDashboardActivityRenderTour(HttpCase):
+
+    def test_activity_widget_renders_recent_records(self):
+        self.env['dynamic.dashboard.builder'].search([]).unlink()
+        dashboard = self.env['dynamic.dashboard.builder'].create({'name': 'Activity Render Dashboard'})
+        query = self.env['dynamic.dashboard.builder.query'].create({
+            'name': 'Q_Recent_Orders',
+            'model_id': self.env['ir.model']._get('sale.order').id,
+        })
+        self.env['dynamic.dashboard.builder.widget'].create({
+            'dashboard_id': dashboard.id,
+            'type': 'activity',
+            'title': 'Widget Activity Real Data',
+            'query_id': query.id,
+            'limit': 5,
+        })
+        self.start_tour("/odoo", "dynamic_dashboard_builder_activity_render_tour", login="admin")

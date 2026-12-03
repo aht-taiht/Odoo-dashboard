@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dashboard_sales" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">dynamic_dashboard_builder.action</field>
+        <field name="context" eval="{'dashboard_id': ref('dashboard_sales_main')}"/>
+    </record>
+
+    <!-- Đẩy app Sales lên đầu danh sách Apps (mặc định sequence=30). Bản ghi này
+         do module `sale` sở hữu, nên chạy `-u sale` riêng lẻ sẽ trả về 30; phải
+         `-u dynamic_dashboard_builder_sales` để áp lại. -->
+    <record id="sale.sale_menu_root" model="ir.ui.menu">
+        <field name="sequence">1</field>
+    </record>
+
+    <menuitem id="menu_dashboard_sales"
+              name="Dashboard"
+              parent="sale.sale_menu_root"
+              action="action_dashboard_sales"
+              sequence="-10"/>
+</odoo>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
+         Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
+    <record id="dashboard_hr_main" model="dynamic.dashboard.builder">
+        <field name="name">Dashboard Nhân sự</field>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_user')])]"/>
+    </record>
+
+    <!-- Dùng hr.employee.public (không phải hr.employee): ở Odoo 19 các field
+         department_id/job_id trên hr.employee được uỷ quyền qua hr.version nên
+         KHÔNG lưu trực tiếp, không thể Nhóm theo. hr.employee.public giữ đúng
+         các field này ở dạng lưu trực tiếp và có quyền đọc rộng hơn. -->
+
+    <!-- ===== Query ===== -->
+    <record id="query_hr_total_employees" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_Tong_Nhan_Vien</field>
+        <field name="model_id" ref="hr.model_hr_employee_public"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="measure_field_id" ref="hr.field_hr_employee_public__id"/>
+        <field name="aggregator">count</field>
+    </record>
+
+    <record id="query_hr_department_count" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_So_Phong_Ban</field>
+        <field name="model_id" ref="hr.model_hr_department"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="measure_field_id" ref="hr.field_hr_department__id"/>
+        <field name="aggregator">count</field>
+    </record>
+
+    <record id="query_hr_job_count" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_So_Vi_Tri_Cong_Viec</field>
+        <field name="model_id" ref="hr.model_hr_job"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="measure_field_id" ref="hr.field_hr_job__id"/>
+        <field name="aggregator">count</field>
+    </record>
+
+    <record id="query_hr_no_department" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_Nhan_Vien_Chua_Co_Phong_Ban</field>
+        <field name="model_id" ref="hr.model_hr_employee_public"/>
+        <field name="domain">[('active', '=', True), ('department_id', '=', False)]</field>
+    </record>
+
+    <record id="query_hr_by_department" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_Nhan_Vien_Theo_Phong_Ban</field>
+        <field name="model_id" ref="hr.model_hr_employee_public"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="measure_field_id" ref="hr.field_hr_employee_public__id"/>
+        <field name="aggregator">count</field>
+        <field name="group_by_field_id" ref="hr.field_hr_employee_public__department_id"/>
+    </record>
+
+    <record id="query_hr_by_work_location" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_Nhan_Vien_Theo_Dia_Diem</field>
+        <field name="model_id" ref="hr.model_hr_employee_public"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="measure_field_id" ref="hr.field_hr_employee_public__id"/>
+        <field name="aggregator">count</field>
+        <field name="group_by_field_id" ref="hr.field_hr_employee_public__work_location_id"/>
+    </record>
+
+    <record id="query_hr_by_job" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_Nhan_Vien_Theo_Chuc_Danh</field>
+        <field name="model_id" ref="hr.model_hr_employee_public"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="measure_field_id" ref="hr.field_hr_employee_public__id"/>
+        <field name="aggregator">count</field>
+        <field name="group_by_field_id" ref="hr.field_hr_employee_public__job_id"/>
+    </record>
+
+    <record id="query_hr_recent" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_HR_Nhan_Vien_Moi</field>
+        <field name="model_id" ref="hr.model_hr_employee_public"/>
+        <field name="domain">[('active', '=', True)]</field>
+    </record>
+
+    <!-- ===== Hàng 1: KPI ===== -->
+    <record id="widget_hr_kpi_total" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_total_employees"/>
+        <field name="type">kpi</field>
+        <field name="title">Tổng số nhân viên</field>
+        <field name="icon">fa-users</field>
+        <field name="color">primary</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="widget_hr_kpi_departments" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_department_count"/>
+        <field name="type">kpi</field>
+        <field name="title">Số phòng ban</field>
+        <field name="icon">fa-sitemap</field>
+        <field name="color">jade</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="widget_hr_kpi_jobs" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_job_count"/>
+        <field name="type">kpi</field>
+        <field name="title">Số vị trí công việc</field>
+        <field name="icon">fa-id-badge</field>
+        <field name="color">indigo</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="widget_hr_alert_no_department" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_no_department"/>
+        <field name="type">alert</field>
+        <field name="title">Nhân viên chưa gán phòng ban</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="color">gold</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- ===== Hàng 2: Cơ cấu ===== -->
+    <record id="widget_hr_chart_department" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_by_department"/>
+        <field name="type">chart</field>
+        <field name="chart_type">bar</field>
+        <field name="title">Nhân viên theo phòng ban</field>
+        <field name="icon">fa-line-chart</field>
+        <field name="color">primary</field>
+        <field name="grid_column">8</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="widget_hr_chart_location" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_by_work_location"/>
+        <field name="type">chart</field>
+        <field name="chart_type">pie</field>
+        <field name="title">Nhân viên theo địa điểm làm việc</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="color">gold</field>
+        <field name="grid_column">4</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- ===== Hàng 3: Chi tiết ===== -->
+    <record id="widget_hr_table_job" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_by_job"/>
+        <field name="type">table</field>
+        <field name="title">Nhân viên theo chức danh</field>
+        <field name="icon">fa-table</field>
+        <field name="color">jade</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="widget_hr_activity_recent" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_hr_main"/>
+        <field name="query_id" ref="query_hr_recent"/>
+        <field name="type">activity</field>
+        <field name="title">Nhân viên mới</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="color">plum</field>
+        <field name="limit">10</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">80</field>
+    </record>
+</odoo>

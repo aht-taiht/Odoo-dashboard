@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
+         Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
+    <record id="dashboard_pos_main" model="dynamic.dashboard.builder">
+        <field name="name">Dashboard Bán lẻ (POS)</field>
+        <field name="group_ids" eval="[(6, 0, [ref('point_of_sale.group_pos_user')])]"/>
+    </record>
+
+    <!-- ===== Query ===== -->
+    <record id="query_pos_revenue" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Doanh_Thu</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_pos_transaction_count" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_So_Giao_Dich</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__id"/>
+        <field name="aggregator">count</field>
+    </record>
+
+    <record id="query_pos_avg_basket" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Gia_Tri_TB_Moi_Don</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">avg</field>
+    </record>
+
+    <record id="query_pos_draft_orders" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Don_Chua_Hoan_Tat</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', '=', 'draft')]</field>
+    </record>
+
+    <record id="query_pos_daily" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Doanh_Thu_Theo_Ngay</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="point_of_sale.field_pos_order__date_order"/>
+        <field name="group_by_granularity">day</field>
+    </record>
+
+    <record id="query_pos_by_config" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Doanh_Thu_Theo_Diem_Ban</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="point_of_sale.field_pos_order__config_id"/>
+    </record>
+
+    <record id="query_pos_by_session" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Doanh_Thu_Theo_Phien</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="point_of_sale.field_pos_order__session_id"/>
+    </record>
+
+    <record id="query_pos_by_cashier" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Doanh_Thu_Theo_Thu_Ngan</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="point_of_sale.field_pos_order__user_id"/>
+    </record>
+
+    <record id="query_pos_top_orders" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Don_Ban_Lon_Nhat</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+        <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_pos_recent" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_POS_Giao_Dich_Gan_Day</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
+    </record>
+
+    <!-- ===== Hàng 1: KPI ===== -->
+    <record id="widget_pos_kpi_revenue" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_revenue"/>
+        <field name="type">kpi</field>
+        <field name="title">Doanh thu POS</field>
+        <field name="icon">fa-money</field>
+        <field name="color">primary</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="widget_pos_kpi_count" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_transaction_count"/>
+        <field name="type">kpi</field>
+        <field name="title">Số giao dịch</field>
+        <field name="icon">fa-shopping-basket</field>
+        <field name="color">jade</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="widget_pos_kpi_avg" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_avg_basket"/>
+        <field name="type">kpi</field>
+        <field name="title">Giá trị trung bình mỗi đơn</field>
+        <field name="icon">fa-balance-scale</field>
+        <field name="color">indigo</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="widget_pos_alert_draft" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_draft_orders"/>
+        <field name="type">alert</field>
+        <field name="title">Đơn chưa hoàn tất</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="color">gold</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- ===== Hàng 2: Xu hướng ===== -->
+    <record id="widget_pos_chart_daily" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_daily"/>
+        <field name="type">chart</field>
+        <field name="chart_type">bar</field>
+        <field name="title">Doanh thu theo ngày</field>
+        <field name="icon">fa-line-chart</field>
+        <field name="color">primary</field>
+        <field name="grid_column">8</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="widget_pos_chart_config" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_by_config"/>
+        <field name="type">chart</field>
+        <field name="chart_type">pie</field>
+        <field name="title">Tỷ trọng theo điểm bán</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="color">gold</field>
+        <field name="grid_column">4</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- ===== Hàng 3: Vận hành ca bán ===== -->
+    <record id="widget_pos_table_session" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_by_session"/>
+        <field name="type">table</field>
+        <field name="title">Doanh thu theo phiên bán hàng</field>
+        <field name="icon">fa-table</field>
+        <field name="color">jade</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="widget_pos_table_cashier" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_by_cashier"/>
+        <field name="type">table</field>
+        <field name="title">Doanh thu theo thu ngân</field>
+        <field name="icon">fa-user</field>
+        <field name="color">indigo</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">80</field>
+    </record>
+
+    <!-- ===== Hàng 4: Chi tiết ===== -->
+    <record id="widget_pos_list_top" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_top_orders"/>
+        <field name="type">list</field>
+        <field name="title">Đơn bán lớn nhất</field>
+        <field name="icon">fa-trophy</field>
+        <field name="color">plum</field>
+        <field name="limit">5</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <record id="widget_pos_activity_recent" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_pos_main"/>
+        <field name="query_id" ref="query_pos_recent"/>
+        <field name="type">activity</field>
+        <field name="title">Giao dịch gần đây</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="color">primary</field>
+        <field name="limit">10</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

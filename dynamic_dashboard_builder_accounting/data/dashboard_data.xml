@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
+         Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
+    <record id="dashboard_accounting_main" model="dynamic.dashboard.builder">
+        <field name="name">Dashboard Kế toán</field>
+        <field name="group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
+    </record>
+
+    <!-- ===== Query ===== -->
+    <record id="query_acc_revenue" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Tong_Doanh_Thu</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_acc_receivable" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Cong_No_Phai_Thu</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_residual"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_acc_vendor_bills" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Tong_Chi_Phi_Mua_Vao</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'in_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <!-- Domain ngày động: xem ghi chú cùng loại ở module kho vận. -->
+    <record id="query_acc_overdue" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Hoa_Don_Qua_Han</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ['not_paid', 'partial']), ('invoice_date_due', '&lt;', context_today().strftime('%Y-%m-%d'))]</field>
+    </record>
+
+    <record id="query_acc_revenue_monthly" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Doanh_Thu_Theo_Thang</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="account.field_account_move__invoice_date"/>
+        <field name="group_by_granularity">month</field>
+    </record>
+
+    <record id="query_acc_by_journal" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Doanh_Thu_Theo_Nhat_Ky</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="account.field_account_move__journal_id"/>
+    </record>
+
+    <record id="query_acc_by_customer" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Doanh_Thu_Theo_KH</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="account.field_account_move__partner_id"/>
+    </record>
+
+    <record id="query_acc_debt_by_customer" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Cong_No_Theo_KH</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ['not_paid', 'partial'])]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_residual"/>
+        <field name="aggregator">sum</field>
+        <field name="group_by_field_id" ref="account.field_account_move__partner_id"/>
+    </record>
+
+    <record id="query_acc_top_invoices" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Hoa_Don_Lon_Nhat</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+        <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
+        <field name="aggregator">sum</field>
+    </record>
+
+    <record id="query_acc_recent" model="dynamic.dashboard.builder.query">
+        <field name="name">Q_Acc_Hoa_Don_Gan_Day</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
+    </record>
+
+    <!-- ===== Hàng 1: KPI ===== -->
+    <record id="widget_acc_kpi_revenue" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_revenue"/>
+        <field name="type">kpi</field>
+        <field name="title">Tổng doanh thu hoá đơn</field>
+        <field name="icon">fa-money</field>
+        <field name="color">primary</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="widget_acc_kpi_receivable" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_receivable"/>
+        <field name="type">kpi</field>
+        <field name="title">Công nợ phải thu</field>
+        <field name="icon">fa-hand-holding-usd</field>
+        <field name="color">indigo</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="widget_acc_kpi_vendor" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_vendor_bills"/>
+        <field name="type">kpi</field>
+        <field name="title">Tổng chi phí mua vào</field>
+        <field name="icon">fa-shopping-bag</field>
+        <field name="color">jade</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="widget_acc_alert_overdue" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_overdue"/>
+        <field name="type">alert</field>
+        <field name="title">Hoá đơn quá hạn thanh toán</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="color">gold</field>
+        <field name="grid_column">3</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- ===== Hàng 2: Xu hướng ===== -->
+    <record id="widget_acc_chart_monthly" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_revenue_monthly"/>
+        <field name="type">chart</field>
+        <field name="chart_type">bar</field>
+        <field name="title">Doanh thu theo tháng</field>
+        <field name="icon">fa-line-chart</field>
+        <field name="color">primary</field>
+        <field name="grid_column">8</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="widget_acc_chart_journal" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_by_journal"/>
+        <field name="type">chart</field>
+        <field name="chart_type">pie</field>
+        <field name="title">Doanh thu theo sổ nhật ký</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="color">gold</field>
+        <field name="grid_column">4</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- ===== Hàng 3: Công nợ ===== -->
+    <record id="widget_acc_table_customer" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_by_customer"/>
+        <field name="type">table</field>
+        <field name="title">Doanh thu theo khách hàng</field>
+        <field name="icon">fa-users</field>
+        <field name="color">jade</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="widget_acc_table_debt" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_debt_by_customer"/>
+        <field name="type">table</field>
+        <field name="title">Công nợ còn lại theo khách hàng</field>
+        <field name="icon">fa-table</field>
+        <field name="color">plum</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">80</field>
+    </record>
+
+    <!-- ===== Hàng 4: Chi tiết ===== -->
+    <record id="widget_acc_list_top" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_top_invoices"/>
+        <field name="type">list</field>
+        <field name="title">Hoá đơn giá trị lớn nhất</field>
+        <field name="icon">fa-trophy</field>
+        <field name="color">indigo</field>
+        <field name="limit">5</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <record id="widget_acc_activity_recent" model="dynamic.dashboard.builder.widget">
+        <field name="dashboard_id" ref="dashboard_accounting_main"/>
+        <field name="query_id" ref="query_acc_recent"/>
+        <field name="type">activity</field>
+        <field name="title">Hoá đơn gần đây</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="color">primary</field>
+        <field name="limit">10</field>
+        <field name="grid_column">6</field>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

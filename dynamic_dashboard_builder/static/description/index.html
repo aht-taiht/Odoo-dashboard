@@ -1,0 +1,270 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Dynamic Dashboard Builder for Odoo 19</h2>
+            <h3 class="oe_slogan" style="color:#5a5a5a;">
+                Dashboards your team builds itself &mdash; and every number opens the records behind it
+            </h3>
+            <p class="oe_mt32" style="text-align:center;">
+                Drag KPIs, charts, tables, top lists and alerts onto a canvas, point each one
+                at any Odoo model, and filter it with Odoo's own condition editor. No code, no
+                SQL, no report designer. Click a bar, a slice or a KPI and you land on exactly
+                the records that make up that number.
+            </p>
+            <p style="text-align:center; margin-top:24px;">
+                <img src="images/sales_dashboard.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Sales dashboard with KPIs, revenue by month, share by sales team and top orders"/>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">How to read a dashboard</h2>
+        <div class="oe_span12">
+            <p style="text-align:center;">
+                <img src="images/guide_view.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Annotated Sales dashboard: menu, print and share, edit mode, KPI, alert, chart, table, top list, activity"/>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Three steps, no developer</h2>
+        <div class="oe_span4">
+            <h4 class="oe_mt32" style="color:#C8102E;">1 &middot; Add a widget</h4>
+            <p>
+                Switch to <b>Edit mode</b> and pick one of 11 widget types from the palette.
+                Drag the handle to reorder, drag the edges to resize on a 12-column grid.
+                Everything is saved as you go.
+            </p>
+        </div>
+        <div class="oe_span4">
+            <h4 class="oe_mt32" style="color:#C8102E;">2 &middot; Point it at your data</h4>
+            <p>
+                Choose a model (<i>Sales Order</i>, <i>Lead</i>, <i>Invoice</i>, <i>Task</i>&hellip;),
+                a measure, an optional group-by with day / week / month / quarter / year
+                buckets, and a filter built with the standard Odoo domain editor &mdash;
+                relative dates included.
+            </p>
+        </div>
+        <div class="oe_span4">
+            <h4 class="oe_mt32" style="color:#C8102E;">3 &middot; Click to drill down</h4>
+            <p>
+                Every KPI, bar, slice, table row and alert opens a list of the matching
+                records; every top-list and activity row opens the record itself.
+            </p>
+        </div>
+        <div class="oe_span12">
+            <p style="text-align:center; margin-top:24px;">
+                <img src="images/guide_edit.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Edit mode annotated: palette, drag handle, delete, resize edges, selected widget, property panel"/>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">11 widget types</h2>
+        <div class="oe_span12">
+            <table class="table table-striped" style="max-width:900px; margin:24px auto;">
+                <thead>
+                    <tr><th>Widget</th><th>Shows</th><th>Click opens</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>KPI</b></td><td>One aggregated number (sum, count, average, min, max)</td><td>The records behind the number</td></tr>
+                    <tr><td><b>Progress</b></td><td>A number against a target, as a % bar</td><td>The records behind the number</td></tr>
+                    <tr><td><b>Bar / Line / Area / Pie chart</b></td><td>A measure split by a group-by, optionally cumulative</td><td>The records of the clicked bar or slice</td></tr>
+                    <tr><td><b>Table</b></td><td>One row per group</td><td>The records of the clicked row</td></tr>
+                    <tr><td><b>Top list</b></td><td>The N records with the highest measure</td><td>The clicked record</td></tr>
+                    <tr><td><b>Activity</b></td><td>The N most recent records</td><td>The clicked record</td></tr>
+                    <tr><td><b>Alert</b></td><td>&ldquo;N records match&rdquo; for a filter you care about</td><td>Exactly those N records</td></tr>
+                    <tr><td><b>Text</b></td><td>A free note for context or instructions</td><td>&mdash;</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">A KPI in eight steps</h2>
+        <p style="text-align:center;">
+            The numbers are the order of the clicks. The result, 7,210, is the total of the five
+            open quotations in the demo database &mdash; click it and those five open.
+        </p>
+        <div class="oe_span12">
+            <p style="text-align:center;">
+                <img src="images/guide_kpi.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Step-by-step creation of an Open quotations value KPI"/>
+            </p>
+        </div>
+        <div class="oe_span12">
+            <h3 class="oe_slogan" style="margin-top:32px;">Every setting of a widget</h3>
+            <p style="text-align:center;">
+                <img src="images/guide_panel.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Property panel annotated: title, auto-refresh, cumulative, colour, icon, query, model, measure, group by, filter"/>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Numbers you can trust, because you can check them</h2>
+        <div class="oe_span12">
+            <p style="text-align:center;">
+                <img src="images/guide_drilldown.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Clicking the December bar opens exactly the 15 December orders, totalling the height of the bar"/>
+            </p>
+        </div>
+        <div class="oe_span12">
+            <h4 class="oe_mt32">Group domains come from the server</h4>
+            <p>
+                A click on &ldquo;March&rdquo; uses the exact domain Odoo returned for that
+                group &mdash; month, quarter and week boundaries are never re-computed in the
+                browser, so the list always adds up to the bar.
+            </p>
+            <h4 class="oe_mt32">Cumulative charts drill down cumulatively</h4>
+            <p>
+                On a running-total chart, the point for March opens everything from the start
+                of the period up to March &mdash; the same set the point is drawing.
+            </p>
+            <h4 class="oe_mt32">Readable labels</h4>
+            <p>
+                Selection values are shown with their labels (<i>Sales Order</i>, not
+                <code>sale</code>), and records with an empty group get a real label
+                instead of the word &ldquo;false&rdquo;.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Ready-made dashboards for 7 apps</h2>
+        <p style="text-align:center;">
+            Each one installs itself as soon as the builder and the matching Odoo app are
+            installed, and adds a <b>Dashboard</b> entry at the top of that app's menu.
+            They are starting points: edit them freely &mdash; <b>module upgrades never
+            overwrite your changes</b>.
+        </p>
+        <div class="oe_span6">
+            <ul class="oe_mt32">
+                <li><b>Sales</b> &mdash; revenue, average order, by month, team, salesperson and customer</li>
+                <li><b>CRM</b> &mdash; pipeline by stage, weighted forecast, cumulative expected revenue</li>
+                <li><b>Accounting</b> &mdash; invoiced revenue, receivables, overdue invoices</li>
+                <li><b>Employees</b> &mdash; headcount by department, location and job</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <ul class="oe_mt32">
+                <li><b>Point of Sale</b> &mdash; daily revenue, by shop, session and cashier</li>
+                <li><b>Project</b> &mdash; tasks by stage, priority, project and assignee</li>
+                <li><b>Inventory</b> &mdash; stock by product and location, late transfers</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Built for real companies</h2>
+        <div class="oe_span6">
+            <h4 class="oe_mt32">Odoo access rights, unchanged</h4>
+            <p>
+                Data is read with the viewer's own rights &mdash; a dashboard never widens
+                what anyone can see. A widget the viewer may not read shows a short message
+                inside its own frame instead of an error pop-up.
+            </p>
+            <h4 class="oe_mt32">Editors and viewers</h4>
+            <p>
+                Only the <b>Dashboard Editor</b> group designs dashboards; everyone else views.
+                Each dashboard can be limited to chosen groups with <i>Visible To</i>.
+            </p>
+            <h4 class="oe_mt32">Safe choices only</h4>
+            <p>
+                Technical models (<code>ir.*</code>, users, groups) are never offered as a data
+                source, and only stored fields can be measured or grouped, so a non-developer
+                cannot build a widget that crashes.
+            </p>
+        </div>
+        <div class="oe_span6">
+            <h4 class="oe_mt32">Auto-refresh</h4>
+            <p>Each widget can reload itself every 5 s, 30 s, 1 min, 5 min or 15 min.</p>
+            <h4 class="oe_mt32">Print, PDF, share</h4>
+            <p>
+                Print or save as PDF with charts intact (the toolbar and editing handles are
+                hidden), or copy a link to the dashboard.
+            </p>
+            <h4 class="oe_mt32">Phone-friendly</h4>
+            <p>
+                On small screens KPI, progress and alert widgets sit two per row and charts
+                take the full width. Editing stays on desktop, where the handles are big
+                enough to use.
+            </p>
+            <h4 class="oe_mt32">Reusable queries</h4>
+            <p>
+                Several widgets can share one query &mdash; fix the filter once and every
+                widget using it follows. Switch one of them to another data source and the
+                builder gives it its own query, so the others keep theirs.
+            </p>
+        </div>
+        <div class="oe_span12">
+            <h3 class="oe_slogan" style="margin-top:32px;">Who can edit</h3>
+            <p style="text-align:center;">
+                <img src="images/guide_rights.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="User form, Access Rights tab: Dynamic Dashboard set to Dashboard Editor"/>
+            </p>
+            <h3 class="oe_slogan" style="margin-top:32px;">On a phone</h3>
+            <p style="text-align:center;">
+                <img src="images/guide_mobile.png"
+                     class="oe_picture oe_screenshot"
+                     style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
+                     alt="Sales dashboard on a 390 px phone screen, annotated"/>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Good to know</h2>
+        <div class="oe_span12">
+            <ul style="max-width:820px; margin:0 auto;">
+                <li>The builder's own interface labels are currently in <b>Vietnamese</b>; your data, model and field names follow each user's Odoo language.</li>
+                <li>Works on Odoo 19 Community and Enterprise. The builder needs no business app &mdash; only <code>base</code>, <code>web</code> and <code>web_tour</code>.</li>
+                <li>Ships with an automated test suite (unit tests and browser tours): run it with <code>--test-tags=/dynamic_dashboard_builder</code>.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Support</h2>
+        <p style="text-align:center;">
+            Questions, bugs or a custom dashboard for your business:
+            <a href="mailto:support@innovasol.tech">support@innovasol.tech</a> &middot;
+            <a href="https://innovasol.tech" target="_blank">innovasol.tech</a>
+        </p>
+    </div>
+</section>
