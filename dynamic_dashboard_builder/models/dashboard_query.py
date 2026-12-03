@@ -35,6 +35,12 @@ class DynamicDashboardQuery(models.Model):
     _DENYLISTED_MODEL_PREFIXES = ('ir.',)
     _DENYLISTED_MODELS = {'res.users', 'res.groups'}
 
+    # Các field quyết định con số mà widget hiển thị. Đổi tên query thì không.
+    _DATA_FIELDS = frozenset({
+        'model_id', 'domain', 'measure_field_id', 'aggregator',
+        'group_by_field_id', 'group_by_granularity',
+    })
+
     name = fields.Char(required=True)
     model_id = fields.Many2one('ir.model', string='Model', required=True, ondelete='cascade')
     domain = fields.Char(default='[]')
@@ -137,6 +143,35 @@ class DynamicDashboardQuery(models.Model):
     @api.model
     def _is_model_denylisted(self, model_name):
         return model_name in self._DENYLISTED_MODELS or model_name.startswith(self._DENYLISTED_MODEL_PREFIXES)
+
+    def write(self, vals):
+        if self._DATA_FIELDS.intersection(vals):
+            self._check_no_hidden_widgets()
+        return super().write(vals)
+
+    def unlink(self):
+        self._check_no_hidden_widgets()
+        return super().unlink()
+
+    def _check_no_hidden_widgets(self):
+        """ir.rule cho editor ghi query chỉ cần MỘT widget của nó nằm trên dashboard
+        họ thấy. Nếu query còn nuôi widget trên dashboard họ không thấy, đổi số liệu
+        hay xoá query sẽ âm thầm đổi dashboard kia, nên chặn ở đây: bước tách query
+        phía JS (switchQueryModel) gọi RPC thẳng là bỏ qua được.
+
+        Superuser (nạp dữ liệu mẫu, nâng cấp module) không bị chặn.
+        """
+        if self.env.su:
+            return
+        Widget = self.env['dynamic.dashboard.builder.widget']
+        for query in self:
+            visible = Widget.search_count([('query_id', '=', query.id)])
+            if visible < len(query.sudo().widget_ids):
+                raise AccessError(_(
+                    "Query '%s' còn được dùng ở dashboard mà bạn không xem được, nên không "
+                    "thể sửa số liệu hay xoá nó. Hãy chọn '+ Tạo query mới...' để widget "
+                    "của bạn có query riêng.", query.name,
+                ))
 
     def get_widget_usage_count(self):
         """Số widget đang dùng query này, KỂ CẢ widget trên dashboard người gọi

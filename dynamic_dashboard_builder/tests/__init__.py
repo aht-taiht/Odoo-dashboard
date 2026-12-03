@@ -22,3 +22,4 @@ from . import test_dashboard_packaging
 from . import test_dashboard_query_model_consistency
 from . import test_dashboard_review_fixes_tour
 from . import test_dashboard_widget_resequence
+from . import test_dashboard_query_hidden_widgets

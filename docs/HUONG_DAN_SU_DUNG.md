@@ -122,6 +122,10 @@ Mọi thay đổi được **lưu ngay** khi bạn thao tác, không có nút L�
 > **Dùng lại query:** nhiều widget có thể trỏ cùng một query, vd KPI *Tổng doanh
 > thu* và biểu đồ *Doanh thu theo tháng*. Sửa bộ lọc của query là **mọi widget dùng
 > nó** đổi theo. Muốn widget chạy riêng thì chọn *+ Tạo query mới…*.
+>
+> Nếu query còn được dùng ở một dashboard **bạn không xem được**, hệ thống không cho
+> sửa số liệu (model, số đo, nhóm theo, bộ lọc, phép tổng hợp) hay xoá query đó, để
+> bạn không vô tình đổi con số trên dashboard của người khác.
 
 ### Ví dụ: KPI "Giá trị báo giá đang mở"
 
@@ -188,6 +192,11 @@ Chỉ field có lưu trong cơ sở dữ liệu mới tổng hợp được. Fie
 Nếu query đó đang được **widget khác dùng chung**, kể cả ở dashboard bạn không
 nhìn thấy, bộ dựng tạo một query mới cho riêng widget đang sửa. Các widget kia
 giữ nguyên nguồn dữ liệu cũ. Chọn lại đúng model đang dùng thì không có gì bị xoá.
+
+**Báo "Query … còn được dùng ở dashboard mà bạn không xem được"**
+Query này đang nuôi cả widget trên một dashboard giới hạn cho nhóm khác. Chọn
+*+ Tạo query mới…* ở ô *Query* để widget của bạn có query riêng, rồi sửa trên query
+mới. Người thấy được mọi dashboard dùng query đó (thường là quản trị) vẫn sửa được.
 
 **Giao diện bộ dựng bằng tiếng Việt**
 Bản hiện tại viết sẵn nhãn giao diện bằng tiếng Việt. Dữ liệu và tên field theo
