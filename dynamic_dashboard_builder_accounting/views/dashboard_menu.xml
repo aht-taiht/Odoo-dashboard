@@ -17,7 +17,7 @@
          chỉ hiện với nhóm account.group_account_basic). Đặt tên khác để user
          thuộc nhóm đó không thấy hai mục trùng tên. -->
     <menuitem id="menu_dashboard_accounting"
-              name="Dashboard tổng quan"
+              name="Overview Dashboard"
               parent="account.menu_finance"
               action="action_dashboard_accounting"
               sequence="-10"/>

@@ -1,0 +1,888 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "%s matching records"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "+ Create new query..."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "-- Exact value --"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "-- Not selected --"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__60
+msgid "1 minute"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__900
+msgid "15 minutes"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__30
+msgid "30 seconds"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__300
+msgid "5 minutes"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__5
+msgid "5 seconds"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__active
+msgid "Active"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__activity
+msgid "Activity"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.xml:0
+msgid "Add Widget"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__aggregator
+msgid "Aggregator"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__alert
+msgid "Alert"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Are you sure you want to delete \"%s\"? This cannot be undone."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__area
+msgid "Area"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Area Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__refresh_interval
+msgid "Auto Refresh"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Auto refresh"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__avg
+msgid "Average"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__bar
+msgid "Bar"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Bar Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__chart
+msgid "Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__chart_type
+msgid "Chart Type"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__color
+msgid "Color"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_widget.py:0
+msgid "Column width (grid_column) must be between 1 and 12."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__content
+msgid "Content"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Could not copy automatically. Dashboard link: %s"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "Could not load the data."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.js:0
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Could not reach the server to check the model. Please try again."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__count
+msgid "Count"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Create New Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__create_uid
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__create_uid
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__create_date
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__create_date
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__cumulative
+msgid "Cumulative"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Cumulative (running total)"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.actions.client,name:dynamic_dashboard_builder.action_dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__dashboard_id
+#: model:ir.ui.menu,name:dynamic_dashboard_builder.menu_dynamic_dashboard_builder_root
+msgid "Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:res.groups,name:dynamic_dashboard_builder.group_dashboard_editor
+msgid "Dashboard Editor"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_list
+msgid "Dashboard Queries"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Dashboard Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Dashboard link copied to the clipboard."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Data Source"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__table
+msgid "Data Table"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Data source (Model)"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__day
+msgid "Day"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Delete"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Delete widget"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__display_name
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__display_name
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__domain
+msgid "Domain"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+msgid "Drag to change the height"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+msgid "Drag to change the width"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+msgid "Drag to reorder"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model,name:dynamic_dashboard_builder.model_dynamic_dashboard_builder
+#: model:res.groups.privilege,name:dynamic_dashboard_builder.res_groups_privilege_dashboard
+msgid "Dynamic Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model,name:dynamic_dashboard_builder.model_dynamic_dashboard_builder_query
+msgid "Dynamic Dashboard Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model,name:dynamic_dashboard_builder.model_dynamic_dashboard_builder_widget
+msgid "Dynamic Dashboard Widget"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Edit mode"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Export PDF"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid ""
+"Field '%(field)s' belongs to model '%(field_model)s' and cannot be used with"
+" data source '%(model)s'. Pick the Measure / Group By again."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid ""
+"Field '%s' cannot be used as Measure or Group By because it is not stored in"
+" the database (computed field without store)."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Filter"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Filter (Domain)"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__content
+msgid "Free text shown by a Text widget."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__gold
+msgid "Gold"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__grid_column
+msgid "Grid Column"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Group By"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__group_by_field_id
+msgid "Group By Field"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__group_by_granularity
+msgid "Group By Granularity"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Group by"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__height
+msgid "Height"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__id
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__id
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__id
+msgid "ID"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__icon
+msgid "Icon"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid ""
+"In the print dialog, choose \"Save as PDF\" as the destination to save the "
+"file."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__indigo
+msgid "Indigo"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid ""
+"Invalid filter: please build it with the condition picker instead of typing "
+"it."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__jade
+msgid "Jade"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__kpi
+msgid "KPI"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "KPI Number"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__write_uid
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__write_uid
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__write_date
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__write_date
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__limit
+msgid "Limit"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__line
+msgid "Line"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Line Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__max
+msgid "Maximum"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Measure"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__measure_field_id
+msgid "Measure Field"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__min
+msgid "Minimum"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__model_id
+msgid "Model"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid ""
+"Model '%s' is a technical system model and cannot be used as a dashboard "
+"data source."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__month
+msgid "Month"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__name
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__name
+msgid "Name"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Activity"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Alert"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Area Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Bar Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Data Table"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New KPI"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Line Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Pie Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Progress"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.js:0
+msgid "New Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Text"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Top List"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "Not set"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__0
+msgid "Off"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__user_id
+msgid "Owner"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__pie
+msgid "Pie"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Pie Chart"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Plot style"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__cumulative
+msgid ""
+"Plot the running total instead of each group's own value, to see the figure "
+"grow over time. Not used for pie charts, whose slices already add up to one "
+"total."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__plum
+msgid "Plum"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__primary
+msgid "Primary"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Print dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__progress
+msgid "Progress"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Properties"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__quarter
+msgid "Quarter"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.actions.act_window,name:dynamic_dashboard_builder.action_dynamic_dashboard_builder_query
+#: model:ir.ui.menu,name:dynamic_dashboard_builder.menu_dynamic_dashboard_builder_query
+msgid "Queries"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__query_id
+msgid "Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid ""
+"Query '%s' is also used on a dashboard you cannot see, so you cannot change "
+"its figures or delete it. Choose '+ Create new query...' to give your widget"
+" its own query."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Query Name"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid ""
+"Read-only here: edit the filter with the condition picker in the dashboard "
+"designer (Property Panel) so the domain syntax stays valid."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Save Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Share link"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__sum
+msgid "Sum"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Target (for %)"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__target_value
+msgid "Target Value"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__target_value
+msgid "Target used to compute the percentage of a Progress widget."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__text
+msgid "Text"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__refresh_interval
+msgid ""
+"The widget reloads its data on this interval, without reloading the page."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Time unit"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__title
+msgid "Title"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__list
+msgid "Top List"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "Total"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__type
+msgid "Type"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "View mode"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__group_ids
+msgid "Visible To"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__week
+msgid "Week"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Widget title"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__widget_ids
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__widget_ids
+msgid "Widgets"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Widgets Using This Query"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__year
+msgid "Year"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "You are not allowed to read the data of model '%s'."
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "this widget"
+msgstr ""
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "up to %s"
+msgstr ""

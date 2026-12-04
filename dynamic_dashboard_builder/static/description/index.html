@@ -117,7 +117,7 @@
                 <img src="images/guide_panel.png"
                      class="oe_picture oe_screenshot"
                      style="max-width:100%; box-shadow:0 4px 16px rgba(0,0,0,.12); border-radius:8px;"
-                     alt="Property panel annotated: title, auto-refresh, cumulative, colour, icon, query, model, measure, group by, filter"/>
+                     alt="Property panel annotated: title, auto-refresh, cumulative, color, icon, query, model, measure, group by, filter"/>
             </p>
         </div>
     </div>
@@ -252,7 +252,10 @@
         <h2 class="oe_slogan">Good to know</h2>
         <div class="oe_span12">
             <ul style="max-width:820px; margin:0 auto;">
-                <li>The builder's own interface labels are currently in <b>Vietnamese</b>; your data, model and field names follow each user's Odoo language.</li>
+                <li>Interface in <b>English</b> and <b>Vietnamese</b>, sample dashboards included: each user sees the
+                    language set in their Odoo preferences, and numbers use that language's separators
+                    (1,234.5 in English, 1.234,5 in Vietnamese). Other languages can be added with a
+                    standard <code>.po</code> file in <code>i18n/</code>.</li>
                 <li>Works on Odoo 19 Community and Enterprise. The builder needs no business app &mdash; only <code>base</code>, <code>web</code> and <code>web_tour</code>.</li>
                 <li>Ships with an automated test suite (unit tests and browser tours): run it with <code>--test-tags=/dynamic_dashboard_builder</code>.</li>
             </ul>

@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardMobileLayoutTour(HttpCase):
+class TestDashboardMobileLayoutTour(DashboardEnglishUiTourCase):
     """Chạy tour trong Chrome giả lập điện thoại thật (375x667, có cảm ứng).
 
     Không giả lập được breakpoint bằng cách gán biến: `env.isSmall` của Odoo đọc

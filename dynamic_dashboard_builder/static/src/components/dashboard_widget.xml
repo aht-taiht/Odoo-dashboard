@@ -3,12 +3,12 @@
     <t t-name="dynamic_dashboard_builder.DashboardWidget">
         <div class="o_dashboard_widget" t-ref="root" t-att-style="widgetStyle" t-att-data-widget-id="props.widget.id" t-att-class="{ o_widget_selected: props.isSelected, o_widget_compact: isCompact }" t-on-click="onWidgetClick">
             <div class="o_dashboard_widget_header">
-                <span t-if="props.isEditMode" class="o_widget_drag_handle" title="Kéo để sắp xếp lại">
+                <span t-if="props.isEditMode" class="o_widget_drag_handle" title="Drag to reorder">
                     <i class="fa fa-bars"/>
                 </span>
                 <i t-att-class="iconClass"/>
                 <h3 t-esc="props.widget.title"/>
-                <button t-if="props.isEditMode" class="o_widget_delete" t-on-click="onDeleteClick" title="Xoá widget">
+                <button t-if="props.isEditMode" class="o_widget_delete" t-on-click="onDeleteClick" title="Delete widget">
                     <i class="fa fa-trash"/>
                 </button>
             </div>
@@ -65,8 +65,8 @@
                 <div t-elif="props.widget.type === 'text'" class="o_text_box" t-esc="props.widget.content"/>
                 <span t-else="" class="text-muted" t-esc="props.widget.type"/>
             </div>
-            <span t-if="props.isEditMode" class="o_widget_resize_h" t-on-mousedown="onResizeHStart" title="Kéo để đổi độ rộng"/>
-            <span t-if="props.isEditMode" class="o_widget_resize_v" t-on-mousedown="onResizeVStart" title="Kéo để đổi chiều cao"/>
+            <span t-if="props.isEditMode" class="o_widget_resize_h" t-on-mousedown="onResizeHStart" title="Drag to change the width"/>
+            <span t-if="props.isEditMode" class="o_widget_resize_v" t-on-mousedown="onResizeVStart" title="Drag to change the height"/>
         </div>
     </t>
 </templates>

@@ -4,7 +4,9 @@ Bộ dựng dashboard kéo-thả cho Odoo 19: tự ghép KPI, biểu đồ, bả
 top, cảnh báo… từ dữ liệu của bất kỳ model nào bạn có quyền đọc, không cần viết
 code. Bấm vào bất kỳ con số nào cũng mở ra đúng các bản ghi tạo nên nó.
 
-![Dashboard Bán hàng](../dynamic_dashboard_builder/static/description/images/sales_dashboard.png)
+*English: [USER_GUIDE.md](USER_GUIDE.md)*
+
+![Dashboard Bán hàng](images/00_dashboard_ban_hang.png)
 
 ---
 
@@ -24,7 +26,18 @@ code. Bấm vào bất kỳ con số nào cũng mở ra đúng các bản ghi t�
 Chỉ cần cài `dynamic_dashboard_builder`. Các module mẫu tự cài theo những app
 bạn đang dùng, và mỗi app có thêm mục **Dashboard** ở đầu menu của nó.
 
-## 2. Phân quyền
+## 2. Ngôn ngữ
+
+Bộ dựng và các dashboard mẫu có sẵn **tiếng Anh** và **tiếng Việt**. Mỗi người thấy
+đúng ngôn ngữ đặt trong tuỳ chọn của mình (*ảnh đại diện → Tuỳ chọn của tôi → Ngôn
+ngữ*). Con số theo dấu phân cách của ngôn ngữ đó: `1.234,5` với tiếng Việt,
+`1,234.5` với tiếng Anh, trên KPI, trục biểu đồ và chú giải khi rê chuột.
+
+Database chưa có tiếng Việt thì thêm một lần ở *Cài đặt → Ngôn ngữ → Thêm ngôn ngữ*.
+Odoo sẽ nạp bản dịch của mọi module đã cài, kể cả module này. Ngôn ngữ khác chỉ cần
+thêm file `.po` chuẩn vào thư mục `i18n/` của từng module.
+
+## 3. Phân quyền
 
 | Ai | Làm được gì |
 |---|---|
@@ -43,7 +56,7 @@ chỉ hiện với người có quyền Bán hàng. Quyền xem DỮ LIỆU thì
 widget đọc hoá đơn sẽ báo *"Bạn không có quyền đọc dữ liệu…"* ngay trong khung của
 nó với người không có quyền Kế toán. Dashboard không mở rộng quyền của ai.
 
-## 3. Xem dashboard
+## 4. Xem dashboard
 
 Mở *Bán hàng → Dashboard* (tương tự với CRM, Kế toán, Nhân viên, Điểm bán lẻ, Dự
 án, Tồn kho).
@@ -83,7 +96,7 @@ lên: tay cầm kéo-thả quá nhỏ để chạm chính xác trên điện tho
 
 ![Dashboard Bán hàng trên điện thoại](images/07_dien_thoai.png)
 
-## 4. Dựng dashboard (nhóm Dashboard Editor)
+## 5. Dựng dashboard (nhóm Dashboard Editor)
 
 ![Chế độ sửa: bảng widget, tay kéo, nút xoá, cạnh đổi cỡ, bảng thuộc tính](images/02_che_do_sua.png)
 
@@ -147,9 +160,9 @@ gửi*. Số trên ảnh là thứ tự thao tác.
    xem*, rồi bấm vào con số để mở đúng 5 báo giá đó.
 
 > Phép tổng hợp mặc định là *Tổng*. Muốn KPI **đếm** số báo giá thay vì cộng tiền,
-> đổi *Phép tổng hợp* của query thành *Đếm* ở trang quản lý query (mục 6).
+> đổi *Phép tổng hợp* của query thành *Đếm* ở trang quản lý query (mục 7).
 
-## 5. Dashboard mẫu
+## 6. Dashboard mẫu
 
 | App | Widget có sẵn |
 |---|---|
@@ -165,7 +178,7 @@ Dashboard mẫu chỉ là **điểm xuất phát**: cứ sửa, thêm, xoá tu�
 không ghi đè phần bạn đã sửa.** Riêng widget mẫu nào đã bị xoá thì sẽ được tạo lại
 khi nâng cấp, theo cách Odoo xử lý dữ liệu mẫu.
 
-## 6. Quản lý query
+## 7. Quản lý query
 
 Danh sách mọi query nằm ở đường dẫn:
 
@@ -177,7 +190,7 @@ Danh sách mọi query nằm ở đường dẫn:
 Lớn nhất; bảng thuộc tính chưa có ô này nên query tạo mới mặc định là *Tổng*) và
 xem widget nào đang dùng query nào.
 
-## 7. Câu hỏi thường gặp
+## 8. Câu hỏi thường gặp
 
 **Widget báo "Bạn không có quyền đọc dữ liệu của model …"**
 Tài khoản của bạn không được đọc model đó. Nhờ quản trị cấp quyền app tương ứng,
@@ -198,10 +211,17 @@ Query này đang nuôi cả widget trên một dashboard giới hạn cho nhóm 
 *+ Tạo query mới…* ở ô *Query* để widget của bạn có query riêng, rồi sửa trên query
 mới. Người thấy được mọi dashboard dùng query đó (thường là quản trị) vẫn sửa được.
 
-**Giao diện bộ dựng bằng tiếng Việt**
-Bản hiện tại viết sẵn nhãn giao diện bằng tiếng Việt. Dữ liệu và tên field theo
-ngôn ngữ của người dùng Odoo.
+**Người dùng tiếng Việt vẫn thấy giao diện tiếng Anh**
+Database chưa có tiếng Việt, hoặc module chưa được nâng cấp sau khi thêm tiếng Việt.
+Thêm ngôn ngữ ở *Cài đặt → Ngôn ngữ*, hoặc chạy `-u dynamic_dashboard_builder` để
+nạp lại bản dịch.
 
-## 8. Hỗ trợ
+**Dashboard mẫu không đổi theo ngôn ngữ**
+Database được cài từ bản trước 19.0.1.2.0, khi chữ của dashboard mẫu còn lưu thẳng
+bằng tiếng Việt. Nâng cấp module (`-u`) để nạp bản dịch. Bản ghi mẫu cũ vẫn giữ chữ
+cũ vì Odoo không ghi đè dữ liệu mẫu khi nâng cấp: gõ lại tiêu đề trong bảng thuộc
+tính, hoặc gỡ rồi cài lại module mẫu nếu bạn chưa tuỳ biến gì.
+
+## 9. Hỗ trợ
 
 support@innovasol.tech · https://innovasol.tech

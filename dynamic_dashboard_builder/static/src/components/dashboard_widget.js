@@ -2,6 +2,8 @@ import { Component, useState, onMounted, onWillUnmount, onWillUpdateProps, useRe
 import { useService } from "@web/core/utils/hooks";
 import { Domain } from "@web/core/domain";
 import { loadBundle } from "@web/core/assets";
+import { _t } from "@web/core/l10n/translation";
+import { formatFloat } from "@web/core/utils/numbers";
 
 const PIE_COLOR_PALETTE = ["#C8102E", "#B8860B", "#0F766E", "#3730A3", "#831843", "#0891B2", "#65A30D", "#EA580C"];
 
@@ -130,14 +132,16 @@ export class DashboardWidget extends Component {
         if (this.state.alertCount == null) {
             return "";
         }
-        return `${this.state.alertCount} bản ghi khớp điều kiện`;
+        return _t("%s matching records", this.state.alertCount);
     }
 
     formatNumber(value) {
         if (value == null) {
             return "0";
         }
-        return new Intl.NumberFormat("vi-VN").format(value);
+        // Dấu phân cách theo ngôn ngữ của người xem (res.lang): "7.210" với
+        // tiếng Việt là 7210, còn người đọc tiếng Anh sẽ hiểu là 7,21.
+        return formatFloat(value, { digits: [false, 3], trailingZeros: false });
     }
 
     onDeleteClick(ev) {
@@ -232,7 +236,7 @@ export class DashboardWidget extends Component {
             await this.loadWidgetData(props);
             this.state.error = null;
         } catch (error) {
-            this.state.error = error.data?.message || error.message || "Không tải được dữ liệu.";
+            this.state.error = error.data?.message || error.message || _t("Could not load the data.");
         }
     }
 
@@ -455,6 +459,12 @@ export class DashboardWidget extends Component {
                         chart.update();
                     }
                 },
+                // Trục số theo res.lang của người xem như KPI. Để mặc định thì
+                // Chart.js lấy locale của trình duyệt: người dùng tiếng Anh trên
+                // máy cài tiếng Việt thấy "200.000" và đọc thành 200.
+                ...(isPie ? {} : {
+                    scales: { y: { ticks: { callback: (value) => this.formatNumber(value) } } },
+                }),
                 plugins: {
                     legend: {
                         // Biểu đồ tròn BẮT BUỘC có chú thích: mỗi lát là một
@@ -483,8 +493,10 @@ export class DashboardWidget extends Component {
                             // Với biểu đồ tròn, con số tuyệt đối một mình khó
                             // đọc — kèm % để thấy ngay tỷ trọng.
                             label: (ctx) => {
-                                const value = ctx.parsed ?? 0;
-                                const formatted = new Intl.NumberFormat("vi-VN").format(value);
+                                // Tròn: ctx.parsed là con số. Cột/đường: là {x, y}
+                                // — định dạng nguyên object thì tooltip ra "NaN".
+                                const value = (isPie ? ctx.parsed : ctx.parsed?.y) ?? 0;
+                                const formatted = this.formatNumber(value);
                                 if (!isPie) {
                                     return ` ${formatted}`;
                                 }
@@ -546,7 +558,7 @@ export class DashboardWidget extends Component {
             ? Domain.or(groupDomains.slice(0, groupIndex + 1).map((d) => new Domain(d))).toList()
             : groupDomains[groupIndex];
         const label = isCumulative
-            ? `đến ${labels[groupIndex]}`
+            ? _t("up to %s", labels[groupIndex])
             : labels[groupIndex];
         await this.openGroupRows({ model, baseDomain, extraDomain, title, label });
     }
@@ -616,7 +628,7 @@ export class DashboardWidget extends Component {
 
     formatGroupLabel(group, groupByField) {
         if (!groupByField) {
-            return "Tổng";
+            return _t("Total");
         }
         const key = Object.keys(group).find((k) => k === groupByField.name || k.startsWith(groupByField.name + ":"));
         const value = key ? group[key] : null;
@@ -627,7 +639,7 @@ export class DashboardWidget extends Component {
         // ORM trả về `false`. `value != null` cho `false` là TRUE nên nhánh cũ
         // in thẳng ra chữ "false" trên biểu đồ/bảng — vô nghĩa với người dùng.
         if (value === false || value === null || value === undefined || value === "") {
-            return "Chưa xác định";
+            return _t("Not set");
         }
         // Field selection: đổi giá trị kỹ thuật ('0', 'sale') sang nhãn hiển thị.
         if (groupByField.selection && groupByField.selection.length) {

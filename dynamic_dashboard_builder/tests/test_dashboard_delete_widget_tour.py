@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardDeleteWidgetTour(HttpCase):
+class TestDashboardDeleteWidgetTour(DashboardEnglishUiTourCase):
 
     def test_delete_widget_in_edit_mode(self):
         self.env.ref('base.user_admin').group_ids = [

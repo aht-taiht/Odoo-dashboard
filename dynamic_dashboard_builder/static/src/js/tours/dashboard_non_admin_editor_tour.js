@@ -13,7 +13,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_non_admin_edi
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget:contains('New Bar Chart')",
             run: "click",
         },
         {
@@ -46,7 +46,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_non_admin_edi
         // group_erp_manager), pick Model/Measure ở trên phải KHÔNG bị AccessError,
         // và chart phải render được nhờ resolve_model/resolve_field.
         {
-            trigger: ".o_dashboard_widget.o_chart_ready:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget.o_chart_ready:contains('New Bar Chart')",
         },
     ],
 });

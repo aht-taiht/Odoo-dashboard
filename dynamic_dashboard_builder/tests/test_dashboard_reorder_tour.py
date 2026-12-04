@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardReorderTour(HttpCase):
+class TestDashboardReorderTour(DashboardEnglishUiTourCase):
 
     def test_drag_reorder_persists_sequence(self):
         self.env.ref('base.user_admin').group_ids = [

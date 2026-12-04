@@ -3,13 +3,13 @@
     <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
          Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
     <record id="dashboard_accounting_main" model="dynamic.dashboard.builder">
-        <field name="name">Dashboard Kế toán</field>
+        <field name="name">Accounting Dashboard</field>
         <field name="group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
     </record>
 
     <!-- ===== Query ===== -->
     <record id="query_acc_revenue" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Tong_Doanh_Thu</field>
+        <field name="name">Q_Acc_Total_Revenue</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
@@ -17,7 +17,7 @@
     </record>
 
     <record id="query_acc_receivable" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Cong_No_Phai_Thu</field>
+        <field name="name">Q_Acc_Receivables</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_residual"/>
@@ -25,7 +25,7 @@
     </record>
 
     <record id="query_acc_vendor_bills" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Tong_Chi_Phi_Mua_Vao</field>
+        <field name="name">Q_Acc_Total_Purchases</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'in_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
@@ -34,13 +34,13 @@
 
     <!-- Domain ngày động: xem ghi chú cùng loại ở module kho vận. -->
     <record id="query_acc_overdue" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Hoa_Don_Qua_Han</field>
+        <field name="name">Q_Acc_Overdue_Invoices</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ['not_paid', 'partial']), ('invoice_date_due', '&lt;', context_today().strftime('%Y-%m-%d'))]</field>
     </record>
 
     <record id="query_acc_revenue_monthly" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Doanh_Thu_Theo_Thang</field>
+        <field name="name">Q_Acc_Revenue_By_Month</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
@@ -50,7 +50,7 @@
     </record>
 
     <record id="query_acc_by_journal" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Doanh_Thu_Theo_Nhat_Ky</field>
+        <field name="name">Q_Acc_Revenue_By_Journal</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
@@ -59,7 +59,7 @@
     </record>
 
     <record id="query_acc_by_customer" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Doanh_Thu_Theo_KH</field>
+        <field name="name">Q_Acc_Revenue_By_Customer</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
@@ -68,7 +68,7 @@
     </record>
 
     <record id="query_acc_debt_by_customer" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Cong_No_Theo_KH</field>
+        <field name="name">Q_Acc_Receivables_By_Customer</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('payment_state', 'in', ['not_paid', 'partial'])]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_residual"/>
@@ -77,7 +77,7 @@
     </record>
 
     <record id="query_acc_top_invoices" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Hoa_Don_Lon_Nhat</field>
+        <field name="name">Q_Acc_Largest_Invoices</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
         <field name="measure_field_id" ref="account.field_account_move__amount_total"/>
@@ -85,7 +85,7 @@
     </record>
 
     <record id="query_acc_recent" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Acc_Hoa_Don_Gan_Day</field>
+        <field name="name">Q_Acc_Recent_Invoices</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted')]</field>
     </record>
@@ -95,7 +95,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_revenue"/>
         <field name="type">kpi</field>
-        <field name="title">Tổng doanh thu hoá đơn</field>
+        <field name="title">Total invoiced revenue</field>
         <field name="icon">fa-money</field>
         <field name="color">primary</field>
         <field name="grid_column">3</field>
@@ -106,7 +106,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_receivable"/>
         <field name="type">kpi</field>
-        <field name="title">Công nợ phải thu</field>
+        <field name="title">Accounts receivable</field>
         <field name="icon">fa-hand-holding-usd</field>
         <field name="color">indigo</field>
         <field name="grid_column">3</field>
@@ -117,7 +117,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_vendor_bills"/>
         <field name="type">kpi</field>
-        <field name="title">Tổng chi phí mua vào</field>
+        <field name="title">Total purchase costs</field>
         <field name="icon">fa-shopping-bag</field>
         <field name="color">jade</field>
         <field name="grid_column">3</field>
@@ -128,7 +128,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_overdue"/>
         <field name="type">alert</field>
-        <field name="title">Hoá đơn quá hạn thanh toán</field>
+        <field name="title">Overdue invoices</field>
         <field name="icon">fa-exclamation-triangle</field>
         <field name="color">gold</field>
         <field name="grid_column">3</field>
@@ -141,7 +141,7 @@
         <field name="query_id" ref="query_acc_revenue_monthly"/>
         <field name="type">chart</field>
         <field name="chart_type">bar</field>
-        <field name="title">Doanh thu theo tháng</field>
+        <field name="title">Revenue by month</field>
         <field name="icon">fa-line-chart</field>
         <field name="color">primary</field>
         <field name="grid_column">8</field>
@@ -153,7 +153,7 @@
         <field name="query_id" ref="query_acc_by_journal"/>
         <field name="type">chart</field>
         <field name="chart_type">pie</field>
-        <field name="title">Doanh thu theo sổ nhật ký</field>
+        <field name="title">Revenue by journal</field>
         <field name="icon">fa-pie-chart</field>
         <field name="color">gold</field>
         <field name="grid_column">4</field>
@@ -165,7 +165,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_by_customer"/>
         <field name="type">table</field>
-        <field name="title">Doanh thu theo khách hàng</field>
+        <field name="title">Revenue by customer</field>
         <field name="icon">fa-users</field>
         <field name="color">jade</field>
         <field name="grid_column">6</field>
@@ -176,7 +176,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_debt_by_customer"/>
         <field name="type">table</field>
-        <field name="title">Công nợ còn lại theo khách hàng</field>
+        <field name="title">Outstanding balance by customer</field>
         <field name="icon">fa-table</field>
         <field name="color">plum</field>
         <field name="grid_column">6</field>
@@ -188,7 +188,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_top_invoices"/>
         <field name="type">list</field>
-        <field name="title">Hoá đơn giá trị lớn nhất</field>
+        <field name="title">Largest invoices</field>
         <field name="icon">fa-trophy</field>
         <field name="color">indigo</field>
         <field name="limit">5</field>
@@ -200,7 +200,7 @@
         <field name="dashboard_id" ref="dashboard_accounting_main"/>
         <field name="query_id" ref="query_acc_recent"/>
         <field name="type">activity</field>
-        <field name="title">Hoá đơn gần đây</field>
+        <field name="title">Recent invoices</field>
         <field name="icon">fa-clock-o</field>
         <field name="color">primary</field>
         <field name="limit">10</field>

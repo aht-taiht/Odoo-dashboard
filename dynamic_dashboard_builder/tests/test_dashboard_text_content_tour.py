@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardTextContentTour(HttpCase):
+class TestDashboardTextContentTour(DashboardEnglishUiTourCase):
 
     def test_text_widget_content_editable_and_hides_model_section(self):
         self.env.ref('base.user_admin').group_ids = [

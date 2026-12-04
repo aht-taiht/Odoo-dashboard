@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardChartRenderTour(HttpCase):
+class TestDashboardChartRenderTour(DashboardEnglishUiTourCase):
 
     def test_chart_widget_renders_real_data(self):
         self.env['dynamic.dashboard.builder'].search([]).unlink()

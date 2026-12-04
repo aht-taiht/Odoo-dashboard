@@ -24,19 +24,19 @@
          (Đo trên tenant thật: 8 nhóm trực tiếp vs 25 nhóm sau khi mở rộng, cả 4
          nhóm mà các dashboard mẫu yêu cầu đều chỉ nằm trong phần mở rộng.) -->
     <record id="dynamic_dashboard_builder_visibility_rule" model="ir.rule">
-        <field name="name">Dashboard: hiển thị theo Visible To</field>
+        <field name="name">Dashboard: visible to its Visible To groups</field>
         <field name="model_id" ref="model_dynamic_dashboard_builder"/>
         <field name="domain_force">['|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids)]</field>
     </record>
 
     <record id="dynamic_dashboard_builder_widget_visibility_rule" model="ir.rule">
-        <field name="name">Dashboard Widget: hiển thị theo Visible To của dashboard cha</field>
+        <field name="name">Dashboard Widget: visible with its dashboard</field>
         <field name="model_id" ref="model_dynamic_dashboard_builder_widget"/>
         <field name="domain_force">['|', ('dashboard_id.group_ids', '=', False), ('dashboard_id.group_ids', 'in', user.all_group_ids.ids)]</field>
     </record>
 
     <record id="dynamic_dashboard_builder_query_visibility_rule" model="ir.rule">
-        <field name="name">Dashboard Query: hiển thị nếu chưa gắn dashboard nào hoặc có ít nhất 1 widget truy cập được</field>
+        <field name="name">Dashboard Query: visible when unused or used by a visible widget</field>
         <field name="model_id" ref="model_dynamic_dashboard_builder_query"/>
         <field name="domain_force">['|', ('widget_ids', '=', False), '|', ('widget_ids.dashboard_id.group_ids', '=', False), ('widget_ids.dashboard_id.group_ids', 'in', user.all_group_ids.ids)]</field>
     </record>

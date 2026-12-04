@@ -2,6 +2,7 @@ import { Component, useState } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
 import { ModelSelector } from "@web/core/model_selector/model_selector";
 import { useService } from "@web/core/utils/hooks";
+import { _t } from "@web/core/l10n/translation";
 
 export class QueryBuilderDialog extends Component {
     static template = "dynamic_dashboard_builder.QueryBuilderDialog";
@@ -16,7 +17,7 @@ export class QueryBuilderDialog extends Component {
         this.orm = useService("orm");
         this.notification = useService("notification");
         this.state = useState({
-            name: "Query mới",
+            name: _t("New Query"),
             modelTechnical: "",
             modelLabel: "",
         });
@@ -45,7 +46,7 @@ export class QueryBuilderDialog extends Component {
             // cho model khi server thực sự từ chối nó.
             this.notification.add(
                 error.data?.message ||
-                    "Không liên hệ được máy chủ để kiểm tra model. Vui lòng thử lại.",
+                    _t("Could not reach the server to check the model. Please try again."),
                 { type: "danger" },
             );
             return;

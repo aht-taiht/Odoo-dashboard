@@ -5,17 +5,17 @@
             <div class="o_dashboard_toolbar">
                 <div class="o_dashboard_actions">
                     <button class="btn btn-light o_dashboard_action_btn o_dashboard_print"
-                            title="In dashboard" aria-label="In dashboard"
+                            title="Print dashboard" aria-label="Print dashboard"
                             t-on-click="printDashboard">
                         <i class="fa fa-print"/>
                     </button>
                     <button class="btn btn-light o_dashboard_action_btn o_dashboard_export_pdf"
-                            title="Xuất PDF" aria-label="Xuất PDF"
+                            title="Export PDF" aria-label="Export PDF"
                             t-on-click="exportPdf">
                         <i class="fa fa-file-pdf-o"/>
                     </button>
                     <button class="btn btn-light o_dashboard_action_btn o_dashboard_share"
-                            title="Chia sẻ link" aria-label="Chia sẻ link"
+                            title="Share link" aria-label="Share link"
                             t-on-click="shareLink">
                         <i class="fa fa-share-alt"/>
                     </button>
@@ -31,10 +31,10 @@
                             t-att-class="{ active: state.isEditMode }"
                             t-on-click="toggleEditMode">
                         <t t-if="state.isEditMode">
-                            <i class="fa fa-eye"/> Chế độ xem
+                            <i class="fa fa-eye"/> View mode
                         </t>
                         <t t-else="">
-                            <i class="fa fa-pencil"/> Chế độ sửa
+                            <i class="fa fa-pencil"/> Edit mode
                         </t>
                     </button>
                 </div>

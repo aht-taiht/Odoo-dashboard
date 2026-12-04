@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardMeasureHidesUnstoredFieldsTour(HttpCase):
+class TestDashboardMeasureHidesUnstoredFieldsTour(DashboardEnglishUiTourCase):
     """Cùng nguyên nhân với test Group By: Số đo cũng phải lọc field không
     store=True (vd sale.order.amount_to_invoice), nếu không aggregate sẽ
     crash ValueError tương tự khi render chart/KPI.

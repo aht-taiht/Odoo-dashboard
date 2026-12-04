@@ -9,11 +9,11 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_add_widget_to
             run: "click",
         },
         {
-            trigger: ".o_palette_item:contains('Số KPI')",
+            trigger: ".o_palette_item:contains('KPI Number')",
             run: "click",
         },
         {
-            trigger: ".o_dashboard_canvas .o_dashboard_widget:contains('KPI mới')",
+            trigger: ".o_dashboard_canvas .o_dashboard_widget:contains('New KPI')",
         },
     ],
 });

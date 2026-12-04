@@ -18,11 +18,11 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_t
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget:contains('New Bar Chart')",
         },
         // 3. Chọn widget vừa thêm
         {
-            trigger: ".o_dashboard_widget:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget:contains('New Bar Chart')",
             run: "click",
         },
         {
@@ -58,7 +58,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_t
         },
         // 6. Chart phải render với dữ liệu thật
         {
-            trigger: ".o_dashboard_widget.o_chart_ready:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget.o_chart_ready:contains('New Bar Chart')",
         },
         // 7. Đổi màu sang gold
         {
@@ -66,14 +66,14 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_t
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('Bar Chart mới') .fa.o_icon_gold",
+            trigger: ".o_dashboard_widget:contains('New Bar Chart') .fa.o_icon_gold",
         },
         // 8. Kéo giãn độ rộng ra tối đa
         {
-            trigger: ".o_dashboard_widget:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget:contains('New Bar Chart')",
             async run() {
                 const widget = Array.from(document.querySelectorAll(".o_dashboard_widget")).find((el) =>
-                    el.textContent.includes("Bar Chart mới")
+                    el.textContent.includes("New Bar Chart")
                 );
                 const handle = widget.querySelector(".o_widget_resize_h");
                 const rect = handle.getBoundingClientRect();
@@ -84,7 +84,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_t
             },
         },
         {
-            trigger: ".o_dashboard_widget.o_resize_saved:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget.o_resize_saved:contains('New Bar Chart')",
         },
         // 9. Thoát Chế độ sửa — palette và property panel phải biến mất
         {
@@ -95,7 +95,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_t
             trigger: ".o_dynamic_dashboard_builder_action:not(:has(.o_dashboard_palette))",
         },
         {
-            trigger: ".o_dashboard_widget.o_chart_ready:contains('Bar Chart mới')",
+            trigger: ".o_dashboard_widget.o_chart_ready:contains('New Bar Chart')",
         },
     ],
 });

@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder_sales
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_kpi_avg
+msgid "Average order value"
+msgstr "Giá trị đơn trung bình"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_kpi_count
+msgid "Confirmed orders"
+msgstr "Số đơn đã xác nhận"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:ir.actions.client,name:dynamic_dashboard_builder_sales.action_dashboard_sales model:ir.ui.menu,name:dynamic_dashboard_builder_sales.menu_dashboard_sales
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_list_top_orders
+msgid "Largest orders"
+msgstr "Đơn hàng lớn nhất"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_alert_quotations
+msgid "Pending quotations"
+msgstr "Báo giá chờ xử lý"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_activity_recent
+msgid "Recent orders"
+msgstr "Đơn hàng gần đây"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_table_customer
+msgid "Revenue by customer"
+msgstr "Doanh thu theo khách hàng"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_chart_monthly
+msgid "Revenue by month"
+msgstr "Doanh thu theo tháng"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_chart_salesperson
+msgid "Revenue by salesperson"
+msgstr "Doanh thu theo nhân viên bán hàng"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder,name:dynamic_dashboard_builder_sales.dashboard_sales_main
+msgid "Sales Dashboard"
+msgstr "Dashboard Bán hàng"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_chart_team
+msgid "Share by sales team"
+msgstr "Tỷ trọng theo đội ngũ bán hàng"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_kpi_revenue
+msgid "Total revenue"
+msgstr "Tổng doanh thu"

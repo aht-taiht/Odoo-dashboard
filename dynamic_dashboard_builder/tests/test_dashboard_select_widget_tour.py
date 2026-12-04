@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardSelectWidgetTour(HttpCase):
+class TestDashboardSelectWidgetTour(DashboardEnglishUiTourCase):
 
     def test_click_widget_opens_property_panel(self):
         self.env.ref('base.user_admin').group_ids = [

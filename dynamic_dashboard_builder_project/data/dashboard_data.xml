@@ -3,13 +3,13 @@
     <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
          Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
     <record id="dashboard_project_main" model="dynamic.dashboard.builder">
-        <field name="name">Dashboard Dự án</field>
+        <field name="name">Project Dashboard</field>
         <field name="group_ids" eval="[(6, 0, [ref('project.group_project_user')])]"/>
     </record>
 
     <!-- ===== Query ===== -->
     <record id="query_project_open_tasks" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Dang_Mo</field>
+        <field name="name">Q_Project_Open_Tasks</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
         <field name="measure_field_id" ref="project.field_project_task__id"/>
@@ -17,7 +17,7 @@
     </record>
 
     <record id="query_project_active_projects" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_So_Du_An</field>
+        <field name="name">Q_Project_Active_Projects</field>
         <field name="model_id" ref="project.model_project_project"/>
         <field name="domain">[('active', '=', True)]</field>
         <field name="measure_field_id" ref="project.field_project_project__id"/>
@@ -25,7 +25,7 @@
     </record>
 
     <record id="query_project_allocated_hours" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Tong_Gio_Phan_Bo</field>
+        <field name="name">Q_Project_Allocated_Hours</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
         <field name="measure_field_id" ref="project.field_project_task__allocated_hours"/>
@@ -34,13 +34,13 @@
 
     <!-- Domain ngày động: xem ghi chú cùng loại ở module kho vận. -->
     <record id="query_project_overdue" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Qua_Han</field>
+        <field name="name">Q_Project_Overdue_Tasks</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False), ('date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]</field>
     </record>
 
     <record id="query_project_by_stage" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Theo_Giai_Doan</field>
+        <field name="name">Q_Project_Tasks_By_Stage</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
         <field name="measure_field_id" ref="project.field_project_task__id"/>
@@ -49,7 +49,7 @@
     </record>
 
     <record id="query_project_by_priority" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Theo_Uu_Tien</field>
+        <field name="name">Q_Project_Tasks_By_Priority</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
         <field name="measure_field_id" ref="project.field_project_task__id"/>
@@ -58,7 +58,7 @@
     </record>
 
     <record id="query_project_by_project" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Theo_Du_An</field>
+        <field name="name">Q_Project_Tasks_By_Project</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
         <field name="measure_field_id" ref="project.field_project_task__id"/>
@@ -67,7 +67,7 @@
     </record>
 
     <record id="query_project_by_assignee" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Theo_Nguoi_Phu_Trach</field>
+        <field name="name">Q_Project_Tasks_By_Assignee</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
         <field name="measure_field_id" ref="project.field_project_task__id"/>
@@ -76,7 +76,7 @@
     </record>
 
     <record id="query_project_recent" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_Project_Cong_Viec_Moi_Nhat</field>
+        <field name="name">Q_Project_Newest_Tasks</field>
         <field name="model_id" ref="project.model_project_task"/>
         <field name="domain">[('is_closed', '=', False)]</field>
     </record>
@@ -86,7 +86,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_open_tasks"/>
         <field name="type">kpi</field>
-        <field name="title">Công việc đang mở</field>
+        <field name="title">Open tasks</field>
         <field name="icon">fa-tasks</field>
         <field name="color">primary</field>
         <field name="grid_column">3</field>
@@ -97,7 +97,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_active_projects"/>
         <field name="type">kpi</field>
-        <field name="title">Số dự án đang chạy</field>
+        <field name="title">Active projects</field>
         <field name="icon">fa-folder-open</field>
         <field name="color">jade</field>
         <field name="grid_column">3</field>
@@ -108,7 +108,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_allocated_hours"/>
         <field name="type">kpi</field>
-        <field name="title">Tổng giờ phân bổ</field>
+        <field name="title">Allocated hours</field>
         <field name="icon">fa-hourglass-half</field>
         <field name="color">indigo</field>
         <field name="grid_column">3</field>
@@ -119,7 +119,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_overdue"/>
         <field name="type">alert</field>
-        <field name="title">Công việc quá hạn</field>
+        <field name="title">Overdue tasks</field>
         <field name="icon">fa-exclamation-triangle</field>
         <field name="color">gold</field>
         <field name="grid_column">3</field>
@@ -132,7 +132,7 @@
         <field name="query_id" ref="query_project_by_stage"/>
         <field name="type">chart</field>
         <field name="chart_type">bar</field>
-        <field name="title">Công việc theo giai đoạn</field>
+        <field name="title">Tasks by stage</field>
         <field name="icon">fa-line-chart</field>
         <field name="color">primary</field>
         <field name="grid_column">8</field>
@@ -144,7 +144,7 @@
         <field name="query_id" ref="query_project_by_priority"/>
         <field name="type">chart</field>
         <field name="chart_type">pie</field>
-        <field name="title">Công việc theo mức ưu tiên</field>
+        <field name="title">Tasks by priority</field>
         <field name="icon">fa-pie-chart</field>
         <field name="color">gold</field>
         <field name="grid_column">4</field>
@@ -156,7 +156,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_by_project"/>
         <field name="type">table</field>
-        <field name="title">Công việc theo dự án</field>
+        <field name="title">Tasks by project</field>
         <field name="icon">fa-table</field>
         <field name="color">jade</field>
         <field name="grid_column">6</field>
@@ -167,7 +167,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_by_assignee"/>
         <field name="type">table</field>
-        <field name="title">Khối lượng theo người phụ trách</field>
+        <field name="title">Workload by assignee</field>
         <field name="icon">fa-users</field>
         <field name="color">indigo</field>
         <field name="grid_column">6</field>
@@ -179,7 +179,7 @@
         <field name="dashboard_id" ref="dashboard_project_main"/>
         <field name="query_id" ref="query_project_recent"/>
         <field name="type">activity</field>
-        <field name="title">Công việc mới nhất</field>
+        <field name="title">Newest tasks</field>
         <field name="icon">fa-clock-o</field>
         <field name="color">plum</field>
         <field name="limit">10</field>

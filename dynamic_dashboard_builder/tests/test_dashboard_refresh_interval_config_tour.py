@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardRefreshIntervalConfigTour(HttpCase):
+class TestDashboardRefreshIntervalConfigTour(DashboardEnglishUiTourCase):
     """Non-dev user chọn chu kỳ tự động làm mới cho 1 widget qua dropdown
     trong Property Panel, thuần point-and-click.
     """

@@ -46,12 +46,12 @@ class DynamicDashboardQuery(models.Model):
     domain = fields.Char(default='[]')
     measure_field_id = fields.Many2one('ir.model.fields', string='Measure Field')
     aggregator = fields.Selection(
-        [('sum', 'Tổng'), ('avg', 'Trung bình'), ('count', 'Đếm'), ('min', 'Nhỏ nhất'), ('max', 'Lớn nhất')],
+        [('sum', 'Sum'), ('avg', 'Average'), ('count', 'Count'), ('min', 'Minimum'), ('max', 'Maximum')],
         default='sum',
     )
     group_by_field_id = fields.Many2one('ir.model.fields', string='Group By Field')
     group_by_granularity = fields.Selection(
-        [('day', 'Ngày'), ('week', 'Tuần'), ('month', 'Tháng'), ('quarter', 'Quý'), ('year', 'Năm')],
+        [('day', 'Day'), ('week', 'Week'), ('month', 'Month'), ('quarter', 'Quarter'), ('year', 'Year')],
     )
     widget_ids = fields.One2many('dynamic.dashboard.builder.widget', 'query_id', string='Widgets')
 
@@ -59,9 +59,9 @@ class DynamicDashboardQuery(models.Model):
     def _check_domain(self):
         for rec in self:
             if not self._is_valid_domain_expression(rec.domain or '[]'):
-                raise ValidationError(
-                    "Bộ lọc không hợp lệ — vui lòng dùng bộ chọn điều kiện, không gõ tay."
-                )
+                raise ValidationError(_(
+                    "Invalid filter: please build it with the condition picker instead of typing it."
+                ))
 
     @api.model
     def _is_valid_domain_expression(self, domain_string):
@@ -111,10 +111,10 @@ class DynamicDashboardQuery(models.Model):
         for rec in self:
             for field in (rec.measure_field_id, rec.group_by_field_id):
                 if field and not field.store:
-                    raise ValidationError(
-                        "Field '%s' không thể dùng cho Số đo/Nhóm theo vì không được lưu "
-                        "trực tiếp trong database (field tính toán không store)." % field.name
-                    )
+                    raise ValidationError(_(
+                        "Field '%s' cannot be used as Measure or Group By because it is not "
+                        "stored in the database (computed field without store).", field.name,
+                    ))
 
     @api.constrains('model_id', 'measure_field_id', 'group_by_field_id')
     def _check_fields_belong_to_model(self):
@@ -126,8 +126,8 @@ class DynamicDashboardQuery(models.Model):
             for field in (rec.measure_field_id, rec.group_by_field_id):
                 if field and field.model_id != rec.model_id:
                     raise ValidationError(_(
-                        "Field '%(field)s' thuộc model '%(field_model)s', không dùng được "
-                        "cho nguồn dữ liệu '%(model)s'. Hãy chọn lại Số đo / Nhóm theo.",
+                        "Field '%(field)s' belongs to model '%(field_model)s' and cannot be "
+                        "used with data source '%(model)s'. Pick the Measure / Group By again.",
                         field=field.name, field_model=field.model, model=rec.model_id.model,
                     ))
 
@@ -135,10 +135,10 @@ class DynamicDashboardQuery(models.Model):
     def _check_model_id_not_denylisted(self):
         for rec in self:
             if rec.model_id and self._is_model_denylisted(rec.model_id.model):
-                raise ValidationError(
-                    "Model '%s' là model kỹ thuật của hệ thống, không thể dùng làm nguồn "
-                    "dữ liệu cho dashboard." % rec.model_id.model
-                )
+                raise ValidationError(_(
+                    "Model '%s' is a technical system model and cannot be used as a "
+                    "dashboard data source.", rec.model_id.model,
+                ))
 
     @api.model
     def _is_model_denylisted(self, model_name):
@@ -168,9 +168,9 @@ class DynamicDashboardQuery(models.Model):
             visible = Widget.search_count([('query_id', '=', query.id)])
             if visible < len(query.sudo().widget_ids):
                 raise AccessError(_(
-                    "Query '%s' còn được dùng ở dashboard mà bạn không xem được, nên không "
-                    "thể sửa số liệu hay xoá nó. Hãy chọn '+ Tạo query mới...' để widget "
-                    "của bạn có query riêng.", query.name,
+                    "Query '%s' is also used on a dashboard you cannot see, so you cannot "
+                    "change its figures or delete it. Choose '+ Create new query...' to give "
+                    "your widget its own query.", query.name,
                 ))
 
     def get_widget_usage_count(self):
@@ -216,18 +216,18 @@ class DynamicDashboardQuery(models.Model):
         if not model.exists():
             return False
         if self._is_model_denylisted(model.model):
-            raise ValidationError(
-                "Model '%s' là model kỹ thuật của hệ thống, không thể dùng làm nguồn "
-                "dữ liệu cho dashboard." % model.model
-            )
+            raise ValidationError(_(
+                "Model '%s' is a technical system model and cannot be used as a "
+                "dashboard data source.", model.model,
+            ))
         if not self.env['ir.model.access'].check(model.model, 'read', raise_exception=False):
-            raise AccessError(_("Bạn không có quyền đọc dữ liệu của model '%s'.", model.model))
+            raise AccessError(_("You are not allowed to read the data of model '%s'.", model.model))
         return {'id': model.id, 'model': model.model, 'display_name': model.name}
 
     @api.model
     def resolve_field(self, model_name, field_id=None, field_name=None):
         if not self.env['ir.model.access'].check(model_name, 'read', raise_exception=False):
-            raise AccessError(_("Bạn không có quyền đọc dữ liệu của model '%s'.", model_name))
+            raise AccessError(_("You are not allowed to read the data of model '%s'.", model_name))
         IrField = self.env['ir.model.fields'].sudo()
         if field_id:
             field = IrField.browse(field_id)

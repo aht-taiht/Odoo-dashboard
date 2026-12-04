@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardGroupbyGranularityTour(HttpCase):
+class TestDashboardGroupbyGranularityTour(DashboardEnglishUiTourCase):
     """Design review gap: group_by_granularity tồn tại trên model từ lâu
     nhưng chưa từng có UI trong Property Panel và chưa được nối vào
     formattedReadGroup — non-dev user không có cách nào nhóm dữ liệu theo

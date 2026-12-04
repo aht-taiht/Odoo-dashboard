@@ -1,0 +1,82 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_kpi_avg
+msgid "Average order value"
+msgstr "Giá trị trung bình mỗi đơn"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:ir.actions.client,name:dynamic_dashboard_builder_pos.action_dashboard_pos
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_list_top
+msgid "Largest orders"
+msgstr "Đơn bán lớn nhất"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:ir.ui.menu,name:dynamic_dashboard_builder_pos.menu_dashboard_pos
+msgid "Overview Dashboard"
+msgstr "Dashboard tổng quan"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_kpi_revenue
+msgid "POS revenue"
+msgstr "Doanh thu POS"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder,name:dynamic_dashboard_builder_pos.dashboard_pos_main
+msgid "Point of Sale Dashboard"
+msgstr "Dashboard Bán lẻ (POS)"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_activity_recent
+msgid "Recent transactions"
+msgstr "Giao dịch gần đây"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_table_cashier
+msgid "Revenue by cashier"
+msgstr "Doanh thu theo thu ngân"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_chart_daily
+msgid "Revenue by day"
+msgstr "Doanh thu theo ngày"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_table_session
+msgid "Revenue by session"
+msgstr "Doanh thu theo phiên bán hàng"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_chart_config
+msgid "Share by point of sale"
+msgstr "Tỷ trọng theo điểm bán"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_kpi_count
+msgid "Transactions"
+msgstr "Số giao dịch"
+
+#. module: dynamic_dashboard_builder_pos
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_alert_draft
+msgid "Unfinished orders"
+msgstr "Đơn chưa hoàn tất"

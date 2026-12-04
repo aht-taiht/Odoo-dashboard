@@ -18,7 +18,7 @@ class TestDashboardGoldenPathTour(DashboardEnglishUiTourCase):
 
         self.start_tour("/odoo", "dynamic_dashboard_builder_golden_path_tour", login="admin")
 
-        widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'Bar Chart mới')])
+        widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'New Bar Chart')])
         self.assertEqual(len(widget), 1)
         self.assertEqual(widget.type, 'chart')
         self.assertEqual(widget.chart_type, 'bar')

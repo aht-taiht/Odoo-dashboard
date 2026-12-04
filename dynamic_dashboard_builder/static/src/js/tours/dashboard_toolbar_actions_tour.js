@@ -30,7 +30,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_toolbar_actio
         },
         // Nút Chế độ sửa vẫn phải hoạt động sau khi đổi bố cục toolbar.
         {
-            trigger: "button.o_dashboard_edit_toggle:contains('Chế độ sửa')",
+            trigger: "button.o_dashboard_edit_toggle:contains('Edit mode')",
             run: "click",
         },
         {
@@ -39,7 +39,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_toolbar_actio
         // Là nút toggle nên nhãn phải đổi để cho biết bấm tiếp sẽ đi đâu —
         // trước đây nhãn đứng im ở "Chế độ sửa" kể cả khi đang sửa.
         {
-            trigger: "button.o_dashboard_edit_toggle:contains('Chế độ xem')",
+            trigger: "button.o_dashboard_edit_toggle:contains('View mode')",
             run: "click",
         },
         // Bấm lại phải quay về chế độ xem: palette biến mất, nhãn trở lại.
@@ -47,7 +47,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_toolbar_actio
             trigger: ".o_dynamic_dashboard_builder_action:not(:has(.o_dashboard_palette))",
         },
         {
-            trigger: "button.o_dashboard_edit_toggle:contains('Chế độ sửa')",
+            trigger: "button.o_dashboard_edit_toggle:contains('Edit mode')",
         },
     ],
 });

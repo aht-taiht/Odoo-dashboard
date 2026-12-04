@@ -3,13 +3,13 @@
     <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
          Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
     <record id="dashboard_pos_main" model="dynamic.dashboard.builder">
-        <field name="name">Dashboard Bán lẻ (POS)</field>
+        <field name="name">Point of Sale Dashboard</field>
         <field name="group_ids" eval="[(6, 0, [ref('point_of_sale.group_pos_user')])]"/>
     </record>
 
     <!-- ===== Query ===== -->
     <record id="query_pos_revenue" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Doanh_Thu</field>
+        <field name="name">Q_POS_Revenue</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -17,7 +17,7 @@
     </record>
 
     <record id="query_pos_transaction_count" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_So_Giao_Dich</field>
+        <field name="name">Q_POS_Transactions</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__id"/>
@@ -25,7 +25,7 @@
     </record>
 
     <record id="query_pos_avg_basket" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Gia_Tri_TB_Moi_Don</field>
+        <field name="name">Q_POS_Average_Order_Value</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -33,13 +33,13 @@
     </record>
 
     <record id="query_pos_draft_orders" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Don_Chua_Hoan_Tat</field>
+        <field name="name">Q_POS_Unfinished_Orders</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', '=', 'draft')]</field>
     </record>
 
     <record id="query_pos_daily" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Doanh_Thu_Theo_Ngay</field>
+        <field name="name">Q_POS_Revenue_By_Day</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -49,7 +49,7 @@
     </record>
 
     <record id="query_pos_by_config" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Doanh_Thu_Theo_Diem_Ban</field>
+        <field name="name">Q_POS_Revenue_By_Point_Of_Sale</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -58,7 +58,7 @@
     </record>
 
     <record id="query_pos_by_session" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Doanh_Thu_Theo_Phien</field>
+        <field name="name">Q_POS_Revenue_By_Session</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -67,7 +67,7 @@
     </record>
 
     <record id="query_pos_by_cashier" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Doanh_Thu_Theo_Thu_Ngan</field>
+        <field name="name">Q_POS_Revenue_By_Cashier</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -76,7 +76,7 @@
     </record>
 
     <record id="query_pos_top_orders" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Don_Ban_Lon_Nhat</field>
+        <field name="name">Q_POS_Largest_Orders</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
         <field name="measure_field_id" ref="point_of_sale.field_pos_order__amount_total"/>
@@ -84,7 +84,7 @@
     </record>
 
     <record id="query_pos_recent" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_POS_Giao_Dich_Gan_Day</field>
+        <field name="name">Q_POS_Recent_Transactions</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="domain">[('state', 'in', ['paid', 'done', 'invoiced'])]</field>
     </record>
@@ -94,7 +94,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_revenue"/>
         <field name="type">kpi</field>
-        <field name="title">Doanh thu POS</field>
+        <field name="title">POS revenue</field>
         <field name="icon">fa-money</field>
         <field name="color">primary</field>
         <field name="grid_column">3</field>
@@ -105,7 +105,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_transaction_count"/>
         <field name="type">kpi</field>
-        <field name="title">Số giao dịch</field>
+        <field name="title">Transactions</field>
         <field name="icon">fa-shopping-basket</field>
         <field name="color">jade</field>
         <field name="grid_column">3</field>
@@ -116,7 +116,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_avg_basket"/>
         <field name="type">kpi</field>
-        <field name="title">Giá trị trung bình mỗi đơn</field>
+        <field name="title">Average order value</field>
         <field name="icon">fa-balance-scale</field>
         <field name="color">indigo</field>
         <field name="grid_column">3</field>
@@ -127,7 +127,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_draft_orders"/>
         <field name="type">alert</field>
-        <field name="title">Đơn chưa hoàn tất</field>
+        <field name="title">Unfinished orders</field>
         <field name="icon">fa-exclamation-triangle</field>
         <field name="color">gold</field>
         <field name="grid_column">3</field>
@@ -140,7 +140,7 @@
         <field name="query_id" ref="query_pos_daily"/>
         <field name="type">chart</field>
         <field name="chart_type">bar</field>
-        <field name="title">Doanh thu theo ngày</field>
+        <field name="title">Revenue by day</field>
         <field name="icon">fa-line-chart</field>
         <field name="color">primary</field>
         <field name="grid_column">8</field>
@@ -152,7 +152,7 @@
         <field name="query_id" ref="query_pos_by_config"/>
         <field name="type">chart</field>
         <field name="chart_type">pie</field>
-        <field name="title">Tỷ trọng theo điểm bán</field>
+        <field name="title">Share by point of sale</field>
         <field name="icon">fa-pie-chart</field>
         <field name="color">gold</field>
         <field name="grid_column">4</field>
@@ -164,7 +164,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_by_session"/>
         <field name="type">table</field>
-        <field name="title">Doanh thu theo phiên bán hàng</field>
+        <field name="title">Revenue by session</field>
         <field name="icon">fa-table</field>
         <field name="color">jade</field>
         <field name="grid_column">6</field>
@@ -175,7 +175,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_by_cashier"/>
         <field name="type">table</field>
-        <field name="title">Doanh thu theo thu ngân</field>
+        <field name="title">Revenue by cashier</field>
         <field name="icon">fa-user</field>
         <field name="color">indigo</field>
         <field name="grid_column">6</field>
@@ -187,7 +187,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_top_orders"/>
         <field name="type">list</field>
-        <field name="title">Đơn bán lớn nhất</field>
+        <field name="title">Largest orders</field>
         <field name="icon">fa-trophy</field>
         <field name="color">plum</field>
         <field name="limit">5</field>
@@ -199,7 +199,7 @@
         <field name="dashboard_id" ref="dashboard_pos_main"/>
         <field name="query_id" ref="query_pos_recent"/>
         <field name="type">activity</field>
-        <field name="title">Giao dịch gần đây</field>
+        <field name="title">Recent transactions</field>
         <field name="icon">fa-clock-o</field>
         <field name="color">primary</field>
         <field name="limit">10</field>

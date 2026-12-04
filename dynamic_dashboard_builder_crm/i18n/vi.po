@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder,name:dynamic_dashboard_builder_crm.dashboard_crm_main
+msgid "CRM Dashboard"
+msgstr "Dashboard CRM"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_chart_expected_daily
+msgid "Cumulative expected revenue by day (this year)"
+msgstr "Doanh thu dự kiến cộng dồn theo ngày (năm nay)"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:ir.actions.client,name:dynamic_dashboard_builder_crm.action_dashboard_crm model:ir.ui.menu,name:dynamic_dashboard_builder_crm.menu_dashboard_crm
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_kpi_expected
+msgid "Expected revenue"
+msgstr "Doanh thu kỳ vọng"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_table_salesperson
+msgid "Expected revenue by salesperson"
+msgstr "Doanh thu kỳ vọng theo nhân viên"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_list_top
+msgid "Highest-value opportunities"
+msgstr "Cơ hội giá trị cao nhất"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_activity_recent
+msgid "Newest opportunities"
+msgstr "Cơ hội mới nhất"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_kpi_open
+msgid "Open opportunities"
+msgstr "Số cơ hội đang mở"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_chart_source
+msgid "Opportunities by source"
+msgstr "Cơ hội theo nguồn"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_chart_pipeline
+msgid "Pipeline by stage"
+msgstr "Pipeline theo giai đoạn"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_alert_unassigned
+msgid "Unassigned opportunities"
+msgstr "Cơ hội chưa có người phụ trách"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_kpi_prorated
+msgid "Weighted forecast"
+msgstr "Dự báo có trọng số"

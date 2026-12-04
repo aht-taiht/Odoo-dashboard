@@ -13,7 +13,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_delete_widget
             run: "click",
         },
         {
-            trigger: ".modal-footer button.btn-danger:contains('Xoá')",
+            trigger: ".modal-footer button.btn-danger:contains('Delete')",
             run: "click",
         },
         {

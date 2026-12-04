@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardKpiRenderTour(HttpCase):
+class TestDashboardKpiRenderTour(DashboardEnglishUiTourCase):
 
     def test_kpi_widget_renders_real_aggregate(self):
         self.env['dynamic.dashboard.builder'].search([]).unlink()

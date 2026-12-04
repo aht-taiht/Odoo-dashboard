@@ -15,7 +15,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_auto_create_t
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('KPI mới')",
+            trigger: ".o_dashboard_widget:contains('New KPI')",
         },
     ],
 });

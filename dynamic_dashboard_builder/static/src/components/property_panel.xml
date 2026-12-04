@@ -2,33 +2,33 @@
 <templates xml:space="preserve">
     <t t-name="dynamic_dashboard_builder.PropertyPanel">
         <aside class="o_property_panel">
-            <h3>Thuộc tính</h3>
+            <h3>Properties</h3>
             <div class="o_prop_group">
-                <label>Tiêu đề widget</label>
+                <label>Widget title</label>
                 <input type="text" class="o_widget_title_input" t-att-value="props.widget.title" t-on-change="onTitleChange"/>
             </div>
             <div class="o_prop_group" t-if="showRefreshSection">
-                <label>Tự động làm mới</label>
+                <label>Auto refresh</label>
                 <select class="o_widget_refresh_interval_select" t-on-change="onRefreshIntervalChange">
-                    <option value="0" t-att-selected="props.widget.refresh_interval === '0'">Tắt</option>
-                    <option value="5" t-att-selected="props.widget.refresh_interval === '5'">5 giây</option>
-                    <option value="30" t-att-selected="props.widget.refresh_interval === '30'">30 giây</option>
-                    <option value="60" t-att-selected="props.widget.refresh_interval === '60'">1 phút</option>
-                    <option value="300" t-att-selected="props.widget.refresh_interval === '300'">5 phút</option>
-                    <option value="900" t-att-selected="props.widget.refresh_interval === '900'">15 phút</option>
+                    <option value="0" t-att-selected="props.widget.refresh_interval === '0'">Off</option>
+                    <option value="5" t-att-selected="props.widget.refresh_interval === '5'">5 seconds</option>
+                    <option value="30" t-att-selected="props.widget.refresh_interval === '30'">30 seconds</option>
+                    <option value="60" t-att-selected="props.widget.refresh_interval === '60'">1 minute</option>
+                    <option value="300" t-att-selected="props.widget.refresh_interval === '300'">5 minutes</option>
+                    <option value="900" t-att-selected="props.widget.refresh_interval === '900'">15 minutes</option>
                 </select>
             </div>
             <div class="o_prop_group" t-if="showCumulativeSection">
-                <label>Cách vẽ</label>
+                <label>Plot style</label>
                 <label class="o_cumulative_toggle">
                     <input type="checkbox" class="o_widget_cumulative_checkbox"
                            t-att-checked="props.widget.cumulative"
                            t-on-change="onCumulativeChange"/>
-                    <span>Cộng dồn (tổng lũy kế)</span>
+                    <span>Cumulative (running total)</span>
                 </label>
             </div>
             <div class="o_prop_group">
-                <label>Màu sắc</label>
+                <label>Color</label>
                 <div class="o_color_picker">
                     <t t-foreach="colorTokens" t-as="color" t-key="color">
                         <button t-attf-class="o_color_swatch o_color_swatch_{{color}}" t-att-data-color="color" t-on-click="() => this.onColorClick(color)"/>
@@ -36,7 +36,7 @@
                 </div>
             </div>
             <div class="o_prop_group">
-                <label>Biểu tượng</label>
+                <label>Icon</label>
                 <div class="o_icon_picker">
                     <t t-foreach="iconTokens" t-as="icon" t-key="icon">
                         <button class="o_icon_swatch" t-att-data-icon="icon" t-on-click="() => this.onIconClick(icon)">
@@ -46,31 +46,31 @@
                 </div>
             </div>
             <div class="o_prop_group" t-if="showTargetInput">
-                <label>Mục tiêu (để tính %)</label>
+                <label>Target (for %)</label>
                 <input type="number" class="o_widget_target_input" t-att-value="props.widget.target_value" t-on-change="onTargetChange"/>
             </div>
             <div class="o_prop_group" t-if="showContentInput">
-                <label>Nội dung</label>
+                <label>Content</label>
                 <textarea class="o_widget_content_input" t-on-change="onContentChange" t-esc="props.widget.content"/>
             </div>
             <t t-if="showModelSection">
                 <div class="o_prop_group">
                     <label>Query</label>
                     <select class="o_query_selector" t-on-change="onQuerySelectChange">
-                        <option value="">-- Chưa chọn --</option>
+                        <option value="">-- Not selected --</option>
                         <t t-foreach="props.queries" t-as="q" t-key="q.id">
                             <option t-att-value="q.id" t-att-selected="isQuerySelected(q.id)" t-esc="q.name"/>
                         </t>
-                        <option value="__new__">+ Tạo query mới...</option>
+                        <option value="__new__">+ Create new query...</option>
                     </select>
                 </div>
                 <div class="o_prop_group">
-                    <label>Nguồn dữ liệu (Model)</label>
+                    <label>Data source (Model)</label>
                     <ModelSelector value="modelDisplayName" models="props.allowedModels" onModelSelected.bind="onModelSelected"/>
                     <div class="o_prop_model_display text-muted" t-if="modelTechnicalName" t-esc="modelTechnicalName"/>
                 </div>
                 <div class="o_prop_group o_prop_measure" t-if="modelTechnicalName">
-                    <label>Số đo</label>
+                    <label>Measure</label>
                     <ModelFieldSelector
                         resModel="modelTechnicalName"
                         path="measureFieldPath"
@@ -81,7 +81,7 @@
                     <div class="o_prop_measure_display text-muted" t-if="measureFieldPath" t-esc="measureFieldPath"/>
                 </div>
                 <div class="o_prop_group o_prop_groupby" t-if="showGroupBySection">
-                    <label>Nhóm theo</label>
+                    <label>Group by</label>
                     <ModelFieldSelector
                         resModel="modelTechnicalName"
                         path="groupByFieldPath"
@@ -91,19 +91,19 @@
                     />
                     <div class="o_prop_groupby_display text-muted" t-if="groupByFieldPath" t-esc="groupByFieldPath"/>
                     <div class="o_prop_granularity" t-if="showGranularitySection">
-                        <label>Đơn vị thời gian</label>
+                        <label>Time unit</label>
                         <select class="o_groupby_granularity_select" t-on-change="onGranularityChange">
-                            <option value="" t-att-selected="granularityValue === ''">-- Giá trị chính xác --</option>
-                            <option value="day" t-att-selected="granularityValue === 'day'">Ngày</option>
-                            <option value="week" t-att-selected="granularityValue === 'week'">Tuần</option>
-                            <option value="month" t-att-selected="granularityValue === 'month'">Tháng</option>
-                            <option value="quarter" t-att-selected="granularityValue === 'quarter'">Quý</option>
-                            <option value="year" t-att-selected="granularityValue === 'year'">Năm</option>
+                            <option value="" t-att-selected="granularityValue === ''">-- Exact value --</option>
+                            <option value="day" t-att-selected="granularityValue === 'day'">Day</option>
+                            <option value="week" t-att-selected="granularityValue === 'week'">Week</option>
+                            <option value="month" t-att-selected="granularityValue === 'month'">Month</option>
+                            <option value="quarter" t-att-selected="granularityValue === 'quarter'">Quarter</option>
+                            <option value="year" t-att-selected="granularityValue === 'year'">Year</option>
                         </select>
                     </div>
                 </div>
                 <div class="o_prop_group o_prop_domain" t-if="modelTechnicalName">
-                    <label>Bộ lọc</label>
+                    <label>Filter</label>
                     <DomainSelector
                         resModel="modelTechnicalName"
                         domain="domainValue"

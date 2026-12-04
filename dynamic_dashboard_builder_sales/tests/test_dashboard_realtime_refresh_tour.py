@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardRealtimeRefreshTour(HttpCase):
+class TestDashboardRealtimeRefreshTour(DashboardEnglishUiTourCase):
     """Widget có cấu hình 'Tự động làm mới' phải tự fetch lại dữ liệu theo
     đúng chu kỳ đã chọn, không cần người dùng reload trang hay thao tác gì.
     """

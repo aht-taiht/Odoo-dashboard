@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder - Inventory',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Inventory/Inventory',
     'summary': 'Ready-made Inventory dashboard: stock by product and location, open transfers, low-stock alerts',
     'author': 'RobertHoang',

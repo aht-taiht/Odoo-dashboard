@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardGroupbyHidesUnstoredFieldsTour(HttpCase):
+class TestDashboardGroupbyHidesUnstoredFieldsTour(DashboardEnglishUiTourCase):
     """Bug thật do người dùng phát hiện: chọn 1 field KHÔNG store=True (vd
     sale.order.tax_country_id, một field compute không lưu DB) làm "Nhóm theo"
     làm crash server với ValueError "Cannot convert ... to SQL because it is

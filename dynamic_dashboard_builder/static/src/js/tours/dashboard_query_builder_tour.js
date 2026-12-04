@@ -14,7 +14,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_query_builder
         },
         {
             trigger: ".o_query_selector",
-            run: "selectByLabel + Tạo query mới...",
+            run: "selectByLabel + Create new query...",
         },
         {
             trigger: ".o_query_builder_dialog input.o_qb_name_input",

@@ -1,0 +1,81 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder_accounting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder,name:dynamic_dashboard_builder_accounting.dashboard_accounting_main
+msgid "Accounting Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_kpi_receivable
+msgid "Accounts receivable"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:ir.actions.client,name:dynamic_dashboard_builder_accounting.action_dashboard_accounting
+msgid "Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_list_top
+msgid "Largest invoices"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_table_debt
+msgid "Outstanding balance by customer"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_alert_overdue
+msgid "Overdue invoices"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:ir.ui.menu,name:dynamic_dashboard_builder_accounting.menu_dashboard_accounting
+msgid "Overview Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_activity_recent
+msgid "Recent invoices"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_table_customer
+msgid "Revenue by customer"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_chart_journal
+msgid "Revenue by journal"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_chart_monthly
+msgid "Revenue by month"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_kpi_revenue
+msgid "Total invoiced revenue"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_kpi_vendor
+msgid "Total purchase costs"
+msgstr ""

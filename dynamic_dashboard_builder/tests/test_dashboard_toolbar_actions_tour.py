@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardToolbarActionsTour(HttpCase):
+class TestDashboardToolbarActionsTour(DashboardEnglishUiTourCase):
 
     def test_toolbar_shows_actions_and_edit_toggle_still_works(self):
         """Toolbar có 3 nút hành động (In / Xuất PDF / Chia sẻ) đặt trước nút

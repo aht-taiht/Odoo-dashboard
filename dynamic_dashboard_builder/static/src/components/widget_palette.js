@@ -1,24 +1,28 @@
 import { Component } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
 
-const WIDGET_TYPES = [
-    { type: "kpi", label: "Số KPI", icon: "fa-tachometer" },
-    { type: "progress", label: "Tiến độ", icon: "fa-tasks" },
-    { type: "bar", label: "Bar Chart", icon: "fa-bar-chart" },
-    { type: "line", label: "Line Chart", icon: "fa-line-chart" },
-    { type: "pie", label: "Pie Chart", icon: "fa-pie-chart" },
-    { type: "area", label: "Area Chart", icon: "fa-area-chart" },
-    { type: "table", label: "Bảng dữ liệu", icon: "fa-table" },
-    { type: "list", label: "Top List", icon: "fa-list" },
-    { type: "activity", label: "Hoạt động", icon: "fa-bell" },
-    { type: "alert", label: "Cảnh báo", icon: "fa-exclamation-triangle" },
-    { type: "text", label: "Văn bản", icon: "fa-file-text-o" },
-];
+// Nhãn dựng trong getter để _t chạy sau khi bản dịch đã nạp.
+function widgetTypes() {
+    return [
+        { type: "kpi", label: _t("KPI Number"), icon: "fa-tachometer" },
+        { type: "progress", label: _t("Progress"), icon: "fa-tasks" },
+        { type: "bar", label: _t("Bar Chart"), icon: "fa-bar-chart" },
+        { type: "line", label: _t("Line Chart"), icon: "fa-line-chart" },
+        { type: "pie", label: _t("Pie Chart"), icon: "fa-pie-chart" },
+        { type: "area", label: _t("Area Chart"), icon: "fa-area-chart" },
+        { type: "table", label: _t("Data Table"), icon: "fa-table" },
+        { type: "list", label: _t("Top List"), icon: "fa-list" },
+        { type: "activity", label: _t("Activity"), icon: "fa-bell" },
+        { type: "alert", label: _t("Alert"), icon: "fa-exclamation-triangle" },
+        { type: "text", label: _t("Text"), icon: "fa-file-text-o" },
+    ];
+}
 
 export class WidgetPalette extends Component {
     static template = "dynamic_dashboard_builder.WidgetPalette";
     static props = { onAddWidget: Function };
 
     get widgetTypes() {
-        return WIDGET_TYPES;
+        return widgetTypes();
     }
 }

@@ -24,7 +24,7 @@ class TestDashboardNonAdminEditorTour(DashboardEnglishUiTourCase):
 
         self.start_tour("/odoo", "dynamic_dashboard_builder_non_admin_editor_tour", login="dashboard_editor_tour")
 
-        widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'Bar Chart mới')])
+        widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'New Bar Chart')])
         self.assertEqual(len(widget), 1)
         self.assertTrue(widget.query_id)
         self.assertEqual(widget.query_id.model_id.model, 'sale.order')

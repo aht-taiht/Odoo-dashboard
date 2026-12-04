@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardAutoCreateTour(HttpCase):
+class TestDashboardAutoCreateTour(DashboardEnglishUiTourCase):
     """Bug thật phát hiện khi user test thủ công: trên DB không có sẵn
     dynamic.dashboard.builder nào (fresh install, chưa có demo data), bấm "Chế độ sửa"
     rồi thêm widget từ palette sẽ vỡ với lỗi ORM thô "Missing required value
@@ -25,4 +25,4 @@ class TestDashboardAutoCreateTour(HttpCase):
         self.assertEqual(len(dashboard), 1)
         widget = self.env['dynamic.dashboard.builder.widget'].search([('dashboard_id', '=', dashboard.id)])
         self.assertEqual(len(widget), 1)
-        self.assertEqual(widget.title, 'KPI mới')
+        self.assertEqual(widget.title, 'New KPI')

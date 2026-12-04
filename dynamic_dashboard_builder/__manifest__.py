@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Productivity',
     'summary': 'No-code drag & drop dashboards on any model: KPIs, charts, tables, top lists, alerts and drill-down',
     'author': 'RobertHoang',
@@ -65,6 +65,7 @@
             'dynamic_dashboard_builder/static/src/js/tours/dashboard_toolbar_actions_tour.js',
             'dynamic_dashboard_builder/static/src/js/tours/dashboard_mobile_layout_tour.js',
             'dynamic_dashboard_builder/static/src/js/tours/dashboard_review_fixes_tours.js',
+            'dynamic_dashboard_builder/static/src/js/tours/dashboard_number_format_tour.js',
         ],
     },
     'installable': True,

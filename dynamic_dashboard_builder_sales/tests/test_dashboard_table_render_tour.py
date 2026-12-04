@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardTableRenderTour(HttpCase):
+class TestDashboardTableRenderTour(DashboardEnglishUiTourCase):
 
     def test_table_widget_renders_grouped_rows(self):
         self.env['dynamic.dashboard.builder'].search([]).unlink()

@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardResizeHTour(HttpCase):
+class TestDashboardResizeHTour(DashboardEnglishUiTourCase):
 
     def test_drag_resize_h_updates_grid_column(self):
         self.env.ref('base.user_admin').group_ids = [

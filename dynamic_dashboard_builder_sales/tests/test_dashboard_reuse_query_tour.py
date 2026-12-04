@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardReuseQueryTour(HttpCase):
+class TestDashboardReuseQueryTour(DashboardEnglishUiTourCase):
 
     def test_reuse_existing_query_for_another_widget(self):
         self.env.ref('base.user_admin').group_ids = [

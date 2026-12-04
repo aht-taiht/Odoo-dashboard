@@ -25,3 +25,4 @@ from . import test_dashboard_select_groupby_tour
 from . import test_dashboard_select_measure_tour
 from . import test_dashboard_select_model_tour
 from . import test_dashboard_table_render_tour
+from . import test_dashboard_sample_translation

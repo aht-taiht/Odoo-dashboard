@@ -1,0 +1,828 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "%s matching records"
+msgstr "%s bản ghi khớp điều kiện"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "+ Create new query..."
+msgstr "+ Tạo query mới..."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "-- Exact value --"
+msgstr "-- Giá trị chính xác --"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "-- Not selected --"
+msgstr "-- Chưa chọn --"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__60
+msgid "1 minute"
+msgstr "1 phút"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__900
+msgid "15 minutes"
+msgstr "15 phút"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__30
+msgid "30 seconds"
+msgstr "30 giây"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__300
+msgid "5 minutes"
+msgstr "5 phút"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__5
+msgid "5 seconds"
+msgstr "5 giây"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__activity
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.xml:0
+msgid "Add Widget"
+msgstr "Thêm Widget"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__aggregator
+msgid "Aggregator"
+msgstr "Phép tổng hợp"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__alert
+msgid "Alert"
+msgstr "Cảnh báo"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Are you sure you want to delete \"%s\"? This cannot be undone."
+msgstr "Bạn có chắc muốn xoá \"%s\"? Thao tác này không thể hoàn tác."
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__area
+msgid "Area"
+msgstr "Vùng"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Area Chart"
+msgstr "Area Chart"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__refresh_interval
+msgid "Auto Refresh"
+msgstr "Tự động làm mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Auto refresh"
+msgstr "Tự động làm mới"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__avg
+msgid "Average"
+msgstr "Trung bình"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__bar
+msgid "Bar"
+msgstr "Cột"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Bar Chart"
+msgstr "Bar Chart"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__chart
+msgid "Chart"
+msgstr "Biểu đồ"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__chart_type
+msgid "Chart Type"
+msgstr "Loại biểu đồ"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__color
+msgid "Color"
+msgstr "Màu sắc"
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_widget.py:0
+msgid "Column width (grid_column) must be between 1 and 12."
+msgstr "Độ rộng cột (grid_column) phải nằm trong khoảng 1-12."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__content
+msgid "Content"
+msgstr "Nội dung"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Could not copy automatically. Dashboard link: %s"
+msgstr "Không tự sao chép được. Link dashboard: %s"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "Could not load the data."
+msgstr "Không tải được dữ liệu."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.js:0 code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Could not reach the server to check the model. Please try again."
+msgstr "Không liên hệ được máy chủ để kiểm tra model. Vui lòng thử lại."
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__count
+msgid "Count"
+msgstr "Đếm"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Create New Query"
+msgstr "Tạo Query Mới"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__create_uid model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__create_uid model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__create_date model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__create_date model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__cumulative
+msgid "Cumulative"
+msgstr "Cộng dồn"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Cumulative (running total)"
+msgstr "Cộng dồn (tổng lũy kế)"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.actions.client,name:dynamic_dashboard_builder.action_dynamic_dashboard_builder model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__dashboard_id model:ir.ui.menu,name:dynamic_dashboard_builder.menu_dynamic_dashboard_builder_root
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: dynamic_dashboard_builder
+#: model:res.groups,name:dynamic_dashboard_builder.group_dashboard_editor
+msgid "Dashboard Editor"
+msgstr "Dashboard Editor"
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_list
+msgid "Dashboard Queries"
+msgstr "Truy vấn Dashboard"
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Dashboard Query"
+msgstr "Truy vấn Dashboard"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Dashboard link copied to the clipboard."
+msgstr "Đã sao chép link dashboard vào clipboard."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0 model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Data Source"
+msgstr "Nguồn dữ liệu"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__table
+msgid "Data Table"
+msgstr "Bảng dữ liệu"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Data source (Model)"
+msgstr "Nguồn dữ liệu (Model)"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__day
+msgid "Day"
+msgstr "Ngày"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Delete"
+msgstr "Xoá"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0 code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "Delete widget"
+msgstr "Xoá widget"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__display_name model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__display_name model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__domain
+msgid "Domain"
+msgstr "Bộ lọc"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+msgid "Drag to change the height"
+msgstr "Kéo để đổi chiều cao"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+msgid "Drag to change the width"
+msgstr "Kéo để đổi độ rộng"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.xml:0
+msgid "Drag to reorder"
+msgstr "Kéo để sắp xếp lại"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model,name:dynamic_dashboard_builder.model_dynamic_dashboard_builder model:res.groups.privilege,name:dynamic_dashboard_builder.res_groups_privilege_dashboard
+msgid "Dynamic Dashboard"
+msgstr "Dynamic Dashboard"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model,name:dynamic_dashboard_builder.model_dynamic_dashboard_builder_query
+msgid "Dynamic Dashboard Query"
+msgstr "Truy vấn Dynamic Dashboard"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model,name:dynamic_dashboard_builder.model_dynamic_dashboard_builder_widget
+msgid "Dynamic Dashboard Widget"
+msgstr "Widget Dynamic Dashboard"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Edit mode"
+msgstr "Chế độ sửa"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Export PDF"
+msgstr "Xuất PDF"
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "Field '%(field)s' belongs to model '%(field_model)s' and cannot be used with data source '%(model)s'. Pick the Measure / Group By again."
+msgstr "Field '%(field)s' thuộc model '%(field_model)s', không dùng được cho nguồn dữ liệu '%(model)s'. Hãy chọn lại Số đo / Nhóm theo."
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "Field '%s' cannot be used as Measure or Group By because it is not stored in the database (computed field without store)."
+msgstr "Field '%s' không thể dùng cho Số đo/Nhóm theo vì không được lưu trực tiếp trong database (field tính toán không store)."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Filter"
+msgstr "Bộ lọc"
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Filter (Domain)"
+msgstr "Bộ lọc (Domain)"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__content
+msgid "Free text shown by a Text widget."
+msgstr "Nội dung tự nhập cho widget Văn bản."
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__gold
+msgid "Gold"
+msgstr "Vàng"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__grid_column
+msgid "Grid Column"
+msgstr "Độ rộng cột"
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__group_by_field_id
+msgid "Group By Field"
+msgstr "Trường nhóm theo"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__group_by_granularity
+msgid "Group By Granularity"
+msgstr "Đơn vị thời gian"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Group by"
+msgstr "Nhóm theo"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__height
+msgid "Height"
+msgstr "Chiều cao"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__id model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__id model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__id
+msgid "ID"
+msgstr "ID"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "In the print dialog, choose \"Save as PDF\" as the destination to save the file."
+msgstr "Trong hộp thoại in, chọn đích đến là \"Save as PDF\" để lưu file."
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__indigo
+msgid "Indigo"
+msgstr "Chàm"
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "Invalid filter: please build it with the condition picker instead of typing it."
+msgstr "Bộ lọc không hợp lệ — vui lòng dùng bộ chọn điều kiện, không gõ tay."
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__jade
+msgid "Jade"
+msgstr "Ngọc bích"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__kpi
+msgid "KPI"
+msgstr "KPI"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "KPI Number"
+msgstr "Số KPI"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__write_uid model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__write_uid model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__write_date model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__write_date model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__limit
+msgid "Limit"
+msgstr "Giới hạn"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__line
+msgid "Line"
+msgstr "Đường"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Line Chart"
+msgstr "Line Chart"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__max
+msgid "Maximum"
+msgstr "Lớn nhất"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Measure"
+msgstr "Số đo"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__measure_field_id
+msgid "Measure Field"
+msgstr "Trường số đo"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__min
+msgid "Minimum"
+msgstr "Nhỏ nhất"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__model_id
+msgid "Model"
+msgstr "Model"
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "Model '%s' is a technical system model and cannot be used as a dashboard data source."
+msgstr "Model '%s' là model kỹ thuật của hệ thống, không thể dùng làm nguồn dữ liệu cho dashboard."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__month
+msgid "Month"
+msgstr "Tháng"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__name model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Activity"
+msgstr "Hoạt động mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Alert"
+msgstr "Cảnh báo mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Area Chart"
+msgstr "Area Chart mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Bar Chart"
+msgstr "Bar Chart mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Data Table"
+msgstr "Bảng dữ liệu mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New KPI"
+msgstr "KPI mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Line Chart"
+msgstr "Line Chart mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Pie Chart"
+msgstr "Pie Chart mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Progress"
+msgstr "Tiến độ mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.js:0
+msgid "New Query"
+msgstr "Query mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Text"
+msgstr "Văn bản mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "New Top List"
+msgstr "Danh sách mới"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "Not set"
+msgstr "Chưa xác định"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__refresh_interval__0
+msgid "Off"
+msgstr "Tắt"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__user_id
+msgid "Owner"
+msgstr "Người sở hữu"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__chart_type__pie
+msgid "Pie"
+msgstr "Tròn"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0
+msgid "Pie Chart"
+msgstr "Pie Chart"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Plot style"
+msgstr "Cách vẽ"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__cumulative
+msgid "Plot the running total instead of each group's own value, to see the figure grow over time. Not used for pie charts, whose slices already add up to one total."
+msgstr "Vẽ tổng lũy kế thay vì giá trị của riêng từng nhóm — dùng khi muốn thấy con số tăng dần theo thời gian. Không áp dụng cho biểu đồ tròn vì các lát vốn đã cộng thành một tổng."
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__plum
+msgid "Plum"
+msgstr "Mận"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__color__primary
+msgid "Primary"
+msgstr "Chính"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Print dashboard"
+msgstr "In dashboard"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__progress
+msgid "Progress"
+msgstr "Tiến độ"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Properties"
+msgstr "Thuộc tính"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__quarter
+msgid "Quarter"
+msgstr "Quý"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.actions.act_window,name:dynamic_dashboard_builder.action_dynamic_dashboard_builder_query model:ir.ui.menu,name:dynamic_dashboard_builder.menu_dynamic_dashboard_builder_query
+msgid "Queries"
+msgstr "Truy vấn (Queries)"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__query_id
+msgid "Query"
+msgstr "Query"
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "Query '%s' is also used on a dashboard you cannot see, so you cannot change its figures or delete it. Choose '+ Create new query...' to give your widget its own query."
+msgstr "Query '%s' còn được dùng ở dashboard mà bạn không xem được, nên không thể sửa số liệu hay xoá nó. Hãy chọn '+ Tạo query mới...' để widget của bạn có query riêng."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Query Name"
+msgstr "Tên Query"
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Read-only here: edit the filter with the condition picker in the dashboard designer (Property Panel) so the domain syntax stays valid."
+msgstr "Chỉ xem, không sửa tay tại đây — bộ lọc phải được chỉnh qua bộ chọn điều kiện (Property Panel) trong màn hình thiết kế Dashboard để tránh gõ sai cú pháp domain."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/query_builder_dialog.xml:0
+msgid "Save Query"
+msgstr "Lưu Query"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__sequence
+msgid "Sequence"
+msgstr "Trình tự"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "Share link"
+msgstr "Chia sẻ link"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__aggregator__sum
+msgid "Sum"
+msgstr "Tổng"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Target (for %)"
+msgstr "Mục tiêu (để tính %)"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__target_value
+msgid "Target Value"
+msgstr "Giá trị mục tiêu"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__target_value
+msgid "Target used to compute the percentage of a Progress widget."
+msgstr "Mục tiêu để tính % cho widget Tiến độ."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__text
+msgid "Text"
+msgstr "Văn bản"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,help:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__refresh_interval
+msgid "The widget reloads its data on this interval, without reloading the page."
+msgstr "Widget tự fetch lại dữ liệu theo chu kỳ này, không cần reload trang."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Time unit"
+msgstr "Đơn vị thời gian"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__title
+msgid "Title"
+msgstr "Tiêu đề"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/widget_palette.js:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_widget__type__list
+msgid "Top List"
+msgstr "Danh sách Top"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "Total"
+msgstr "Tổng"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_widget__type
+msgid "Type"
+msgstr "Loại"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.xml:0
+msgid "View mode"
+msgstr "Chế độ xem"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__group_ids
+msgid "Visible To"
+msgstr "Hiển thị cho"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__week
+msgid "Week"
+msgstr "Tuần"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0
+msgid "Widget title"
+msgstr "Tiêu đề widget"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder__widget_ids model:ir.model.fields,field_description:dynamic_dashboard_builder.field_dynamic_dashboard_builder_query__widget_ids
+msgid "Widgets"
+msgstr "Widgets"
+
+#. module: dynamic_dashboard_builder
+#: model_terms:ir.ui.view,arch_db:dynamic_dashboard_builder.view_dynamic_dashboard_builder_query_form
+msgid "Widgets Using This Query"
+msgstr "Widget đang dùng query này"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/property_panel.xml:0 model:ir.model.fields.selection,name:dynamic_dashboard_builder.selection__dynamic_dashboard_builder_query__group_by_granularity__year
+msgid "Year"
+msgstr "Năm"
+
+#. module: dynamic_dashboard_builder
+#. odoo-python
+#: code:addons/dynamic_dashboard_builder/models/dashboard_query.py:0
+msgid "You are not allowed to read the data of model '%s'."
+msgstr "Bạn không có quyền đọc dữ liệu của model '%s'."
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/dashboard_action/dashboard_action.js:0
+msgid "this widget"
+msgstr "widget này"
+
+#. module: dynamic_dashboard_builder
+#. odoo-javascript
+#: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
+msgid "up to %s"
+msgstr "đến %s"

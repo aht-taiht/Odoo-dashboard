@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardPieMultiColorTour(HttpCase):
+class TestDashboardPieMultiColorTour(DashboardEnglishUiTourCase):
     """Bug thật do người dùng phát hiện: Pie Chart luôn tô 1 màu duy nhất cho
     mọi lát (code cũ hardcode backgroundColor: "#C8102E" cho mọi điểm dữ liệu),
     nên dù có group_by chia nhiều lát, biểu đồ vẫn trông như 1 khối tròn đặc

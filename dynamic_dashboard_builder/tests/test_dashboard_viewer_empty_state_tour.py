@@ -1,9 +1,10 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase, new_test_user
+from odoo.tests.common import new_test_user
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardViewerEmptyStateTour(HttpCase):
+class TestDashboardViewerEmptyStateTour(DashboardEnglishUiTourCase):
     """Regression guard cho fix auto-create dashboard (xem
     test_dashboard_auto_create_tour.py): một Viewer thường (không có
     group_dashboard_editor, không có quyền create trên dynamic.dashboard.builder)

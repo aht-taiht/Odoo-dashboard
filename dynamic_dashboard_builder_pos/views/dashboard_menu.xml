@@ -16,7 +16,7 @@
     <!-- POS đã có sẵn menu tên "Dashboard" (point_of_sale.menu_point_root >
          Dashboard). Đặt tên khác để không hiện hai mục trùng tên cạnh nhau. -->
     <menuitem id="menu_dashboard_pos"
-              name="Dashboard tổng quan"
+              name="Overview Dashboard"
               parent="point_of_sale.menu_point_root"
               action="action_dashboard_pos"
               sequence="-10"/>

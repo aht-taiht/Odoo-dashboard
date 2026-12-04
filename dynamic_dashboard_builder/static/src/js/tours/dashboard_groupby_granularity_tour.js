@@ -14,7 +14,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_groupby_granu
         },
         {
             trigger: ".o_prop_granularity .o_groupby_granularity_select",
-            run: "selectByLabel Tháng",
+            run: "selectByLabel Month",
         },
         {
             trigger: ".o_dashboard_widget.o_chart_ready:contains('Widget Granularity')",

@@ -3,13 +3,13 @@
     <!-- noupdate: đây là ĐIỂM XUẤT PHÁT người dùng sẽ tự sửa trong bộ dựng.
          Nâng cấp module (-u, cập nhật từ Odoo Apps) không được ghi đè phần đã sửa. -->
     <record id="dashboard_crm_main" model="dynamic.dashboard.builder">
-        <field name="name">Dashboard CRM</field>
+        <field name="name">CRM Dashboard</field>
         <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
     </record>
 
     <!-- ===== Query ===== -->
     <record id="query_crm_open_opportunities" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_So_Co_Hoi_Mo</field>
+        <field name="name">Q_CRM_Open_Opportunities</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__id"/>
@@ -17,7 +17,7 @@
     </record>
 
     <record id="query_crm_expected_revenue" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Doanh_Thu_Ky_Vong</field>
+        <field name="name">Q_CRM_Expected_Revenue</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
@@ -25,7 +25,7 @@
     </record>
 
     <record id="query_crm_prorated_revenue" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Du_Bao_Co_Trong_So</field>
+        <field name="name">Q_CRM_Weighted_Forecast</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__prorated_revenue"/>
@@ -33,13 +33,13 @@
     </record>
 
     <record id="query_crm_unassigned" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Co_Hoi_Chua_Gan_Nguoi</field>
+        <field name="name">Q_CRM_Unassigned_Opportunities</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity'), ('user_id', '=', False)]</field>
     </record>
 
     <record id="query_crm_pipeline_by_stage" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Pipeline_Theo_Giai_Doan</field>
+        <field name="name">Q_CRM_Pipeline_By_Stage</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
@@ -48,7 +48,7 @@
     </record>
 
     <record id="query_crm_by_source" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Co_Hoi_Theo_Nguon</field>
+        <field name="name">Q_CRM_Opportunities_By_Source</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__id"/>
@@ -57,7 +57,7 @@
     </record>
 
     <record id="query_crm_by_salesperson" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Doanh_Thu_Theo_NV</field>
+        <field name="name">Q_CRM_Revenue_By_Salesperson</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
@@ -66,7 +66,7 @@
     </record>
 
     <record id="query_crm_top_opportunities" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Co_Hoi_Gia_Tri_Cao_Nhat</field>
+        <field name="name">Q_CRM_Top_Opportunities</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
@@ -79,7 +79,7 @@
          Domain dùng biểu thức ngày động giống hệt thứ DomainSelector tự sinh —
          relativedelta(month=1, day=1) đưa về 1/1 của năm hiện tại. -->
     <record id="query_crm_expected_revenue_daily" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Doanh_Thu_Du_Kien_Theo_Ngay</field>
+        <field name="name">Q_CRM_Expected_Revenue_By_Day</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity'), ('date_deadline', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d')), ('date_deadline', '&lt;=', (context_today() + relativedelta(month=12, day=31)).strftime('%Y-%m-%d'))]</field>
         <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
@@ -89,7 +89,7 @@
     </record>
 
     <record id="query_crm_recent" model="dynamic.dashboard.builder.query">
-        <field name="name">Q_CRM_Co_Hoi_Moi_Nhat</field>
+        <field name="name">Q_CRM_Newest_Opportunities</field>
         <field name="model_id" ref="crm.model_crm_lead"/>
         <field name="domain">[('type', '=', 'opportunity')]</field>
     </record>
@@ -99,7 +99,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_open_opportunities"/>
         <field name="type">kpi</field>
-        <field name="title">Số cơ hội đang mở</field>
+        <field name="title">Open opportunities</field>
         <field name="icon">fa-handshake-o</field>
         <field name="color">primary</field>
         <field name="grid_column">3</field>
@@ -110,7 +110,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_expected_revenue"/>
         <field name="type">kpi</field>
-        <field name="title">Doanh thu kỳ vọng</field>
+        <field name="title">Expected revenue</field>
         <field name="icon">fa-money</field>
         <field name="color">jade</field>
         <field name="grid_column">3</field>
@@ -121,7 +121,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_prorated_revenue"/>
         <field name="type">kpi</field>
-        <field name="title">Dự báo có trọng số</field>
+        <field name="title">Weighted forecast</field>
         <field name="icon">fa-crosshairs</field>
         <field name="color">indigo</field>
         <field name="grid_column">3</field>
@@ -132,7 +132,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_unassigned"/>
         <field name="type">alert</field>
-        <field name="title">Cơ hội chưa có người phụ trách</field>
+        <field name="title">Unassigned opportunities</field>
         <field name="icon">fa-user-times</field>
         <field name="color">gold</field>
         <field name="grid_column">3</field>
@@ -145,7 +145,7 @@
         <field name="query_id" ref="query_crm_pipeline_by_stage"/>
         <field name="type">chart</field>
         <field name="chart_type">bar</field>
-        <field name="title">Pipeline theo giai đoạn</field>
+        <field name="title">Pipeline by stage</field>
         <field name="icon">fa-filter</field>
         <field name="color">primary</field>
         <field name="grid_column">8</field>
@@ -157,7 +157,7 @@
         <field name="query_id" ref="query_crm_by_source"/>
         <field name="type">chart</field>
         <field name="chart_type">pie</field>
-        <field name="title">Cơ hội theo nguồn</field>
+        <field name="title">Opportunities by source</field>
         <field name="icon">fa-pie-chart</field>
         <field name="color">gold</field>
         <field name="grid_column">4</field>
@@ -170,7 +170,7 @@
         <field name="type">chart</field>
         <field name="chart_type">line</field>
         <field name="cumulative" eval="True"/>
-        <field name="title">Doanh thu dự kiến cộng dồn theo ngày (năm nay)</field>
+        <field name="title">Cumulative expected revenue by day (this year)</field>
         <field name="icon">fa-line-chart</field>
         <field name="color">jade</field>
         <field name="grid_column">12</field>
@@ -182,7 +182,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_by_salesperson"/>
         <field name="type">table</field>
-        <field name="title">Doanh thu kỳ vọng theo nhân viên</field>
+        <field name="title">Expected revenue by salesperson</field>
         <field name="icon">fa-user</field>
         <field name="color">jade</field>
         <field name="grid_column">6</field>
@@ -193,7 +193,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_top_opportunities"/>
         <field name="type">list</field>
-        <field name="title">Cơ hội giá trị cao nhất</field>
+        <field name="title">Highest-value opportunities</field>
         <field name="icon">fa-trophy</field>
         <field name="color">plum</field>
         <field name="limit">5</field>
@@ -206,7 +206,7 @@
         <field name="dashboard_id" ref="dashboard_crm_main"/>
         <field name="query_id" ref="query_crm_recent"/>
         <field name="type">activity</field>
-        <field name="title">Cơ hội mới nhất</field>
+        <field name="title">Newest opportunities</field>
         <field name="icon">fa-clock-o</field>
         <field name="color">indigo</field>
         <field name="limit">10</field>

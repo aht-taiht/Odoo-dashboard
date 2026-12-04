@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardCanvasTour(HttpCase):
+class TestDashboardCanvasTour(DashboardEnglishUiTourCase):
 
     def test_canvas_renders_widgets_from_orm(self):
         # DashboardBuilderAction hiện chỉ load "dashboard đầu tiên" (chưa có UI chọn dashboard)

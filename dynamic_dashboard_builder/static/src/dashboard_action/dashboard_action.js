@@ -2,6 +2,7 @@ import { Component, useState, onWillStart, onWillUnmount } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { listenSizeChange } from "@web/core/ui/ui_service";
 import { registry } from "@web/core/registry";
+import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
 import { standardActionServiceProps } from "@web/webclient/actions/action_service";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -12,19 +13,23 @@ import { QueryBuilderDialog } from "../components/query_builder_dialog";
 
 const WIDGET_FIELDS = ["type", "title", "chart_type", "color", "icon", "grid_column", "sequence", "query_id", "height", "target_value", "content", "limit", "refresh_interval", "cumulative"];
 const CHART_TYPES = ["bar", "line", "pie", "area"];
-const DEFAULT_TITLE = {
-    kpi: "KPI mới",
-    progress: "Tiến độ mới",
-    bar: "Bar Chart mới",
-    line: "Line Chart mới",
-    pie: "Pie Chart mới",
-    area: "Area Chart mới",
-    table: "Bảng dữ liệu mới",
-    list: "Danh sách mới",
-    activity: "Hoạt động mới",
-    alert: "Cảnh báo mới",
-    text: "Văn bản mới",
-};
+// Hàm chứ không phải hằng: _t phải chạy khi bản dịch đã nạp, tức lúc người
+// dùng bấm thêm widget, không phải lúc file JS được đọc.
+function defaultTitle(type) {
+    return {
+        kpi: _t("New KPI"),
+        progress: _t("New Progress"),
+        bar: _t("New Bar Chart"),
+        line: _t("New Line Chart"),
+        pie: _t("New Pie Chart"),
+        area: _t("New Area Chart"),
+        table: _t("New Data Table"),
+        list: _t("New Top List"),
+        activity: _t("New Activity"),
+        alert: _t("New Alert"),
+        text: _t("New Text"),
+    }[type];
+}
 
 // Các giá trị của query chỉ có nghĩa với MỘT model cụ thể. Đổi model thì chúng
 // phải về trống cùng lúc: server từ chối query có Số đo / Nhóm theo thuộc model
@@ -230,7 +235,7 @@ export class DashboardBuilderAction extends Component {
             // chỗ: người dùng sẽ đi đổi model trong khi model chẳng có vấn đề gì.
             this.notification.add(
                 error.data?.message ||
-                    "Không liên hệ được máy chủ để kiểm tra model. Vui lòng thử lại.",
+                    _t("Could not reach the server to check the model. Please try again."),
                 { type: "danger" },
             );
             return;
@@ -385,7 +390,7 @@ export class DashboardBuilderAction extends Component {
      * khi thấy hộp thoại in hiện lên thay vì file tải ngay.
      */
     exportPdf() {
-        this.notification.add("Trong hộp thoại in, chọn đích đến là \"Save as PDF\" để lưu file.", {
+        this.notification.add(_t('In the print dialog, choose "Save as PDF" as the destination to save the file.'), {
             type: "info",
         });
         window.print();
@@ -399,7 +404,7 @@ export class DashboardBuilderAction extends Component {
         // tuyệt đối không im lặng nuốt lỗi.
         try {
             await navigator.clipboard.writeText(url);
-            this.notification.add("Đã sao chép link dashboard vào clipboard.", { type: "success" });
+            this.notification.add(_t("Dashboard link copied to the clipboard."), { type: "success" });
             return;
         } catch {
             // rơi xuống đường lùi bên dưới
@@ -417,9 +422,9 @@ export class DashboardBuilderAction extends Component {
             if (!copied) {
                 throw new Error("execCommand copy failed");
             }
-            this.notification.add("Đã sao chép link dashboard vào clipboard.", { type: "success" });
+            this.notification.add(_t("Dashboard link copied to the clipboard."), { type: "success" });
         } catch {
-            this.notification.add(`Không tự sao chép được. Link dashboard: ${url}`, {
+            this.notification.add(_t("Could not copy automatically. Dashboard link: %s", url), {
                 type: "warning",
                 sticky: true,
             });
@@ -439,7 +444,7 @@ export class DashboardBuilderAction extends Component {
         const vals = {
             dashboard_id: this.state.dashboardId,
             type: isChart ? "chart" : type,
-            title: DEFAULT_TITLE[type],
+            title: defaultTitle(type),
             grid_column: type === "kpi" ? 3 : 6,
             sequence: maxSequence + 10,
         };
@@ -452,11 +457,11 @@ export class DashboardBuilderAction extends Component {
 
     deleteWidget(widgetId) {
         const widget = this.state.widgets.find((w) => w.id === widgetId);
-        const title = (widget && widget.title) || "widget này";
+        const title = (widget && widget.title) || _t("this widget");
         this.dialog.add(ConfirmationDialog, {
-            title: "Xoá widget",
-            body: `Bạn có chắc muốn xoá "${title}"? Thao tác này không thể hoàn tác.`,
-            confirmLabel: "Xoá",
+            title: _t("Delete widget"),
+            body: _t('Are you sure you want to delete "%s"? This cannot be undone.', title),
+            confirmLabel: _t("Delete"),
             confirmClass: "btn-danger",
             confirm: async () => {
                 await this.orm.unlink("dynamic.dashboard.builder.widget", [widgetId]);

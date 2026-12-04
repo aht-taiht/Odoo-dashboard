@@ -14,7 +14,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_refresh_inter
         },
         {
             trigger: ".o_widget_refresh_interval_select",
-            run: "selectByLabel 1 phút",
+            run: "selectByLabel 1 minute",
         },
         {
             trigger: ".o_dashboard_widget:contains('Widget Refresh Config')",

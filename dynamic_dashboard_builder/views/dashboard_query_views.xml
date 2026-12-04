@@ -4,7 +4,7 @@
         <field name="name">dynamic.dashboard.builder.query.list</field>
         <field name="model">dynamic.dashboard.builder.query</field>
         <field name="arch" type="xml">
-            <list string="Truy vấn Dashboard">
+            <list string="Dashboard Queries">
                 <field name="name"/>
                 <field name="model_id"/>
                 <field name="measure_field_id"/>
@@ -19,14 +19,14 @@
         <field name="name">dynamic.dashboard.builder.query.form</field>
         <field name="model">dynamic.dashboard.builder.query</field>
         <field name="arch" type="xml">
-            <form string="Truy vấn Dashboard">
+            <form string="Dashboard Query">
                 <sheet>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name"/></h1>
                     </div>
                     <group>
-                        <group string="Nguồn dữ liệu">
+                        <group string="Data Source">
                             <!-- Đồng bộ tay với _DENYLISTED_MODELS/_DENYLISTED_MODEL_PREFIXES
                                  trong models/dashboard_query.py — domain XML không gọi được
                                  method Python, @api.constrains vẫn là lưới chặn cuối nếu lệch. -->
@@ -36,22 +36,20 @@
                                    domain="[('model_id', '=', model_id), ('store', '=', True), ('ttype', 'in', ['integer', 'float', 'monetary'])]"/>
                             <field name="aggregator"/>
                         </group>
-                        <group string="Nhóm theo">
+                        <group string="Group By">
                             <field name="group_by_field_id"
                                    domain="[('model_id', '=', model_id), ('store', '=', True), ('ttype', 'in', ['many2one', 'selection', 'boolean', 'date', 'datetime', 'char'])]"/>
                             <field name="group_by_granularity"/>
                         </group>
                     </group>
-                    <group string="Bộ lọc (Domain)">
+                    <group string="Filter (Domain)">
                         <field name="domain" nolabel="1" readonly="1"/>
                         <div class="text-muted">
-                            Chỉ xem, không sửa tay tại đây — bộ lọc phải được chỉnh qua bộ chọn
-                            điều kiện (Property Panel) trong màn hình thiết kế Dashboard để tránh
-                            gõ sai cú pháp domain.
+                            Read-only here: edit the filter with the condition picker in the dashboard designer (Property Panel) so the domain syntax stays valid.
                         </div>
                     </group>
                     <notebook>
-                        <page string="Widget đang dùng query này">
+                        <page string="Widgets Using This Query">
                             <field name="widget_ids" readonly="1">
                                 <list>
                                     <field name="dashboard_id"/>
@@ -67,13 +65,13 @@
     </record>
 
     <record id="action_dynamic_dashboard_builder_query" model="ir.actions.act_window">
-        <field name="name">Truy vấn (Queries)</field>
+        <field name="name">Queries</field>
         <field name="res_model">dynamic.dashboard.builder.query</field>
         <field name="view_mode">list,form</field>
     </record>
 
     <menuitem id="menu_dynamic_dashboard_builder_query"
-              name="Truy vấn (Queries)"
+              name="Queries"
               parent="menu_dynamic_dashboard_builder_root"
               action="action_dynamic_dashboard_builder_query"
               groups="dynamic_dashboard_builder.group_dashboard_editor"

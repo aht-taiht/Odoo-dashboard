@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardAddWidgetTour(HttpCase):
+class TestDashboardAddWidgetTour(DashboardEnglishUiTourCase):
 
     def test_add_widget_from_palette(self):
         self.env.ref('base.user_admin').group_ids = [

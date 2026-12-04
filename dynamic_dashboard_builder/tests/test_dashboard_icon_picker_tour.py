@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardIconPickerTour(HttpCase):
+class TestDashboardIconPickerTour(DashboardEnglishUiTourCase):
 
     def test_click_icon_updates_widget_icon(self):
         self.env.ref('base.user_admin').group_ids = [

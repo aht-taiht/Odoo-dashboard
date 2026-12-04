@@ -41,9 +41,15 @@ odoo-bin -c odoo.conf -d <db> -i dynamic_dashboard_builder --stop-after-init
 Give the people who design dashboards the **Dashboard Editor** group
 (*Settings → Users → Dynamic Dashboard*). Everyone else only views.
 
+## Languages
+
+The interface and the sample dashboards ship in **English** and **Vietnamese**
+(`i18n/vi.po` in every module). Each user sees the language of their Odoo
+preferences, numbers included (`1,234.5` / `1.234,5`).
+
 ## User guide
 
-* English: see the module page `dynamic_dashboard_builder/static/description/index.html`
+* English: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
 * Tiếng Việt: [docs/HUONG_DAN_SU_DUNG.md](docs/HUONG_DAN_SU_DUNG.md)
 
 ## Running the tests

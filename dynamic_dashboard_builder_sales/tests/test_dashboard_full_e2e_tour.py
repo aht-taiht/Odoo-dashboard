@@ -25,31 +25,31 @@ class TestDashboardFullE2ETour(DashboardEnglishUiTourCase):
 
         expected_titles_types = {
             'Doanh thu tong': 'kpi',
-            'Tiến độ mới': 'progress',
-            'Bar Chart mới': 'chart',
-            'Line Chart mới': 'chart',
-            'Pie Chart mới': 'chart',
-            'Area Chart mới': 'chart',
-            'Bảng dữ liệu mới': 'table',
-            'Danh sách mới': 'list',
-            'Hoạt động mới': 'activity',
-            'Cảnh báo mới': 'alert',
-            'Văn bản mới': 'text',
+            'New Progress': 'progress',
+            'New Bar Chart': 'chart',
+            'New Line Chart': 'chart',
+            'New Pie Chart': 'chart',
+            'New Area Chart': 'chart',
+            'New Data Table': 'table',
+            'New Top List': 'list',
+            'New Activity': 'activity',
+            'New Alert': 'alert',
+            'New Text': 'text',
         }
         actual = {w.title: w.type for w in widgets}
         self.assertEqual(actual, expected_titles_types)
 
-        bar_widget = Widget.search([('title', '=', 'Bar Chart mới')])
+        bar_widget = Widget.search([('title', '=', 'New Bar Chart')])
         self.assertTrue(bar_widget.query_id)
         self.assertEqual(bar_widget.query_id.model_id.model, 'sale.order')
         self.assertEqual(bar_widget.query_id.measure_field_id.name, 'amount_total')
 
-        pie_widget = Widget.search([('title', '=', 'Pie Chart mới')])
+        pie_widget = Widget.search([('title', '=', 'New Pie Chart')])
         self.assertTrue(pie_widget.query_id)
         self.assertEqual(pie_widget.query_id.model_id.model, 'sale.order')
         self.assertEqual(pie_widget.query_id.measure_field_id.name, 'amount_untaxed')
         self.assertNotEqual(pie_widget.query_id.domain, '[]')
 
-        text_widget = Widget.search([('title', '=', 'Văn bản mới')])
+        text_widget = Widget.search([('title', '=', 'New Text')])
         kpi_widget = Widget.search([('title', '=', 'Doanh thu tong')])
         self.assertLess(text_widget.sequence, kpi_widget.sequence)

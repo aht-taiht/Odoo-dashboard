@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from .common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardEditModeTour(HttpCase):
+class TestDashboardEditModeTour(DashboardEnglishUiTourCase):
 
     def test_toggle_edit_mode_shows_palette(self):
         self.env['dynamic.dashboard.builder'].search([]).unlink()

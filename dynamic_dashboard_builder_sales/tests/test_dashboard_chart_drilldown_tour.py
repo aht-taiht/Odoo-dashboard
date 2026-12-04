@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardChartDrilldownTour(HttpCase):
+class TestDashboardChartDrilldownTour(DashboardEnglishUiTourCase):
 
     def test_clicking_chart_bar_opens_list_of_that_group_only(self):
         """Click vào một cột của biểu đồ phải mở list view CHỈ chứa bản ghi của

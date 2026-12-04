@@ -1,9 +1,9 @@
 from odoo.tests import tagged
-from odoo.tests.common import HttpCase
+from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishUiTourCase
 
 
 @tagged('post_install', '-at_install')
-class TestDashboardProgressRenderTour(HttpCase):
+class TestDashboardProgressRenderTour(DashboardEnglishUiTourCase):
 
     def test_progress_widget_renders_real_percent(self):
         self.env['dynamic.dashboard.builder'].search([]).unlink()

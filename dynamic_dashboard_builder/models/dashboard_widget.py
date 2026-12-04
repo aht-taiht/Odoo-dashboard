@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -12,25 +12,25 @@ class DynamicDashboardWidget(models.Model):
     type = fields.Selection(
         [
             ('kpi', 'KPI'),
-            ('chart', 'Biểu đồ'),
-            ('table', 'Bảng dữ liệu'),
-            ('list', 'Danh sách Top'),
-            ('activity', 'Hoạt động'),
-            ('alert', 'Cảnh báo'),
-            ('text', 'Văn bản'),
-            ('progress', 'Tiến độ'),
+            ('chart', 'Chart'),
+            ('table', 'Data Table'),
+            ('list', 'Top List'),
+            ('activity', 'Activity'),
+            ('alert', 'Alert'),
+            ('text', 'Text'),
+            ('progress', 'Progress'),
         ],
         required=True,
     )
-    title = fields.Char()
+    title = fields.Char(translate=True)
     chart_type = fields.Selection(
         [('line', 'Line'), ('bar', 'Bar'), ('pie', 'Pie'), ('area', 'Area')],
     )
     cumulative = fields.Boolean(
-        string='Cộng dồn',
-        help="Vẽ tổng lũy kế thay vì giá trị của riêng từng nhóm — dùng khi muốn "
-             "thấy con số tăng dần theo thời gian. Không áp dụng cho biểu đồ tròn "
-             "vì các lát vốn đã cộng thành một tổng.",
+        string='Cumulative',
+        help="Plot the running total instead of each group's own value, to see the "
+             "figure grow over time. Not used for pie charts, whose slices already "
+             "add up to one total.",
     )
     color = fields.Selection(
         [('primary', 'Primary'), ('gold', 'Gold'), ('jade', 'Jade'), ('indigo', 'Indigo'), ('plum', 'Plum')],
@@ -41,20 +41,20 @@ class DynamicDashboardWidget(models.Model):
     grid_column = fields.Integer(default=6)
     sequence = fields.Integer(default=10)
     height = fields.Integer()
-    target_value = fields.Float(default=100, help="Mục tiêu để tính % cho widget Tiến độ.")
-    content = fields.Text(help="Nội dung tự nhập cho widget Văn bản.")
+    target_value = fields.Float(default=100, help="Target used to compute the percentage of a Progress widget.")
+    content = fields.Text(help="Free text shown by a Text widget.")
     refresh_interval = fields.Selection(
         [
-            ('0', 'Tắt'),
-            ('5', '5 giây'),
-            ('30', '30 giây'),
-            ('60', '1 phút'),
-            ('300', '5 phút'),
-            ('900', '15 phút'),
+            ('0', 'Off'),
+            ('5', '5 seconds'),
+            ('30', '30 seconds'),
+            ('60', '1 minute'),
+            ('300', '5 minutes'),
+            ('900', '15 minutes'),
         ],
         default='0',
-        string='Tự động làm mới',
-        help="Widget tự fetch lại dữ liệu theo chu kỳ này, không cần reload trang.",
+        string='Auto Refresh',
+        help="The widget reloads its data on this interval, without reloading the page.",
     )
 
     @api.model
@@ -72,4 +72,4 @@ class DynamicDashboardWidget(models.Model):
     def _check_grid_column(self):
         for rec in self:
             if not (1 <= rec.grid_column <= 12):
-                raise ValidationError("Độ rộng cột (grid_column) phải nằm trong khoảng 1-12.")
+                raise ValidationError(_("Column width (grid_column) must be between 1 and 12."))

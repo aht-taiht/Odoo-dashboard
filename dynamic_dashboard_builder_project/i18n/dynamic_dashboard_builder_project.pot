@@ -1,0 +1,72 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dynamic_dashboard_builder_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:39+0000\n"
+"PO-Revision-Date: 2026-12-04 08:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_kpi_projects
+msgid "Active projects"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_kpi_hours
+msgid "Allocated hours"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:ir.actions.client,name:dynamic_dashboard_builder_project.action_dashboard_project
+#: model:ir.ui.menu,name:dynamic_dashboard_builder_project.menu_dashboard_project
+msgid "Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_activity_recent
+msgid "Newest tasks"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_kpi_open
+msgid "Open tasks"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_alert_overdue
+msgid "Overdue tasks"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder,name:dynamic_dashboard_builder_project.dashboard_project_main
+msgid "Project Dashboard"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_chart_priority
+msgid "Tasks by priority"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_table_by_project
+msgid "Tasks by project"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_chart_stage
+msgid "Tasks by stage"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_project
+#: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_table_assignee
+msgid "Workload by assignee"
+msgstr ""
