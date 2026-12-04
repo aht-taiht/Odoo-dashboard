@@ -1,6 +1,7 @@
 from odoo.modules.module import get_manifest
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools import file_open
 from odoo.tools.convert import convert_file
 
 
@@ -39,6 +40,25 @@ class TestDashboardPackaging(TransactionCase):
                 convert_file(self.env, module.name, 'data/dashboard_data.xml', {}, mode='update')
                 widget.invalidate_recordset()
                 self.assertEqual(widget.title, 'Tiêu đề người dùng tự đặt')
+
+    def test_store_descriptions_link_the_whole_family(self):
+        """Trang Odoo Apps của mỗi module phải giới thiệu và dẫn link tới mọi module
+        dashboard khác cùng bộ, đúng series (19.0, 18.0...) của chính nó: khách vào
+        trang CRM phải tìm được bộ dựng và các dashboard mẫu khác."""
+        core = 'dynamic_dashboard_builder'
+        family = [core] + sorted(self.env['ir.module.module.dependency'].search([
+            ('name', '=', core),
+        ]).module_id.mapped('name'))
+        self.assertGreater(len(family), 1, "Không tìm thấy module mẫu nào phụ thuộc module lõi")
+        series = '.'.join(get_manifest(core)['version'].split('.')[:2])
+        for module in family:
+            with file_open(f'{module}/static/description/index.html') as f:
+                html = f.read()
+            for other in family:
+                if other == module:
+                    continue
+                with self.subTest(page=module, link=other):
+                    self.assertIn(f'https://apps.odoo.com/apps/modules/{series}/{other}"', html)
 
     def test_sample_dashboard_menus_are_reachable(self):
         """Mỗi module mẫu gắn mục Dashboard vào menu của một app. Nếu menu gốc
