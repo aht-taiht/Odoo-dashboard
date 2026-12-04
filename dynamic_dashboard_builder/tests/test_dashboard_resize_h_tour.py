@@ -17,5 +17,5 @@ class TestDashboardResizeHTour(DashboardEnglishUiTourCase):
             'title': 'Widget Resize H',
             'grid_column': 3,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_resize_h_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_resize_h_tour", login="admin")
         self.assertEqual(widget.grid_column, 12)

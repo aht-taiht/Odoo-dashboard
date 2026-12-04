@@ -1,4 +1,7 @@
+/** @odoo-module **/
+
 import { registry } from "@web/core/registry";
+import { steps17 } from "./tour_compat";
 
 /** Đọc dữ liệu Chart.js đang vẽ của widget theo tiêu đề. Chart.js vẽ lên canvas
  * nên không có DOM để assert — phải hỏi thẳng instance qua Owl devtools.
@@ -26,8 +29,8 @@ function chartValues(title) {
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_cumulative_chart_tour", {
     test: true,
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
-    steps: () => [
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    steps: () => steps17([
         {
             trigger: ".o_dashboard_widget.o_chart_ready:contains('Doanh thu cộng dồn')",
         },
@@ -70,5 +73,5 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_cumulative_ch
                 }
             },
         },
-    ],
+    ]),
 });

@@ -1,9 +1,12 @@
+/** @odoo-module **/
+
 import { registry } from "@web/core/registry";
+import { steps17 } from "./tour_compat";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_groupby_hides_unstored_fields_tour", {
     test: true,
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
-    steps: () => [
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    steps: () => steps17([
         {
             trigger: "button.o_dashboard_edit_toggle",
             run: "click",
@@ -26,5 +29,5 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_groupby_hides
         {
             trigger: ".o_model_field_selector_popover_body:not(:has(.o_model_field_selector_popover_item_name:contains('Tax Country')))",
         },
-    ],
+    ]),
 });

@@ -1,3 +1,5 @@
+/** @odoo-module **/
+
 import { Component, useRef } from "@odoo/owl";
 import { useSortable } from "@web/core/utils/sortable_owl";
 import { DashboardWidget } from "./dashboard_widget";

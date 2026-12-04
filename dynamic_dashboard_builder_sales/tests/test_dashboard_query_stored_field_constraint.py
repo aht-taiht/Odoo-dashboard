@@ -12,7 +12,7 @@ class TestDashboardQueryStoredFieldConstraint(TransactionCase):
     """
 
     def test_measure_field_id_rejects_non_stored_field(self):
-        field = self.env['ir.model.fields']._get('sale.order', 'amount_to_invoice')
+        field = self.env['ir.model.fields']._get('sale.order', 'amount_undiscounted')
         self.assertFalse(field.store)
         with self.assertRaises(ValidationError):
             self.env['dynamic.dashboard.builder.query'].create({

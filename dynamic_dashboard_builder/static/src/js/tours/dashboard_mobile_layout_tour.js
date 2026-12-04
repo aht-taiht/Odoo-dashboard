@@ -1,4 +1,7 @@
+/** @odoo-module **/
+
 import { registry } from "@web/core/registry";
+import { steps17 } from "./tour_compat";
 
 function widgetEl(title) {
     return [...document.querySelectorAll(".o_dashboard_widget")].find(
@@ -32,8 +35,8 @@ function chartOf(title) {
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_mobile_layout_tour", {
     test: true,
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
-    steps: () => [
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    steps: () => steps17([
         {
             trigger: ".o_dashboard_widget:contains('KPI Alpha')",
         },
@@ -124,5 +127,5 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_mobile_layout
                 }
             },
         },
-    ],
+    ]),
 });

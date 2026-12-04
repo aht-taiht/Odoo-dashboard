@@ -18,4 +18,4 @@ class TestDashboardAlertRenderTour(DashboardEnglishUiTourCase):
             'title': 'Widget Alert Real Data',
             'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_alert_render_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_alert_render_tour", login="admin")

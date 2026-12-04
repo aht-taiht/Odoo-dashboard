@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder - Project',
-    'version': '18.0.1.2.0',
+    'version': '17.0.1.2.0',
     'category': 'Services/Project',
     'summary': 'Ready-made Project dashboard: tasks by stage, project and assignee',
     'author': 'RobertHoang',

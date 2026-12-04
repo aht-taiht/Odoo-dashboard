@@ -1,9 +1,12 @@
+/** @odoo-module **/
+
 import { registry } from "@web/core/registry";
+import { steps17 } from "./tour_compat";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_toolbar_actions_tour", {
     test: true,
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
-    steps: () => [
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    steps: () => steps17([
         // Ba nút hành động phải có mặt và nằm TRƯỚC nút Chế độ sửa trong cùng
         // nhóm căn phải — đúng thứ tự của mockup.
         {
@@ -49,5 +52,5 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_toolbar_actio
         {
             trigger: "button.o_dashboard_edit_toggle:contains('Edit mode')",
         },
-    ],
+    ]),
 });

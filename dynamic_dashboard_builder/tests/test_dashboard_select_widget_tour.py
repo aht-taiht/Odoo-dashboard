@@ -16,4 +16,4 @@ class TestDashboardSelectWidgetTour(DashboardEnglishUiTourCase):
             'type': 'kpi',
             'title': 'Widget Select Me',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_select_widget_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_select_widget_tour", login="admin")

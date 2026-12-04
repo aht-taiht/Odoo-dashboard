@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder - Accounting',
-    'version': '18.0.1.2.0',
+    'version': '17.0.1.2.0',
     'category': 'Accounting/Accounting',
     'summary': 'Ready-made Accounting dashboard: invoiced revenue, receivables and overdue invoices',
     'author': 'RobertHoang',

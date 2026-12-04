@@ -1,9 +1,10 @@
+/** @odoo-module **/
+
 import { Component, useState, onWillStart, onWillUnmount } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { listenSizeChange } from "@web/core/ui/ui_service";
 import { registry } from "@web/core/registry";
 import { _t } from "@web/core/l10n/translation";
-import { user } from "@web/core/user";
 import { standardActionServiceProps } from "@web/webclient/actions/action_service";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { DashboardCanvas } from "../components/dashboard_canvas";
@@ -48,6 +49,8 @@ export class DashboardBuilderAction extends Component {
 
     setup() {
         this.orm = useService("orm");
+        // Odoo 17: user là service (từ 18 mới thành module @web/core/user).
+        this.user = useService("user");
         this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.state = useState({
@@ -65,7 +68,7 @@ export class DashboardBuilderAction extends Component {
         });
         onWillStart(async () => {
             const [canEdit] = await Promise.all([
-                user.hasGroup("dynamic_dashboard_builder.group_dashboard_editor"),
+                this.user.hasGroup("dynamic_dashboard_builder.group_dashboard_editor"),
                 this.loadDashboard(),
             ]);
             this.state.canEdit = canEdit;

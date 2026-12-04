@@ -22,7 +22,7 @@ class TestDashboardNonAdminEditorTour(DashboardEnglishUiTourCase):
         self.env['dynamic.dashboard.builder'].search([]).unlink()
         self.env['dynamic.dashboard.builder'].create({'name': 'Non-Admin Editor Dashboard', 'user_id': editor.id})
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_non_admin_editor_tour", login="dashboard_editor_tour")
+        self.start_tour("/web", "dynamic_dashboard_builder_non_admin_editor_tour", login="dashboard_editor_tour")
 
         widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'New Bar Chart')])
         self.assertEqual(len(widget), 1)

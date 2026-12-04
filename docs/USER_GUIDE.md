@@ -1,6 +1,6 @@
-# User Guide — Dynamic Dashboard Builder (Odoo 18)
+# User Guide — Dynamic Dashboard Builder (Odoo 17)
 
-A drag-and-drop dashboard builder for Odoo 18. Put together KPIs, charts, tables,
+A drag-and-drop dashboard builder for Odoo 17. Put together KPIs, charts, tables,
 top lists and alerts from any model you are allowed to read, without writing code.
 Click any number and Odoo opens exactly the records that make it up.
 
@@ -221,7 +221,7 @@ edit that one. Someone who can see every dashboard using the query (usually an
 administrator) can still edit it.
 
 **The sample dashboard stays in Vietnamese for an English user (or the other way round)**
-The database was set up with a version before 18.0.1.2.0, when the sample texts
+The database was set up with a version before 17.0.1.2.0, when the sample texts
 were stored in Vietnamese. Update the modules (`-u dynamic_dashboard_builder`) to load
 the translations. Sample records you never edited keep their old text, because
 Odoo does not overwrite sample data on upgrade; retype the title in the property

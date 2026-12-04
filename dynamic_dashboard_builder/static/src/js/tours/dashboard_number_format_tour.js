@@ -1,4 +1,7 @@
+/** @odoo-module **/
+
 import { registry } from "@web/core/registry";
+import { steps17 } from "./tour_compat";
 
 /** Số trên KPI, trục Y và tooltip biểu đồ theo dấu phân cách của ngôn ngữ
  * người xem (res.lang), không theo locale của trình duyệt.
@@ -37,11 +40,13 @@ function numberFormatSteps(thousands, decimal, axisPattern) {
 }
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_number_format_en_tour", {
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    test: true,
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: numberFormatSteps("1,234,567", "2.5", /^\d{1,3}(,\d{3})+$/),
 });
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_number_format_vi_tour", {
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    test: true,
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: numberFormatSteps("1.234.567", "2,5", /^\d{1,3}(\.\d{3})+$/),
 });

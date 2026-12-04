@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Odoo 18 chưa có res.groups.privilege: một ir.module.category con của
+    <!-- Odoo 17/18 chưa có res.groups.privilege: một ir.module.category con của
          Productivity cho ra đúng ô "Dynamic Dashboard" trên form người dùng. -->
     <record id="module_category_dynamic_dashboard" model="ir.module.category">
         <field name="name">Dynamic Dashboard</field>
@@ -17,7 +17,7 @@
         <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 
-    <!-- Odoo 18: user.groups_id đã chứa cả các nhóm kéo theo qua implied_ids
+    <!-- Odoo 17/18: user.groups_id đã chứa cả các nhóm kéo theo qua implied_ids
          (bảng quan hệ lưu bao đóng), nên người có nhóm cấp manager vẫn thấy
          dashboard giới hạn cho nhóm user. (Odoo 19 phải dùng all_group_ids.) -->
     <record id="dynamic_dashboard_builder_visibility_rule" model="ir.rule">
@@ -32,9 +32,13 @@
         <field name="domain_force">['|', ('dashboard_id.group_ids', '=', False), ('dashboard_id.group_ids', 'in', user.groups_id.ids)]</field>
     </record>
 
+    <!-- Odoo 17 kiểm record rule của một bản ghi bằng filtered_domain (trong bộ nhớ),
+         không bằng SQL như 18+. Trong bộ nhớ, ('widget_ids.dashboard_id.group_ids', '=', False)
+         gộp group của MỌI widget rồi mới so với rỗng, nên một widget nằm trên dashboard ẩn
+         là đủ khoá query với editor. 'any' xét từng widget một, cùng nghĩa ở SQL lẫn bộ nhớ. -->
     <record id="dynamic_dashboard_builder_query_visibility_rule" model="ir.rule">
         <field name="name">Dashboard Query: visible when unused or used by a visible widget</field>
         <field name="model_id" ref="model_dynamic_dashboard_builder_query"/>
-        <field name="domain_force">['|', ('widget_ids', '=', False), '|', ('widget_ids.dashboard_id.group_ids', '=', False), ('widget_ids.dashboard_id.group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="domain_force">['|', ('widget_ids', '=', False), ('widget_ids', 'any', ['|', ('dashboard_id.group_ids', '=', False), ('dashboard_id.group_ids', 'in', user.groups_id.ids)])]</field>
     </record>
 </odoo>

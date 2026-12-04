@@ -46,9 +46,9 @@ class TestDashboardNumberFormatTour(DashboardEnglishUiTourCase):
         cls.viewer = new_test_user(cls.env, login='dd_number_vi', groups='base.group_user')
 
     def test_english_user_sees_comma_thousands_and_dot_decimals(self):
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_number_format_en_tour', login='admin')
+        self.start_tour('/web', 'dynamic_dashboard_builder_number_format_en_tour', login='admin')
 
     def test_vietnamese_user_sees_dot_thousands_and_comma_decimals(self):
         self.env['res.lang']._activate_lang('vi_VN')
         self.viewer.lang = 'vi_VN'
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_number_format_vi_tour', login='dd_number_vi')
+        self.start_tour('/web', 'dynamic_dashboard_builder_number_format_vi_tour', login='dd_number_vi')

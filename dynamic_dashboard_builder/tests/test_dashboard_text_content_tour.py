@@ -17,7 +17,7 @@ class TestDashboardTextContentTour(DashboardEnglishUiTourCase):
             'title': 'Widget Text',
         })
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_text_content_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_text_content_tour", login="admin")
 
         widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'Widget Text')])
         self.assertIn('Ghi chu quan trong', widget.content)

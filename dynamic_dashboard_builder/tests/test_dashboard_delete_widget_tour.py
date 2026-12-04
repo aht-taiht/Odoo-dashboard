@@ -18,5 +18,5 @@ class TestDashboardDeleteWidgetTour(DashboardEnglishUiTourCase):
             'type': 'kpi',
             'title': 'Widget To Delete',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_delete_widget_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_delete_widget_tour", login="admin")
         self.assertFalse(widget.exists())

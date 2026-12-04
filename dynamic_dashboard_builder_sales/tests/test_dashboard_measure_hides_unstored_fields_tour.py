@@ -5,7 +5,7 @@ from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishU
 @tagged('post_install', '-at_install')
 class TestDashboardMeasureHidesUnstoredFieldsTour(DashboardEnglishUiTourCase):
     """Cùng nguyên nhân với test Group By: Số đo cũng phải lọc field không
-    store=True (vd sale.order.amount_to_invoice), nếu không aggregate sẽ
+    store=True (vd sale.order.amount_undiscounted), nếu không aggregate sẽ
     crash ValueError tương tự khi render chart/KPI.
     """
 
@@ -26,4 +26,4 @@ class TestDashboardMeasureHidesUnstoredFieldsTour(DashboardEnglishUiTourCase):
             'title': 'Widget Unstored Measure',
             'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_measure_hides_unstored_fields_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_measure_hides_unstored_fields_tour", login="admin")

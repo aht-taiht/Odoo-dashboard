@@ -17,7 +17,7 @@ class TestDashboardFullE2ETour(DashboardEnglishUiTourCase):
         self.env['dynamic.dashboard.builder'].search([]).unlink()
         self.env['dynamic.dashboard.builder'].create({'name': 'Full E2E Dashboard'})
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_full_e2e_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_full_e2e_tour", login="admin")
 
         Widget = self.env['dynamic.dashboard.builder.widget']
         widgets = Widget.search([])

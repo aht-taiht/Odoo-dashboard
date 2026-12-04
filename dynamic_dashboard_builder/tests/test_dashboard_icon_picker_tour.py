@@ -17,5 +17,5 @@ class TestDashboardIconPickerTour(DashboardEnglishUiTourCase):
             'title': 'Widget Icon Test',
             'icon': 'fa-square',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_icon_picker_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_icon_picker_tour", login="admin")
         self.assertEqual(widget.icon, 'fa-trophy')

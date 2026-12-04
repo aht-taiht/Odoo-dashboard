@@ -24,4 +24,4 @@ class TestDashboardCanvasTour(DashboardEnglishUiTourCase):
             'grid_column': 6,
             'sequence': 20,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_canvas_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_canvas_tour", login="admin")

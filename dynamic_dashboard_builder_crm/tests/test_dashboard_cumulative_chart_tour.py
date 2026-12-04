@@ -58,4 +58,4 @@ class TestDashboardCumulativeChartTour(DashboardEnglishUiTourCase):
             'sequence': 20,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_cumulative_chart_tour', login='admin')
+        self.start_tour('/web', 'dynamic_dashboard_builder_cumulative_chart_tour', login='admin')

@@ -19,7 +19,7 @@ class TestDashboardAutoCreateTour(DashboardEnglishUiTourCase):
         ]
         self.env['dynamic.dashboard.builder'].search([]).unlink()
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_auto_create_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_auto_create_tour", login="admin")
 
         dashboard = self.env['dynamic.dashboard.builder'].search([])
         self.assertEqual(len(dashboard), 1)

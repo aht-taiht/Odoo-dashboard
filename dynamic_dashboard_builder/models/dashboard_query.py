@@ -122,7 +122,7 @@ class DynamicDashboardQuery(models.Model):
         giữ field cũ thì read_group ném ValueError ở mọi widget dùng
         query này — nên ai đổi model phải xoá (hoặc chọn lại) field cùng lúc.
 
-        Đọc ir.model / ir.model.fields bằng sudo: trên Odoo 18 chỉ nhóm Quản trị
+        Đọc ir.model / ir.model.fields bằng sudo: trên Odoo 17/18 chỉ nhóm Quản trị
         mới có quyền đọc hai model đó, mà người sửa dashboard thường không phải
         quản trị. Đây chỉ là đọc metadata để kiểm tính toàn vẹn.
         """
@@ -184,7 +184,9 @@ class DynamicDashboardQuery(models.Model):
         dùng. Chỉ trả về một con số, không lộ widget nào.
         """
         self.ensure_one()
-        self.check_access('read')
+        # Odoo 17 chưa có check_access(): kiểm ACL rồi tới record rule.
+        self.check_access_rights('read')
+        self.check_access_rule('read')
         return len(self.sudo().widget_ids)
 
     @api.model

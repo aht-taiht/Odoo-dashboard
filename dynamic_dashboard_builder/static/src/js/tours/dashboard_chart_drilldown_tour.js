@@ -1,9 +1,12 @@
+/** @odoo-module **/
+
 import { registry } from "@web/core/registry";
+import { steps17 } from "./tour_compat";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_chart_drilldown_tour", {
     test: true,
-    url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
-    steps: () => [
+    url: "/web#action=dynamic_dashboard_builder.action_dynamic_dashboard_builder",
+    steps: () => steps17([
         {
             trigger: ".o_dashboard_widget.o_chart_ready:contains('Doanh thu theo trạng thái')",
         },
@@ -39,5 +42,5 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_chart_drilldo
             // nhóm thì cả hai cùng hiện và bước này bắt được.
             trigger: ".o_list_view:not(:has(.o_data_row:contains('SO_DRILL_SALE')))",
         },
-    ],
+    ]),
 });

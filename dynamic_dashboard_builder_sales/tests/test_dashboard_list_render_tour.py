@@ -21,4 +21,4 @@ class TestDashboardListRenderTour(DashboardEnglishUiTourCase):
             'query_id': query.id,
             'limit': 5,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_list_render_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_list_render_tour", login="admin")

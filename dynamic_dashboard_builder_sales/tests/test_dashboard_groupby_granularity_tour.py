@@ -33,6 +33,6 @@ class TestDashboardGroupbyGranularityTour(DashboardEnglishUiTourCase):
             'query_id': query.id,
         })
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_groupby_granularity_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_groupby_granularity_tour", login="admin")
 
         self.assertEqual(query.group_by_granularity, 'month')

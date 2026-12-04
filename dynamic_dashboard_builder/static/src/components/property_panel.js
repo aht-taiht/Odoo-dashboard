@@ -1,3 +1,5 @@
+/** @odoo-module **/
+
 import { Component } from "@odoo/owl";
 import { ModelSelector } from "@web/core/model_selector/model_selector";
 import { ModelFieldSelector } from "@web/core/model_field_selector/model_field_selector";

@@ -41,7 +41,7 @@ class TestDynamicDashboard(TransactionCase):
         """User có nhóm CHA (implies nhóm được gán) vẫn phải thấy dashboard.
 
         Ở Odoo 19 `user.group_ids` chỉ là nhóm gán TRỰC TIẾP, phải dùng
-        `all_group_ids`; Odoo 18 lưu bao đóng ngay trong `groups_id`. Rule từng dùng group_ids nên
+        `all_group_ids`; Odoo 17/18 lưu bao đóng ngay trong `groups_id`. Rule từng dùng group_ids nên
         admin tenant (có sales_team.group_sale_manager, implies ... ->
         group_sale_salesman) KHÔNG thấy dashboard "Bán hàng" gắn
         group_sale_salesman -> canvas trống, không báo lỗi gì.
@@ -63,7 +63,7 @@ class TestDynamicDashboard(TransactionCase):
             'group_ids': [(6, 0, [child.id])],
         })
 
-        # Tiền đề (Odoo 18): groups_id lưu cả nhóm kéo theo qua implied_ids
+        # Tiền đề (Odoo 17/18): groups_id lưu cả nhóm kéo theo qua implied_ids
         self.assertIn(child, user.groups_id)
 
         visible = self.Dashboard.with_user(user).search([('id', '=', dashboard.id)])

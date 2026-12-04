@@ -12,4 +12,4 @@ class TestDashboardToolbarActionsTour(DashboardEnglishUiTourCase):
         """
         self.env['dynamic.dashboard.builder'].search([]).unlink()
         self.env['dynamic.dashboard.builder'].create({'name': 'Toolbar Test Dashboard'})
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_toolbar_actions_tour', login='admin')
+        self.start_tour('/web', 'dynamic_dashboard_builder_toolbar_actions_tour', login='admin')

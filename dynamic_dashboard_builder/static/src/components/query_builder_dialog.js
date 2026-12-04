@@ -1,3 +1,5 @@
+/** @odoo-module **/
+
 import { Component, useState } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
 import { ModelSelector } from "@web/core/model_selector/model_selector";

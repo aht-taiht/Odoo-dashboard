@@ -21,5 +21,5 @@ class TestDashboardSelectMeasureTour(DashboardEnglishUiTourCase):
             'title': 'Widget With Model',
             'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_select_measure_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_select_measure_tour", login="admin")
         self.assertEqual(widget.query_id.measure_field_id.name, 'amount_total')

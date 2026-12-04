@@ -1,3 +1,5 @@
+/** @odoo-module **/
+
 import { Component, useState, onMounted, onWillUnmount, onWillUpdateProps, useRef } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { Domain } from "@web/core/domain";
@@ -614,7 +616,7 @@ export class DashboardWidget extends Component {
     }
 
     /**
-     * Odoo 18 chưa có orm.formattedReadGroup (thêm từ 19), nên gọi read_group rồi
+     * Odoo 17/18 chưa có orm.formattedReadGroup (thêm từ 19), nên gọi read_group rồi
      * đổi kết quả về đúng dạng 19 trả: giá trị gộp nằm dưới khoá "field:aggregator"
      * và domain của nhóm nằm ở __extra_domain. Phần còn lại của widget nhờ vậy
      * giữ nguyên như bản 19. read_group trả __domain là domain ĐẦY ĐỦ (đã gồm domain

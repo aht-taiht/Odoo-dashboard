@@ -21,4 +21,4 @@ class TestDashboardTableRenderTour(DashboardEnglishUiTourCase):
             'title': 'Widget Table Real Data',
             'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_table_render_tour", login="admin")
+        self.start_tour("/web", "dynamic_dashboard_builder_table_render_tour", login="admin")
