@@ -282,7 +282,7 @@ export class DashboardWidget extends Component {
             "dynamic.dashboard.builder.query", "resolve_field", [modelRecord.model], { field_id: query.measure_field_id[0] },
         );
         const aggregateKey = `${measureField.name}:${query.aggregator}`;
-        const result = await this.orm.formattedReadGroup(modelRecord.model, domain, [], [aggregateKey]);
+        const result = await this.readGroups(modelRecord.model, domain, [], [aggregateKey]);
         const value = result.length ? (result[0][aggregateKey] || 0) : 0;
         this.wholeQueryDrilldown = {
             model: modelRecord.model,
@@ -312,7 +312,7 @@ export class DashboardWidget extends Component {
         ]);
         const aggregateKey = `${measureField.name}:${query.aggregator}`;
         const groupBySpec = this.buildGroupBySpec(groupField, query.group_by_granularity);
-        const result = await this.orm.formattedReadGroup(modelRecord.model, domain, [groupBySpec], [aggregateKey]);
+        const result = await this.readGroups(modelRecord.model, domain, [groupBySpec], [aggregateKey]);
         // Mỗi dòng bảng là một NHÓM, y như một cột của biểu đồ — nên cũng bấm
         // được để xem các bản ghi tạo nên con số đó. Dùng __extra_domain server
         // trả về thay vì tự dựng lại (xem giải thích ở renderChartIfNeeded).
@@ -390,7 +390,7 @@ export class DashboardWidget extends Component {
         const groupBySpec = this.buildGroupBySpec(groupByField, query.group_by_granularity);
         const groupBy = groupBySpec ? [groupBySpec] : [];
         const aggregateKey = `${measureField.name}:${query.aggregator}`;
-        const result = await this.orm.formattedReadGroup(modelRecord.model, domain, groupBy, [aggregateKey]);
+        const result = await this.readGroups(modelRecord.model, domain, groupBy, [aggregateKey]);
 
         const labels = result.map((group) => this.formatGroupLabel(group, groupByField));
         const rawValues = result.map((group) => group[aggregateKey] || 0);
@@ -613,13 +613,31 @@ export class DashboardWidget extends Component {
         });
     }
 
+    /**
+     * Odoo 18 chưa có orm.formattedReadGroup (thêm từ 19), nên gọi read_group rồi
+     * đổi kết quả về đúng dạng 19 trả: giá trị gộp nằm dưới khoá "field:aggregator"
+     * và domain của nhóm nằm ở __extra_domain. Phần còn lại của widget nhờ vậy
+     * giữ nguyên như bản 19. read_group trả __domain là domain ĐẦY ĐỦ (đã gồm domain
+     * của query); dùng làm __extra_domain vẫn đúng vì AND thêm lần nữa không đổi tập.
+     */
+    async readGroups(model, domain, groupBy, aggregates) {
+        const groups = await this.orm.readGroup(model, domain, aggregates, groupBy, { lazy: false });
+        return groups.map((group) => {
+            const formatted = { ...group, __extra_domain: group.__domain };
+            for (const spec of aggregates) {
+                formatted[spec] = group[spec.split(":")[0]];
+            }
+            return formatted;
+        });
+    }
+
     buildGroupBySpec(groupByField, granularity) {
         if (!groupByField) {
             return null;
         }
         if (["date", "datetime"].includes(groupByField.type)) {
-            // Odoo 19 bắt buộc phải có granularity khi group by field date/datetime
-            // (formattedReadGroup ném ValueError "Granularity not set..." nếu thiếu)
+            // Group by field date/datetime không kèm granularity thì ORM tự lấy "month";
+            // ghi rõ để bản 18 và bản 19 (bắt buộc granularity) ra cùng một kết quả
             // — mặc định "month" khi user chưa chọn, để không bao giờ crash.
             return `${groupByField.name}:${granularity || "month"}`;
         }

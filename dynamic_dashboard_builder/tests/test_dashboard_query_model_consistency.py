@@ -9,7 +9,7 @@ class TestDashboardQueryModelConsistency(TransactionCase):
 
     Trước đây chỉ kiểm `store`. Đổi model của một query đã cấu hình (vd từ
     res.partner sang res.country) để lại measure_field_id của model cũ, rồi
-    formattedReadGroup ném ValueError ở mọi widget dùng query đó.
+    read_group ném ValueError ở mọi widget dùng query đó.
     """
 
     @classmethod

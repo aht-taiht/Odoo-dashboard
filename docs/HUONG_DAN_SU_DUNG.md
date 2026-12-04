@@ -1,6 +1,6 @@
-# Hướng dẫn sử dụng — Dynamic Dashboard Builder (Odoo 19)
+# Hướng dẫn sử dụng — Dynamic Dashboard Builder (Odoo 18)
 
-Bộ dựng dashboard kéo-thả cho Odoo 19: tự ghép KPI, biểu đồ, bảng, danh sách
+Bộ dựng dashboard kéo-thả cho Odoo 18: tự ghép KPI, biểu đồ, bảng, danh sách
 top, cảnh báo… từ dữ liệu của bất kỳ model nào bạn có quyền đọc, không cần viết
 code. Bấm vào bất kỳ con số nào cũng mở ra đúng các bản ghi tạo nên nó.
 
@@ -217,7 +217,7 @@ Thêm ngôn ngữ ở *Cài đặt → Ngôn ngữ*, hoặc chạy `-u dynamic_d
 nạp lại bản dịch.
 
 **Dashboard mẫu không đổi theo ngôn ngữ**
-Database được cài từ bản trước 19.0.1.2.0, khi chữ của dashboard mẫu còn lưu thẳng
+Database được cài từ bản trước 18.0.1.2.0, khi chữ của dashboard mẫu còn lưu thẳng
 bằng tiếng Việt. Nâng cấp module (`-u`) để nạp bản dịch. Bản ghi mẫu cũ vẫn giữ chữ
 cũ vì Odoo không ghi đè dữ liệu mẫu khi nâng cấp: gõ lại tiêu đề trong bảng thuộc
 tính, hoặc gỡ rồi cài lại module mẫu nếu bạn chưa tuỳ biến gì.

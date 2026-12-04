@@ -87,8 +87,8 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_full_e2e_tour
         // 6. Kéo thả: đưa widget Văn bản lên trước widget KPI vừa đổi tên
         {
             trigger: ".o_dashboard_widget:contains('New Text') .o_widget_drag_handle",
-            async run({ drag_and_drop }) {
-                await drag_and_drop(".o_dashboard_widget:contains('Doanh thu tong')");
+            async run(helpers) {
+                await helpers.drag_and_drop(".o_dashboard_widget:contains('Doanh thu tong')");
             },
         },
 

@@ -6,7 +6,7 @@ from odoo.addons.dynamic_dashboard_builder.tests.common import DashboardEnglishU
 class TestDashboardReuseQueryTour(DashboardEnglishUiTourCase):
 
     def test_reuse_existing_query_for_another_widget(self):
-        self.env.ref('base.user_admin').group_ids = [
+        self.env.ref('base.user_admin').groups_id = [
             (4, self.env.ref('dynamic_dashboard_builder.group_dashboard_editor').id)
         ]
         self.env['dynamic.dashboard.builder'].search([]).unlink()

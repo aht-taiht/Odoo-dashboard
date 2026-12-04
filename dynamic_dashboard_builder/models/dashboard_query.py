@@ -104,11 +104,11 @@ class DynamicDashboardQuery(models.Model):
         """Phòng thủ theo chiều sâu: UI (property_panel.js) đã lọc field
         không store=True khỏi danh sách chọn, nhưng field này chặn luôn ở
         tầng model cho mọi đường ghi khác (RPC trực tiếp, import). Field
-        không lưu DB (compute không store) sẽ làm crash formattedReadGroup
+        không lưu DB (compute không store) sẽ làm crash read_group
         với ValueError kỹ thuật ("Cannot convert ... to SQL because it is
         not stored") — non-dev user không bao giờ được thấy lỗi đó.
         """
-        for rec in self:
+        for rec in self.sudo():  # đọc ir.model.fields, xem _check_fields_belong_to_model
             for field in (rec.measure_field_id, rec.group_by_field_id):
                 if field and not field.store:
                     raise ValidationError(_(
@@ -119,10 +119,14 @@ class DynamicDashboardQuery(models.Model):
     @api.constrains('model_id', 'measure_field_id', 'group_by_field_id')
     def _check_fields_belong_to_model(self):
         """Số đo / Nhóm theo phải là field của CHÍNH model nguồn. Đổi model mà
-        giữ field cũ thì formattedReadGroup ném ValueError ở mọi widget dùng
+        giữ field cũ thì read_group ném ValueError ở mọi widget dùng
         query này — nên ai đổi model phải xoá (hoặc chọn lại) field cùng lúc.
+
+        Đọc ir.model / ir.model.fields bằng sudo: trên Odoo 18 chỉ nhóm Quản trị
+        mới có quyền đọc hai model đó, mà người sửa dashboard thường không phải
+        quản trị. Đây chỉ là đọc metadata để kiểm tính toàn vẹn.
         """
-        for rec in self:
+        for rec in self.sudo():
             for field in (rec.measure_field_id, rec.group_by_field_id):
                 if field and field.model_id != rec.model_id:
                     raise ValidationError(_(
@@ -133,7 +137,7 @@ class DynamicDashboardQuery(models.Model):
 
     @api.constrains('model_id')
     def _check_model_id_not_denylisted(self):
-        for rec in self:
+        for rec in self.sudo():
             if rec.model_id and self._is_model_denylisted(rec.model_id.model):
                 raise ValidationError(_(
                     "Model '%s' is a technical system model and cannot be used as a "
@@ -237,7 +241,7 @@ class DynamicDashboardQuery(models.Model):
             return False
         if not field.exists() or field.model != model_name:
             return False
-        # Với field selection, formattedReadGroup trả về giá trị kỹ thuật
+        # Với field selection, read_group trả về giá trị kỹ thuật
         # ('0', 'sale'...). Gửi kèm cặp (giá trị, nhãn) để JS hiển thị nhãn
         # người đọc được thay vì mã kỹ thuật trên biểu đồ/bảng.
         selection = []

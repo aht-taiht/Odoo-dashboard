@@ -6,7 +6,7 @@ from .common import DashboardEnglishUiTourCase
 class TestDashboardDeleteWidgetTour(DashboardEnglishUiTourCase):
 
     def test_delete_widget_in_edit_mode(self):
-        self.env.ref('base.user_admin').group_ids = [
+        self.env.ref('base.user_admin').groups_id = [
             (4, self.env.ref('dynamic_dashboard_builder.group_dashboard_editor').id)
         ]
         # DashboardBuilderAction hiện chỉ load "dashboard đầu tiên" (chưa có UI chọn dashboard ở Phase 3)

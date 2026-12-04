@@ -15,7 +15,7 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
         self.Widget = self.env['dynamic.dashboard.builder.widget']
 
     def _make_admin_editor(self):
-        self.env.ref('base.user_admin').group_ids = [
+        self.env.ref('base.user_admin').groups_id = [
             (4, self.env.ref('dynamic_dashboard_builder.group_dashboard_editor').id)
         ]
 

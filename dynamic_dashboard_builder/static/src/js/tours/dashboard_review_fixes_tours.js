@@ -57,8 +57,8 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_reorder_adjac
         },
         {
             trigger: ".o_dashboard_widget:contains('Widget A') .o_widget_drag_handle",
-            async run({ drag_and_drop }) {
-                await drag_and_drop(".o_dashboard_widget:contains('Widget B')");
+            async run(helpers) {
+                await helpers.drag_and_drop(".o_dashboard_widget:contains('Widget B')");
             },
         },
         {

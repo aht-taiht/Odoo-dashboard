@@ -97,5 +97,5 @@ class TestDynamicDashboardSecurity(TransactionCase):
         """Cài xong là người quản trị dựng được dashboard ngay. Nếu không, trên
         một DB mới KHÔNG ai thấy nút Chế độ sửa — không có cả lối vào để tự gán
         quyền cho mình nếu không biết tìm nhóm Dashboard Editor."""
-        editors = self.env.ref('dynamic_dashboard_builder.group_dashboard_editor').all_user_ids
+        editors = self.env.ref('dynamic_dashboard_builder.group_dashboard_editor').users
         self.assertIn(self.env.ref('base.user_admin'), editors)

@@ -40,8 +40,8 @@ class TestDynamicDashboard(TransactionCase):
     def test_visibility_rule_honours_implied_groups(self):
         """User có nhóm CHA (implies nhóm được gán) vẫn phải thấy dashboard.
 
-        Odoo 19: `user.group_ids` chỉ là nhóm gán TRỰC TIẾP, `user.all_group_ids`
-        mới là bao đóng bắc cầu qua implied_ids. Rule từng dùng group_ids nên
+        Ở Odoo 19 `user.group_ids` chỉ là nhóm gán TRỰC TIẾP, phải dùng
+        `all_group_ids`; Odoo 18 lưu bao đóng ngay trong `groups_id`. Rule từng dùng group_ids nên
         admin tenant (có sales_team.group_sale_manager, implies ... ->
         group_sale_salesman) KHÔNG thấy dashboard "Bán hàng" gắn
         group_sale_salesman -> canvas trống, không báo lỗi gì.
@@ -56,16 +56,15 @@ class TestDynamicDashboard(TransactionCase):
             'name': 'DD Rule Tester',
             'login': 'dd_rule_tester',
             # CHỈ gán nhóm cha — không gán trực tiếp `child`
-            'group_ids': [(6, 0, [self.env.ref('base.group_user').id, parent.id])],
+            'groups_id': [(6, 0, [self.env.ref('base.group_user').id, parent.id])],
         })
         dashboard = self.Dashboard.create({
             'name': 'Chi cho child group',
             'group_ids': [(6, 0, [child.id])],
         })
 
-        # Tiền đề: child KHÔNG nằm trong nhóm trực tiếp, nhưng CÓ trong all_group_ids
-        self.assertNotIn(child, user.group_ids)
-        self.assertIn(child, user.all_group_ids)
+        # Tiền đề (Odoo 18): groups_id lưu cả nhóm kéo theo qua implied_ids
+        self.assertIn(child, user.groups_id)
 
         visible = self.Dashboard.with_user(user).search([('id', '=', dashboard.id)])
         self.assertEqual(
@@ -81,7 +80,7 @@ class TestDynamicDashboard(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'DD Outsider',
             'login': 'dd_outsider',
-            'group_ids': [(6, 0, [self.env.ref('base.group_user').id, other.id])],
+            'groups_id': [(6, 0, [self.env.ref('base.group_user').id, other.id])],
         })
         dashboard = self.Dashboard.create({
             'name': 'Chi cho allowed',

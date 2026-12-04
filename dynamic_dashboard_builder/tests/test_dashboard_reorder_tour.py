@@ -6,7 +6,7 @@ from .common import DashboardEnglishUiTourCase
 class TestDashboardReorderTour(DashboardEnglishUiTourCase):
 
     def test_drag_reorder_persists_sequence(self):
-        self.env.ref('base.user_admin').group_ids = [
+        self.env.ref('base.user_admin').groups_id = [
             (4, self.env.ref('dynamic_dashboard_builder.group_dashboard_editor').id)
         ]
         self.env['dynamic.dashboard.builder'].search([]).unlink()

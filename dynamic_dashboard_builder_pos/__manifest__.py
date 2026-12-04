@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder - Point of Sale',
-    'version': '19.0.1.2.0',
+    'version': '18.0.1.2.0',
     'category': 'Sales/Point of Sale',
     'summary': 'Ready-made POS dashboard: daily revenue, biggest orders, sales by session',
     'author': 'RobertHoang',

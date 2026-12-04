@@ -20,7 +20,7 @@ class TestDashboardVisibilityRule(TransactionCase):
         cls.member = new_test_user(
             cls.env, login='dashboard_member', groups='base.group_user,dynamic_dashboard_builder.group_dashboard_editor',
         )
-        cls.member.group_ids = [(4, cls.restricted_group.id)]
+        cls.member.groups_id = [(4, cls.restricted_group.id)]
 
         cls.restricted_dashboard = cls.env['dynamic.dashboard.builder'].create({
             'name': 'HR Only Dashboard',

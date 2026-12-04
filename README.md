@@ -1,4 +1,4 @@
-# Dynamic Dashboard Builder for Odoo 19
+# Dynamic Dashboard Builder for Odoo 18
 
 No-code, drag & drop dashboards on any Odoo model — KPIs, charts, tables, top
 lists, activity feeds, alerts and progress bars, each one clickable down to the
@@ -24,12 +24,12 @@ both the builder and the matching Odoo app are installed.
 
 | Branch | Odoo version |
 |--------|--------------|
-| `19.0` | Odoo 19 Community & Enterprise |
+| `18.0` | Odoo 18 Community & Enterprise |
 
 ## Installation
 
 ```bash
-git clone -b 19.0 git@github.com:aht-taiht/Odoo-dashboard.git
+git clone -b 18.0 git@github.com:aht-taiht/Odoo-dashboard.git
 ```
 
 Add the **repo root** to your `addons_path`, then:
@@ -59,5 +59,5 @@ odoo-bin -d <db> -u dynamic_dashboard_builder --stop-after-init \
   --test-tags=/dynamic_dashboard_builder,/dynamic_dashboard_builder_sales,/dynamic_dashboard_builder_crm
 ```
 
-Note the leading `/` in `--test-tags`: without it Odoo 19 runs zero tests and
+Note the leading `/` in `--test-tags`: without it Odoo 18 runs zero tests and
 reports success.

@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder',
-    'version': '19.0.1.2.0',
+    'version': '18.0.1.2.0',
     'category': 'Productivity',
     'summary': 'No-code drag & drop dashboards on any model: KPIs, charts, tables, top lists, alerts and drill-down',
     'author': 'RobertHoang',
