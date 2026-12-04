@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
     <t t-name="dynamic_dashboard_builder.DashboardBuilderAction">
-        <div class="o_dynamic_dashboard_builder_action" t-att-class="{ o_edit_mode: state.isEditMode }">
+        <div class="o_dynamic_dashboard_builder_action" t-att-class="{ o_edit_mode: this.state.isEditMode }">
             <div class="o_dashboard_toolbar">
                 <div class="o_dashboard_actions">
                     <button class="btn btn-light o_dashboard_action_btn o_dashboard_print"
                             title="Print dashboard" aria-label="Print dashboard"
-                            t-on-click="printDashboard">
-                        <i class="fa fa-print"/>
+                            t-on-click="this.printDashboard">
+                        <i class="oi" data-icon="print"/>
                     </button>
                     <button class="btn btn-light o_dashboard_action_btn o_dashboard_export_pdf"
                             title="Export PDF" aria-label="Export PDF"
-                            t-on-click="exportPdf">
-                        <i class="fa fa-file-pdf-o"/>
+                            t-on-click="this.exportPdf">
+                        <i class="oi" data-icon="picture_as_pdf"/>
                     </button>
                     <button class="btn btn-light o_dashboard_action_btn o_dashboard_share"
                             title="Share link" aria-label="Share link"
-                            t-on-click="shareLink">
-                        <i class="fa fa-share-alt"/>
+                            t-on-click="this.shareLink">
+                        <i class="oi" data-icon="share"/>
                     </button>
-                    <span t-if="state.canEdit and !env.isSmall" class="o_dashboard_toolbar_divider"/>
+                    <span t-if="this.state.canEdit and !this.ui.isSmall" class="o_dashboard_toolbar_divider"/>
                     <!-- Nút này là toggle nên phải cho biết bấm tiếp sẽ đi đâu:
                          đang xem → "Chế độ sửa", đang sửa → "Chế độ xem"
                          (đúng hành vi mockup: đổi cả icon lẫn nhãn).
@@ -27,14 +27,14 @@
                          chỉ rộng 8px và 14px, dưới xa ngưỡng chạm 44px, nên dựng
                          dashboard là việc của màn hình lớn. In/PDF/Chia sẻ và
                          toàn bộ drill-down vẫn giữ nguyên. -->
-                    <button t-if="state.canEdit and !env.isSmall" class="btn btn-secondary o_dashboard_edit_toggle"
-                            t-att-class="{ active: state.isEditMode }"
-                            t-on-click="toggleEditMode">
-                        <t t-if="state.isEditMode">
-                            <i class="fa fa-eye"/> View mode
+                    <button t-if="this.state.canEdit and !this.ui.isSmall" class="btn btn-secondary o_dashboard_edit_toggle"
+                            t-att-class="{ active: this.state.isEditMode }"
+                            t-on-click="this.toggleEditMode">
+                        <t t-if="this.state.isEditMode">
+                            <i class="oi" data-icon="visibility"/> View mode
                         </t>
                         <t t-else="">
-                            <i class="fa fa-pencil"/> Edit mode
+                            <i class="oi" data-icon="edit"/> Edit mode
                         </t>
                     </button>
                 </div>
@@ -44,38 +44,38 @@
                      thể đang sửa trên desktop rồi thu hẹp cửa sổ, khi đó
                      isEditMode vẫn true. Trạng thái chọn widget được giữ nguyên
                      nên nới rộng lại là sửa tiếp được, không mất gì. -->
-                <WidgetPalette t-if="state.isEditMode and !env.isSmall" onAddWidget.bind="addWidget"/>
+                <WidgetPalette t-if="this.state.isEditMode and !this.ui.isSmall" onAddWidget.bind="this.addWidget"/>
                 <!-- Tắt luôn ở tầng canvas, nếu không tay cầm kéo và tay cầm
                      resize vẫn được vẽ khi thu hẹp cửa sổ giữa lúc đang sửa —
                      và chúng sẽ nuốt cú chạm đáng ra dành cho drill-down. -->
                 <DashboardCanvas
-                    widgets="state.widgets"
-                    isEditMode="state.isEditMode and !env.isSmall"
-                    selectedWidgetId="state.selectedWidgetId"
-                    onDelete.bind="deleteWidget"
-                    onReorder.bind="reorderWidget"
-                    onSelect.bind="selectWidget"
-                    onResize.bind="resizeWidget"
+                    widgets="this.state.widgets"
+                    isEditMode="this.state.isEditMode and !this.ui.isSmall"
+                    selectedWidgetId="this.state.selectedWidgetId"
+                    onDelete.bind="this.deleteWidget"
+                    onReorder.bind="this.reorderWidget"
+                    onSelect.bind="this.selectWidget"
+                    onResize.bind="this.resizeWidget"
                 />
                 <PropertyPanel
-                    t-if="state.isEditMode and selectedWidget and !env.isSmall"
-                    widget="selectedWidget"
-                    query="state.selectedQuery"
-                    queries="state.queries"
-                    allowedModels="state.allowedModels"
-                    onUpdateTitle.bind="updateWidgetTitle"
-                    onSelectModel.bind="onSelectModel"
-                    onSelectMeasureField.bind="onSelectMeasureField"
-                    onSelectGroupByField.bind="onSelectGroupByField"
-                    onUpdateGroupByGranularity.bind="onUpdateGroupByGranularity"
-                    onUpdateDomain.bind="onUpdateDomain"
-                    onQuerySelectorChange.bind="onQuerySelectorChange"
-                    onSelectColor.bind="selectColor"
-                    onSelectIcon.bind="selectIcon"
-                    onUpdateContent.bind="updateWidgetContent"
-                    onUpdateTarget.bind="updateWidgetTarget"
-                    onUpdateRefreshInterval.bind="updateWidgetRefreshInterval"
-                    onUpdateCumulative.bind="updateWidgetCumulative"
+                    t-if="this.state.isEditMode and this.selectedWidget and !this.ui.isSmall"
+                    widget="this.selectedWidget"
+                    query="this.state.selectedQuery"
+                    queries="this.state.queries"
+                    allowedModels="this.state.allowedModels"
+                    onUpdateTitle.bind="this.updateWidgetTitle"
+                    onSelectModel.bind="this.onSelectModel"
+                    onSelectMeasureField.bind="this.onSelectMeasureField"
+                    onSelectGroupByField.bind="this.onSelectGroupByField"
+                    onUpdateGroupByGranularity.bind="this.onUpdateGroupByGranularity"
+                    onUpdateDomain.bind="this.onUpdateDomain"
+                    onQuerySelectorChange.bind="this.onQuerySelectorChange"
+                    onSelectColor.bind="this.selectColor"
+                    onSelectIcon.bind="this.selectIcon"
+                    onUpdateContent.bind="this.updateWidgetContent"
+                    onUpdateTarget.bind="this.updateWidgetTarget"
+                    onUpdateRefreshInterval.bind="this.updateWidgetRefreshInterval"
+                    onUpdateCumulative.bind="this.updateWidgetCumulative"
                 />
             </div>
         </div>

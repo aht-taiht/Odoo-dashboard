@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -65,3 +65,13 @@ msgstr "Nhân viên mới"
 #: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_hr.widget_hr_kpi_total
 msgid "Total employees"
 msgstr "Tổng số nhân viên"
+
+#. module: dynamic_dashboard_builder_hr
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder_hr
+msgid "Dynamic Dashboard Builder - Employees"
+msgstr "Dynamic Dashboard Builder - Nhân sự"
+
+#. module: dynamic_dashboard_builder_hr
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder_hr
+msgid "Ready-made HR dashboard: headcount by department and job position"
+msgstr "Dashboard Nhân sự dựng sẵn: số nhân viên theo phòng ban và chức danh"

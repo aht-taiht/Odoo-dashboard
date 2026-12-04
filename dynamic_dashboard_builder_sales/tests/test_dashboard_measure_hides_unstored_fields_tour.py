@@ -26,4 +26,4 @@ class TestDashboardMeasureHidesUnstoredFieldsTour(DashboardEnglishUiTourCase):
             'title': 'Widget Unstored Measure',
             'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_measure_hides_unstored_fields_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_measure_hides_unstored_fields_tour", login="admin")

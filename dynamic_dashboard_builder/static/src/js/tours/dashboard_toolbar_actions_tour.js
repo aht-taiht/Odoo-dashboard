@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_toolbar_actions_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         // Ba nút hành động phải có mặt và nằm TRƯỚC nút Chế độ sửa trong cùng

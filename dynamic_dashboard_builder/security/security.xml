@@ -14,30 +14,9 @@
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 
-    <!-- DÙNG user.all_group_ids, KHÔNG DÙNG user.group_ids.
-         Odoo 19: `group_ids` chỉ là nhóm GÁN TRỰC TIẾP; `all_group_ids` mới là
-         bao đóng bắc cầu qua implied_ids. Dùng group_ids khiến người dùng cấp
-         manager không thấy dashboard giới hạn cho nhóm user, dù manager implies
-         user — vd admin tenant có sales_team.group_sale_manager (implies
-         group_sale_salesman_all_leads -> group_sale_salesman) nhưng dashboard
-         "Bán hàng" gắn group_sale_salesman thì vẫn bị ẩn -> canvas trống.
-         (Đo trên tenant thật: 8 nhóm trực tiếp vs 25 nhóm sau khi mở rộng, cả 4
-         nhóm mà các dashboard mẫu yêu cầu đều chỉ nằm trong phần mở rộng.) -->
-    <record id="dynamic_dashboard_builder_visibility_rule" model="ir.rule">
-        <field name="name">Dashboard: visible to its Visible To groups</field>
-        <field name="model_id" ref="model_dynamic_dashboard_builder"/>
-        <field name="domain_force">['|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids)]</field>
-    </record>
-
-    <record id="dynamic_dashboard_builder_widget_visibility_rule" model="ir.rule">
-        <field name="name">Dashboard Widget: visible with its dashboard</field>
-        <field name="model_id" ref="model_dynamic_dashboard_builder_widget"/>
-        <field name="domain_force">['|', ('dashboard_id.group_ids', '=', False), ('dashboard_id.group_ids', 'in', user.all_group_ids.ids)]</field>
-    </record>
-
-    <record id="dynamic_dashboard_builder_query_visibility_rule" model="ir.rule">
-        <field name="name">Dashboard Query: visible when unused or used by a visible widget</field>
-        <field name="model_id" ref="model_dynamic_dashboard_builder_query"/>
-        <field name="domain_force">['|', ('widget_ids', '=', False), '|', ('widget_ids.dashboard_id.group_ids', '=', False), ('widget_ids.dashboard_id.group_ids', 'in', user.all_group_ids.ids)]</field>
-    </record>
+    <!-- Odoo 20 bỏ ir.rule và ir.model.access, gộp thành ir.access: quyền theo nhóm
+         và ba giới hạn "Visible To" (không gắn nhóm = áp cho mọi người) nằm cả
+         trong security/ir.access.csv. Giới hạn dùng user.all_group_ids (bao đóng
+         qua implied_ids), KHÔNG dùng user.group_ids (chỉ nhóm gán trực tiếp):
+         manager implies user thì phải thấy dashboard giới hạn cho user. -->
 </odoo>

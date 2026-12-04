@@ -5,16 +5,16 @@
             <div class="o_query_builder_dialog">
                 <div class="o_prop_group">
                     <label>Query Name</label>
-                    <input type="text" class="o_qb_name_input" t-att-value="state.name" t-on-change="onNameChange"/>
+                    <input type="text" class="o_qb_name_input" t-att-value="this.state.name" t-on-change="this.onNameChange"/>
                 </div>
                 <div class="o_prop_group">
                     <label>Data Source</label>
-                    <ModelSelector value="state.modelLabel" models="props.allowedModels" onModelSelected.bind="onModelSelected"/>
+                    <ModelSelector value="this.state.modelLabel" models="this.props.allowedModels" onModelSelected.bind="this.onModelSelected"/>
                 </div>
             </div>
             <t t-set-slot="footer">
-                <button class="btn btn-primary o_qb_save" t-on-click="onSaveClick">Save Query</button>
-                <button class="btn btn-secondary" t-on-click="() => props.close()">Cancel</button>
+                <button class="btn btn-primary o_qb_save" t-on-click="this.onSaveClick">Save Query</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
             </t>
         </Dialog>
     </t>

@@ -1,22 +1,22 @@
-import { Component, useRef } from "@odoo/owl";
+import { Component, signal, t, useProps } from "@odoo/owl";
 import { useSortable } from "@web/core/utils/sortable_owl";
 import { DashboardWidget } from "./dashboard_widget";
 
 export class DashboardCanvas extends Component {
     static template = "dynamic_dashboard_builder.DashboardCanvas";
     static components = { DashboardWidget };
-    static props = {
-        widgets: Array,
-        isEditMode: Boolean,
-        selectedWidgetId: { type: [Number, { value: null }], optional: true },
-        onDelete: Function,
-        onReorder: Function,
-        onSelect: Function,
-        onResize: Function,
-    };
+    props = useProps({
+        widgets: t.array(),
+        isEditMode: t.boolean(),
+        selectedWidgetId: t.or([t.number(), t.literal(null)]).optional(),
+        onDelete: t.function(),
+        onReorder: t.function(),
+        onSelect: t.function(),
+        onResize: t.function(),
+    });
+    rootRef = signal.ref();
 
     setup() {
-        this.rootRef = useRef("canvas");
         useSortable({
             ref: this.rootRef,
             elements: ".o_dashboard_widget",

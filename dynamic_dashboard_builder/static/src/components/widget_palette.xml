@@ -3,10 +3,10 @@
     <t t-name="dynamic_dashboard_builder.WidgetPalette">
         <aside class="o_dashboard_palette">
             <h3>Add Widget</h3>
-            <t t-foreach="widgetTypes" t-as="item" t-key="item.type">
-                <div class="o_palette_item" t-on-click="() => props.onAddWidget(item.type)">
-                    <i t-attf-class="fa {{item.icon}}"/>
-                    <span t-esc="item.label"/>
+            <t t-foreach="this.widgetTypes" t-as="item" t-key="item.type">
+                <div class="o_palette_item" t-on-click="() => this.props.onAddWidget(item.type)">
+                    <i class="oi" t-att-data-icon="item.icon"/>
+                    <span t-out="item.label"/>
                 </div>
             </t>
         </aside>

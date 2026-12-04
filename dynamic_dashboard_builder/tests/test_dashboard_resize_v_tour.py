@@ -16,5 +16,5 @@ class TestDashboardResizeVTour(DashboardEnglishUiTourCase):
             'type': 'kpi',
             'title': 'Widget Resize V',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_resize_v_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_resize_v_tour", login="admin")
         self.assertEqual(widget.height, 700)

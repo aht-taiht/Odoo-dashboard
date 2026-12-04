@@ -190,13 +190,18 @@ class DynamicDashboardQuery(models.Model):
         (res.users, res.groups, ir.*) không bao giờ xuất hiện trong danh sách
         chọn — thay vì chỉ bị chặn sau khi đã chọn (resolve_model/constrains).
         """
-        IrModelAccess = self.env['ir.model.access']
         candidates = self.env['ir.model'].sudo().search([]).mapped('model')
         return [
             model_name for model_name in candidates
             if not self._is_model_denylisted(model_name)
-            and IrModelAccess.check(model_name, 'read', raise_exception=False)
+            and self._can_read_model(model_name)
         ]
+
+    @api.model
+    def _can_read_model(self, model_name):
+        """User hiện tại có quyền đọc model này không. Odoo 20 gộp ACL và record
+        rule vào ir.access; has_access trên recordset rỗng là kiểm mức model."""
+        return model_name in self.env and self.env[model_name].browse().has_access('read')
 
     @api.model
     def resolve_model(self, model_id=None, model_name=None):
@@ -220,13 +225,13 @@ class DynamicDashboardQuery(models.Model):
                 "Model '%s' is a technical system model and cannot be used as a "
                 "dashboard data source.", model.model,
             ))
-        if not self.env['ir.model.access'].check(model.model, 'read', raise_exception=False):
+        if not self._can_read_model(model.model):
             raise AccessError(_("You are not allowed to read the data of model '%s'.", model.model))
         return {'id': model.id, 'model': model.model, 'display_name': model.name}
 
     @api.model
     def resolve_field(self, model_name, field_id=None, field_name=None):
-        if not self.env['ir.model.access'].check(model_name, 'read', raise_exception=False):
+        if not self._can_read_model(model_name):
             raise AccessError(_("You are not allowed to read the data of model '%s'.", model_name))
         IrField = self.env['ir.model.fields'].sudo()
         if field_id:

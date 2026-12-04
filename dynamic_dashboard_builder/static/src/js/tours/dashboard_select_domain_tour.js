@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_select_domain_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -13,7 +12,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_select_domain
             run: "click",
         },
         {
-            trigger: ".o_prop_domain .o_domain_selector a:contains('New Rule')",
+            trigger: ".o_prop_domain .o_domain_selector button:contains('New Rule')",
             run: "click",
         },
         {

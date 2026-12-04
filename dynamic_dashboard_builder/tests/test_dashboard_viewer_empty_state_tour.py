@@ -19,6 +19,6 @@ class TestDashboardViewerEmptyStateTour(DashboardEnglishUiTourCase):
         )
         self.env['dynamic.dashboard.builder'].search([]).unlink()
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_viewer_empty_state_tour", login="dashboard_viewer_empty")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_viewer_empty_state_tour", login="dashboard_viewer_empty")
 
         self.assertFalse(self.env['dynamic.dashboard.builder'].search([]))

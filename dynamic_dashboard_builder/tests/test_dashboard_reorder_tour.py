@@ -17,5 +17,5 @@ class TestDashboardReorderTour(DashboardEnglishUiTourCase):
         widget_b = self.env['dynamic.dashboard.builder.widget'].create({
             'dashboard_id': dashboard.id, 'type': 'kpi', 'title': 'Widget B', 'sequence': 20,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_reorder_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_reorder_tour", login="admin")
         self.assertGreater(widget_a.sequence, widget_b.sequence)

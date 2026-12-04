@@ -16,7 +16,7 @@ class TestDashboardGoldenPathTour(DashboardEnglishUiTourCase):
         self.env['dynamic.dashboard.builder'].search([]).unlink()
         self.env['dynamic.dashboard.builder'].create({'name': 'Golden Path Dashboard'})
 
-        self.start_tour("/odoo", "dynamic_dashboard_builder_golden_path_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_golden_path_tour", login="admin")
 
         widget = self.env['dynamic.dashboard.builder.widget'].search([('title', '=', 'New Bar Chart')])
         self.assertEqual(len(widget), 1)

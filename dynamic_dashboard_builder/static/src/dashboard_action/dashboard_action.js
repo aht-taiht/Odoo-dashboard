@@ -1,10 +1,9 @@
-import { Component, useState, onWillStart, onWillUnmount } from "@odoo/owl";
+import { Component, proxy, useProps, onWillStart } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
-import { listenSizeChange } from "@web/core/ui/ui_service";
 import { registry } from "@web/core/registry";
 import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { DashboardCanvas } from "../components/dashboard_canvas";
 import { WidgetPalette } from "../components/widget_palette";
@@ -44,13 +43,14 @@ const MODEL_BOUND_QUERY_VALUES = {
 export class DashboardBuilderAction extends Component {
     static template = "dynamic_dashboard_builder.DashboardBuilderAction";
     static components = { DashboardCanvas, WidgetPalette, PropertyPanel };
-    static props = { ...standardActionServiceProps };
+    props = useProps(standardActionServiceProps);
 
     setup() {
         this.orm = useService("orm");
         this.dialog = useService("dialog");
         this.notification = useService("notification");
-        this.state = useState({
+        this.ui = useService("ui");
+        this.state = proxy({
             dashboardId: null,
             widgets: [],
             isEditMode: false,
@@ -70,11 +70,8 @@ export class DashboardBuilderAction extends Component {
             ]);
             this.state.canEdit = canEdit;
         });
-        // env.isSmall là getter trên env, không phải state phản ứng của component
-        // này — đổi bề rộng qua ngưỡng sẽ không tự vẽ lại. Odoo export sẵn
-        // listenSizeChange cho đúng việc đó; nó chỉ bắn khi ĐỔI hẳn khung kích
-        // thước chứ không bắn theo từng pixel kéo chuột.
-        onWillUnmount(listenSizeChange(() => this.render()));
+        // Odoo 20: ui.isSmall đọc một signal của UIPlugin, nên template đọc nó là
+        // tự đăng ký vẽ lại khi bề rộng vượt ngưỡng — không cần nghe resize nữa.
     }
 
     async reloadQueries() {

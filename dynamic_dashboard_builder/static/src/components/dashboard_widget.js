@@ -1,9 +1,10 @@
-import { Component, useState, onMounted, onWillUnmount, onWillUpdateProps, useRef } from "@odoo/owl";
+import { Component, proxy, signal, t, useProps, onMounted, onWillUnmount, onWillUpdateProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { Domain } from "@web/core/domain";
 import { loadBundle } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { formatFloat } from "@web/core/utils/numbers";
+import { iconSymbol } from "../core/icons";
 
 const PIE_COLOR_PALETTE = ["#C8102E", "#B8860B", "#0F766E", "#3730A3", "#831843", "#0891B2", "#65A30D", "#EA580C"];
 
@@ -19,14 +20,16 @@ const LEGEND_BOTTOM_MAX_WIDTH = 400;
 
 export class DashboardWidget extends Component {
     static template = "dynamic_dashboard_builder.DashboardWidget";
-    static props = {
-        widget: Object,
-        isEditMode: Boolean,
-        isSelected: Boolean,
-        onDelete: Function,
-        onSelect: Function,
-        onResize: Function,
-    };
+    props = useProps({
+        widget: t.object(),
+        isEditMode: t.boolean(),
+        isSelected: t.boolean(),
+        onDelete: t.function(),
+        onSelect: t.function(),
+        onResize: t.function(),
+    });
+    canvasRef = signal.ref();
+    rootRef = signal.ref();
 
     setup() {
         this.orm = useService("orm");
@@ -42,12 +45,10 @@ export class DashboardWidget extends Component {
         // Model + bộ lọc cho các widget hiển thị MỘT con số trên toàn query
         // (KPI, Tiến độ, Cảnh báo) — click mở danh sách bản ghi đứng sau con số.
         this.wholeQueryDrilldown = null;
-        this.canvasRef = useRef("canvas");
-        this.rootRef = useRef("root");
         this.chart = null;
         this.refreshTimer = null;
         this.currentRefreshSeconds = 0;
-        this.state = useState({
+        this.state = proxy({
             kpiValue: null,
             progressPercent: 0,
             progressValue: null,
@@ -96,9 +97,12 @@ export class DashboardWidget extends Component {
     }
 
     get iconClass() {
-        const icon = this.props.widget.icon || "fa-square";
         const color = this.props.widget.color || "primary";
-        return `fa ${icon} o_icon_${color}`;
+        return `oi o_icon_${color}`;
+    }
+
+    get iconSymbol() {
+        return iconSymbol(this.props.widget.icon);
     }
 
     /** Widget một-con-số thì nửa dòng vẫn đọc được trên điện thoại; biểu đồ,
@@ -241,9 +245,9 @@ export class DashboardWidget extends Component {
     }
 
     async loadWidgetData(props) {
-        if (this.rootRef.el) {
-            const count = parseInt(this.rootRef.el.dataset.refreshCount || "0", 10);
-            this.rootRef.el.dataset.refreshCount = String(count + 1);
+        if (this.rootRef()) {
+            const count = parseInt(this.rootRef().dataset.refreshCount || "0", 10);
+            this.rootRef().dataset.refreshCount = String(count + 1);
         }
         const type = props.widget.type;
         if (type === "chart") {
@@ -252,7 +256,7 @@ export class DashboardWidget extends Component {
         if (type === "text") {
             return;
         }
-        if (!props.widget.query_id || !this.rootRef.el) {
+        if (!props.widget.query_id || !this.rootRef()) {
             return;
         }
         const context = await this.fetchModelContext(props.widget.query_id[0]);
@@ -291,13 +295,13 @@ export class DashboardWidget extends Component {
         };
         if (type === "kpi") {
             this.state.kpiValue = this.formatNumber(value);
-            this.rootRef.el.classList.add("o_kpi_ready");
+            this.rootRef().classList.add("o_kpi_ready");
         } else {
             const target = props.widget.target_value || 0;
             const percent = target > 0 ? Math.min(100, Math.max(0, Math.round((value / target) * 100))) : 0;
             this.state.progressValue = this.formatNumber(value);
             this.state.progressPercent = percent;
-            this.rootRef.el.classList.add("o_progress_ready");
+            this.rootRef().classList.add("o_progress_ready");
         }
     }
 
@@ -327,7 +331,7 @@ export class DashboardWidget extends Component {
             value: this.formatNumber(group[aggregateKey] || 0),
             extraDomain: group.__extra_domain || [],
         }));
-        this.rootRef.el.classList.add("o_table_ready");
+        this.rootRef().classList.add("o_table_ready");
     }
 
     async renderTopList(props, query, modelRecord, domain) {
@@ -348,7 +352,7 @@ export class DashboardWidget extends Component {
             name: rec.display_name,
             value: this.formatNumber(rec[measureField.name]),
         }));
-        this.rootRef.el.classList.add("o_list_ready");
+        this.rootRef().classList.add("o_list_ready");
     }
 
     async renderActivity(props, modelRecord, domain) {
@@ -358,7 +362,7 @@ export class DashboardWidget extends Component {
         });
         this.recordModel = modelRecord.model;
         this.state.activityRows = records.map((rec) => ({ id: rec.id, name: rec.display_name }));
-        this.rootRef.el.classList.add("o_activity_ready");
+        this.rootRef().classList.add("o_activity_ready");
     }
 
     async renderAlert(props, modelRecord, domain) {
@@ -368,11 +372,11 @@ export class DashboardWidget extends Component {
             title: props.widget.title || modelRecord.display_name,
         };
         this.state.alertCount = await this.orm.searchCount(modelRecord.model, domain);
-        this.rootRef.el.classList.add("o_alert_ready");
+        this.rootRef().classList.add("o_alert_ready");
     }
 
     async renderChartIfNeeded(props = this.props) {
-        if (props.widget.type !== "chart" || !props.widget.query_id || !this.canvasRef.el) {
+        if (props.widget.type !== "chart" || !props.widget.query_id || !this.canvasRef()) {
             return;
         }
         const context = await this.fetchModelContext(props.widget.query_id[0]);
@@ -424,7 +428,7 @@ export class DashboardWidget extends Component {
         const backgroundColor = isPie
             ? values.map((_, i) => PIE_COLOR_PALETTE[i % PIE_COLOR_PALETTE.length])
             : "#C8102E";
-        this.chart = new Chart(this.canvasRef.el, {
+        this.chart = new Chart(this.canvasRef(), {
             type: chartType,
             data: {
                 labels,
@@ -477,7 +481,7 @@ export class DashboardWidget extends Component {
                         // theo viewport: một biểu đồ tròn đặt span nhỏ trên
                         // desktop cũng hẹp y như trên điện thoại.
                         position: this.legendPositionFor(
-                            this.canvasRef.el.parentElement.clientWidth
+                            this.canvasRef().parentElement.clientWidth
                         ),
                         labels: {
                             boxWidth: 12,
@@ -509,7 +513,7 @@ export class DashboardWidget extends Component {
                 },
             },
         });
-        this.canvasRef.el.closest(".o_dashboard_widget").classList.add("o_chart_ready");
+        this.canvasRef().closest(".o_dashboard_widget").classList.add("o_chart_ready");
     }
 
     /** Mở list view của một NHÓM: domain của query AND domain của nhóm.

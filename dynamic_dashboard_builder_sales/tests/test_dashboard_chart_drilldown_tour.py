@@ -52,4 +52,4 @@ class TestDashboardChartDrilldownTour(DashboardEnglishUiTourCase):
             'grid_column': 12,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_chart_drilldown_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_chart_drilldown_tour', login='admin')

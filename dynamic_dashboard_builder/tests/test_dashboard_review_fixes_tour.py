@@ -35,7 +35,7 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
             'title': 'Widget Lỗi', 'query_id': query.id,
         })
         self._make_viewer()
-        self.start_tour("/odoo", "dynamic_dashboard_builder_widget_error_state_tour", login="dd_viewer")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_widget_error_state_tour", login="dd_viewer")
 
     def test_viewer_does_not_see_edit_toggle(self):
         self.Widget.create({
@@ -43,11 +43,11 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
             'title': 'Widget Viewer', 'content': 'Xin chào',
         })
         self._make_viewer()
-        self.start_tour("/odoo", "dynamic_dashboard_builder_viewer_cannot_edit_tour", login="dd_viewer")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_viewer_cannot_edit_tour", login="dd_viewer")
 
     def test_palette_area_chart_creates_area_chart(self):
         self._make_admin_editor()
-        self.start_tour("/odoo", "dynamic_dashboard_builder_add_area_chart_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_add_area_chart_tour", login="admin")
         widget = self.Widget.search([('dashboard_id', '=', self.dashboard.id)])
         self.assertEqual(widget.chart_type, 'area')
 
@@ -58,7 +58,7 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
                 'dashboard_id': self.dashboard.id, 'type': 'kpi',
                 'title': title, 'sequence': sequence,
             })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_reorder_adjacent_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_reorder_adjacent_tour", login="admin")
         titles = self.Widget.search([('dashboard_id', '=', self.dashboard.id)]).mapped('title')
         self.assertEqual(titles, ['Widget B', 'Widget A', 'Widget C'])
 
@@ -74,7 +74,7 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
             'dashboard_id': self.dashboard.id, 'type': 'kpi',
             'title': 'Widget Partner', 'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_change_model_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_change_model_tour", login="admin")
         self.assertEqual(widget.query_id.model_id.model, 'res.partner.industry')
         measure = widget.query_id.measure_field_id
         self.assertTrue(not measure or measure.model == 'res.partner.industry')
@@ -96,7 +96,7 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
             'dashboard_id': other_dashboard.id, 'type': 'kpi',
             'title': 'Widget dùng chung', 'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_change_model_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_change_model_tour", login="admin")
         self.assertEqual(changed.query_id.model_id.model, 'res.partner.industry')
         self.assertEqual(untouched.query_id, query)
         self.assertEqual(query.model_id.model, 'res.partner')
@@ -109,5 +109,5 @@ class TestDashboardReviewFixesTour(DashboardEnglishUiTourCase):
         widget = self.Widget.create({
             'dashboard_id': self.dashboard.id, 'type': 'kpi', 'title': 'Widget Trống',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_new_query_listed_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_new_query_listed_tour", login="admin")
         self.assertEqual(widget.query_id.model_id.model, 'res.partner.industry')

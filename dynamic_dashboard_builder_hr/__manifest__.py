@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder - Employees',
-    'version': '19.0.1.2.0',
+    'version': '20.0.1.2.0',
     'category': 'Human Resources/Employees',
     'summary': 'Ready-made HR dashboard: headcount by department and job position',
     'author': 'RobertHoang',

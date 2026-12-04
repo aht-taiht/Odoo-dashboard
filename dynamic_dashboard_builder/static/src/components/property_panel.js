@@ -1,7 +1,8 @@
-import { Component } from "@odoo/owl";
+import { Component, t, useProps } from "@odoo/owl";
 import { ModelSelector } from "@web/core/model_selector/model_selector";
 import { ModelFieldSelector } from "@web/core/model_field_selector/model_field_selector";
 import { DomainSelector } from "@web/core/domain_selector/domain_selector";
+import { iconSymbol } from "../core/icons";
 
 const MEASURE_FIELD_TYPES = ["integer", "float", "monetary"];
 const GROUP_BY_FIELD_TYPES = ["many2one", "selection", "boolean", "date", "datetime", "char"];
@@ -17,25 +18,29 @@ const ICON_TOKENS = [
 export class PropertyPanel extends Component {
     static template = "dynamic_dashboard_builder.PropertyPanel";
     static components = { ModelSelector, ModelFieldSelector, DomainSelector };
-    static props = {
-        widget: Object,
-        query: [Object, { value: null }],
-        queries: Array,
-        allowedModels: Array,
-        onUpdateTitle: Function,
-        onSelectModel: Function,
-        onSelectMeasureField: Function,
-        onSelectGroupByField: Function,
-        onUpdateGroupByGranularity: Function,
-        onUpdateDomain: Function,
-        onQuerySelectorChange: Function,
-        onSelectColor: Function,
-        onSelectIcon: Function,
-        onUpdateContent: Function,
-        onUpdateTarget: Function,
-        onUpdateRefreshInterval: Function,
-        onUpdateCumulative: Function,
-    };
+    props = useProps({
+        widget: t.object(),
+        query: t.or([t.object(), t.literal(null)]),
+        queries: t.array(),
+        allowedModels: t.array(),
+        onUpdateTitle: t.function(),
+        onSelectModel: t.function(),
+        onSelectMeasureField: t.function(),
+        onSelectGroupByField: t.function(),
+        onUpdateGroupByGranularity: t.function(),
+        onUpdateDomain: t.function(),
+        onQuerySelectorChange: t.function(),
+        onSelectColor: t.function(),
+        onSelectIcon: t.function(),
+        onUpdateContent: t.function(),
+        onUpdateTarget: t.function(),
+        onUpdateRefreshInterval: t.function(),
+        onUpdateCumulative: t.function(),
+    });
+
+    iconSymbol(faName) {
+        return iconSymbol(faName);
+    }
 
     get showModelSection() {
         return this.props.widget.type !== "text";

@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -75,3 +75,13 @@ msgstr "Cơ hội chưa có người phụ trách"
 #: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_crm.widget_crm_kpi_prorated
 msgid "Weighted forecast"
 msgstr "Dự báo có trọng số"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder_crm
+msgid "Dynamic Dashboard Builder - CRM"
+msgstr "Dynamic Dashboard Builder - CRM"
+
+#. module: dynamic_dashboard_builder_crm
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder_crm
+msgid "Ready-made CRM dashboard: pipeline by stage, expected revenue, top opportunities"
+msgstr "Dashboard CRM dựng sẵn: pipeline theo giai đoạn, doanh thu kỳ vọng, cơ hội giá trị cao nhất"

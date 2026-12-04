@@ -1,7 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_dynamic_dashboard_builder_user,dynamic.dashboard.builder.user,model_dynamic_dashboard_builder,base.group_user,1,0,0,0
-access_dynamic_dashboard_builder_query_user,dynamic.dashboard.builder.query.user,model_dynamic_dashboard_builder_query,base.group_user,1,0,0,0
-access_dynamic_dashboard_builder_widget_user,dynamic.dashboard.builder.widget.user,model_dynamic_dashboard_builder_widget,base.group_user,1,0,0,0
-access_dynamic_dashboard_builder_editor,dynamic.dashboard.builder.editor,model_dynamic_dashboard_builder,dynamic_dashboard_builder.group_dashboard_editor,1,1,1,1
-access_dynamic_dashboard_builder_query_editor,dynamic.dashboard.builder.query.editor,model_dynamic_dashboard_builder_query,dynamic_dashboard_builder.group_dashboard_editor,1,1,1,1
-access_dynamic_dashboard_builder_widget_editor,dynamic.dashboard.builder.widget.editor,model_dynamic_dashboard_builder_widget,dynamic_dashboard_builder.group_dashboard_editor,1,1,1,1

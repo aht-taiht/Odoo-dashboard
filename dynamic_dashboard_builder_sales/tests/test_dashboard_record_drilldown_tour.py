@@ -55,7 +55,7 @@ class TestDashboardRecordDrilldownTour(DashboardEnglishUiTourCase):
             'grid_column': 12,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_list_record_drilldown_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_list_record_drilldown_tour', login='admin')
 
     def test_clicking_table_row_opens_records_of_that_group(self):
         """Widget Bảng: mỗi dòng là một nhóm → click mở danh sách bản ghi lọc
@@ -83,7 +83,7 @@ class TestDashboardRecordDrilldownTour(DashboardEnglishUiTourCase):
             'grid_column': 12,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_table_group_drilldown_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_table_group_drilldown_tour', login='admin')
 
     def _build_confirmed_and_draft_query(self, name):
         """Query lọc state=sale trên 2 đơn (1 sale + 1 draft) — dùng chung cho
@@ -115,7 +115,7 @@ class TestDashboardRecordDrilldownTour(DashboardEnglishUiTourCase):
             'grid_column': 12,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_kpi_drilldown_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_kpi_drilldown_tour', login='admin')
 
     def test_clicking_progress_opens_list_of_query_records(self):
         """Widget Tiến độ: cũng là con số trên toàn query nên hành xử như KPI."""
@@ -130,7 +130,7 @@ class TestDashboardRecordDrilldownTour(DashboardEnglishUiTourCase):
             'grid_column': 12,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_progress_drilldown_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_progress_drilldown_tour', login='admin')
 
     def test_clicking_alert_opens_list_of_matching_records(self):
         """Widget Cảnh báo: click mở danh sách đúng những bản ghi khớp điều
@@ -155,4 +155,4 @@ class TestDashboardRecordDrilldownTour(DashboardEnglishUiTourCase):
             'grid_column': 12,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_alert_drilldown_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_alert_drilldown_tour', login='admin')

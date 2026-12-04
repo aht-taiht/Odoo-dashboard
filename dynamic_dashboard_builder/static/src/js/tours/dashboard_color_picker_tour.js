@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_color_picker_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -17,7 +16,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_color_picker_
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('Widget Color Test') .fa.o_icon_jade",
+            trigger: ".o_dashboard_widget:contains('Widget Color Test') .oi.o_icon_jade",
         },
     ],
 });

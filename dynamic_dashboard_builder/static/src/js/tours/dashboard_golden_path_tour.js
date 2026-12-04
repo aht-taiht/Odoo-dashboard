@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         // 1. Vào Chế độ sửa
@@ -66,7 +65,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_golden_path_t
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('New Bar Chart') .fa.o_icon_gold",
+            trigger: ".o_dashboard_widget:contains('New Bar Chart') .oi.o_icon_gold",
         },
         // 8. Kéo giãn độ rộng ra tối đa
         {

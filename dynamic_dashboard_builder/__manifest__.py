@@ -1,6 +1,6 @@
 {
     'name': 'Dynamic Dashboard Builder',
-    'version': '19.0.1.2.0',
+    'version': '20.0.1.2.0',
     'category': 'Productivity',
     'summary': 'No-code drag & drop dashboards on any model: KPIs, charts, tables, top lists, alerts and drill-down',
     'author': 'RobertHoang',
@@ -11,12 +11,13 @@
     'depends': ['base', 'web', 'web_tour'],
     'data': [
         'security/security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/dashboard_menu.xml',
         'views/dashboard_query_views.xml',
     ],
     'assets': {
         'web.assets_backend': [
+            'dynamic_dashboard_builder/static/src/core/*.js',
             'dynamic_dashboard_builder/static/src/components/*.js',
             'dynamic_dashboard_builder/static/src/components/*.xml',
             'dynamic_dashboard_builder/static/src/dashboard_action/*.js',

@@ -22,5 +22,5 @@ class TestDashboardSelectDomainTour(DashboardEnglishUiTourCase):
             'query_id': query.id,
         })
         self.assertEqual(widget.query_id.domain, '[]')
-        self.start_tour("/odoo", "dynamic_dashboard_builder_select_domain_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_select_domain_tour", login="admin")
         self.assertNotEqual(widget.query_id.domain, '[]')

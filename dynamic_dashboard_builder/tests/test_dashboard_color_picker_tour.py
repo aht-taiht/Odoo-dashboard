@@ -17,5 +17,5 @@ class TestDashboardColorPickerTour(DashboardEnglishUiTourCase):
             'title': 'Widget Color Test',
             'color': 'primary',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_color_picker_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_color_picker_tour", login="admin")
         self.assertEqual(widget.color, 'jade')

@@ -1,5 +1,6 @@
-import { Component } from "@odoo/owl";
+import { Component, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
+import { iconSymbol } from "../core/icons";
 
 // Nhãn dựng trong getter để _t chạy sau khi bản dịch đã nạp.
 function widgetTypes() {
@@ -15,12 +16,12 @@ function widgetTypes() {
         { type: "activity", label: _t("Activity"), icon: "fa-bell" },
         { type: "alert", label: _t("Alert"), icon: "fa-exclamation-triangle" },
         { type: "text", label: _t("Text"), icon: "fa-file-text-o" },
-    ];
+    ].map((item) => ({ ...item, icon: iconSymbol(item.icon) }));
 }
 
 export class WidgetPalette extends Component {
     static template = "dynamic_dashboard_builder.WidgetPalette";
-    static props = { onAddWidget: Function };
+    props = useProps({ onAddWidget: t.function() });
 
     get widgetTypes() {
         return widgetTypes();

@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_pie_multi_color_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {

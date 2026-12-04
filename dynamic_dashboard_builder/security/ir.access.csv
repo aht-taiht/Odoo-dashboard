@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_dynamic_dashboard_builder_user,dynamic.dashboard.builder.user,dynamic.dashboard.builder,base.group_user,r,
+access_dynamic_dashboard_builder_query_user,dynamic.dashboard.builder.query.user,dynamic.dashboard.builder.query,base.group_user,r,
+access_dynamic_dashboard_builder_widget_user,dynamic.dashboard.builder.widget.user,dynamic.dashboard.builder.widget,base.group_user,r,
+access_dynamic_dashboard_builder_editor,dynamic.dashboard.builder.editor,dynamic.dashboard.builder,dynamic_dashboard_builder.group_dashboard_editor,crud,
+access_dynamic_dashboard_builder_query_editor,dynamic.dashboard.builder.query.editor,dynamic.dashboard.builder.query,dynamic_dashboard_builder.group_dashboard_editor,crud,
+access_dynamic_dashboard_builder_widget_editor,dynamic.dashboard.builder.widget.editor,dynamic.dashboard.builder.widget,dynamic_dashboard_builder.group_dashboard_editor,crud,
+dynamic_dashboard_builder_visibility_rule,Dashboard: visible to its Visible To groups,dynamic.dashboard.builder,,crud,"['|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids)]"
+dynamic_dashboard_builder_widget_visibility_rule,Dashboard Widget: visible with its dashboard,dynamic.dashboard.builder.widget,,crud,"['|', ('dashboard_id.group_ids', '=', False), ('dashboard_id.group_ids', 'in', user.all_group_ids.ids)]"
+dynamic_dashboard_builder_query_visibility_rule,Dashboard Query: visible when unused or used by a visible widget,dynamic.dashboard.builder.query,,crud,"['|', ('widget_ids', '=', False), '|', ('widget_ids.dashboard_id.group_ids', '=', False), ('widget_ids.dashboard_id.group_ids', 'in', user.all_group_ids.ids)]"

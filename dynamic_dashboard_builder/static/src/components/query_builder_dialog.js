@@ -1,4 +1,4 @@
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy, t, useProps } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
 import { ModelSelector } from "@web/core/model_selector/model_selector";
 import { useService } from "@web/core/utils/hooks";
@@ -7,16 +7,16 @@ import { _t } from "@web/core/l10n/translation";
 export class QueryBuilderDialog extends Component {
     static template = "dynamic_dashboard_builder.QueryBuilderDialog";
     static components = { Dialog, ModelSelector };
-    static props = {
-        close: Function,
-        onSave: Function,
-        allowedModels: Array,
-    };
+    props = useProps({
+        close: t.function(),
+        onSave: t.function(),
+        allowedModels: t.array(),
+    });
 
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
-        this.state = useState({
+        this.state = proxy({
             name: _t("New Query"),
             modelTechnical: "",
             modelLabel: "",

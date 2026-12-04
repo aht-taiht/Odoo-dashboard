@@ -83,4 +83,4 @@ class TestDashboardMobileLayoutTour(DashboardEnglishUiTourCase):
             'sequence': 60,
         })
 
-        self.start_tour('/odoo', 'dynamic_dashboard_builder_mobile_layout_tour', login='admin')
+        self.start_tour('/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder', 'dynamic_dashboard_builder_mobile_layout_tour', login='admin')

@@ -21,4 +21,4 @@ class TestDashboardProgressRenderTour(DashboardEnglishUiTourCase):
             'query_id': query.id,
             'target_value': 100000,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_progress_render_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_progress_render_tour", login="admin")

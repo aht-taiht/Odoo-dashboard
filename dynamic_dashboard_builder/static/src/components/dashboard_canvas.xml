@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
     <t t-name="dynamic_dashboard_builder.DashboardCanvas">
-        <div class="o_dashboard_canvas" t-ref="canvas">
-            <t t-foreach="props.widgets" t-as="widget" t-key="widget.id">
+        <div class="o_dashboard_canvas" t-ref="this.rootRef">
+            <t t-foreach="this.props.widgets" t-as="widget" t-key="widget.id">
                 <DashboardWidget
                     widget="widget"
-                    isEditMode="props.isEditMode"
-                    isSelected="widget.id === props.selectedWidgetId"
-                    onDelete="props.onDelete"
-                    onSelect="props.onSelect"
-                    onResize="props.onResize"
+                    isEditMode="this.props.isEditMode"
+                    isSelected="widget.id === this.props.selectedWidgetId"
+                    onDelete="this.props.onDelete"
+                    onSelect="this.props.onSelect"
+                    onResize="this.props.onResize"
                 />
             </t>
         </div>

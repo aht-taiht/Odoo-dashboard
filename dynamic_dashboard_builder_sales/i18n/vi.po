@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -75,3 +75,13 @@ msgstr "Tỷ trọng theo đội ngũ bán hàng"
 #: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_sales.widget_sales_kpi_revenue
 msgid "Total revenue"
 msgstr "Tổng doanh thu"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder_sales
+msgid "Dynamic Dashboard Builder - Sales"
+msgstr "Dynamic Dashboard Builder - Bán hàng"
+
+#. module: dynamic_dashboard_builder_sales
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder_sales
+msgid "Ready-made Sales dashboard: revenue, average order, sales by month, team, salesperson and customer"
+msgstr "Dashboard Bán hàng dựng sẵn: doanh thu, giá trị đơn trung bình, doanh số theo tháng, đội bán hàng, nhân viên bán hàng và khách hàng"

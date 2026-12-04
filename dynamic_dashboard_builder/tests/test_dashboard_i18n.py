@@ -18,6 +18,8 @@ VIETNAMESE_LETTERS = re.compile(
 SAME_IN_VIETNAMESE = frozenset({
     'Dashboard', 'Dashboard Editor', 'Dynamic Dashboard', 'KPI', 'Query', 'Widgets',
     'ID', 'Model', 'Bar Chart', 'Line Chart', 'Pie Chart', 'Area Chart',
+    # Odoo 20 xuất cả tên module ra .po; tên thương hiệu giữ nguyên ở tiếng Việt.
+    'Dynamic Dashboard Builder', 'Dynamic Dashboard Builder - CRM',
 })
 
 

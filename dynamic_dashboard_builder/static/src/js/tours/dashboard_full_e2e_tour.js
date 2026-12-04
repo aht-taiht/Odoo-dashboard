@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_full_e2e_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         // 1. Vào Chế độ sửa
@@ -63,7 +62,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_full_e2e_tour
         { trigger: ".o_prop_measure .o_model_field_selector", run: "click" },
         { trigger: ".o_model_field_selector_popover_item_name:contains('Untaxed Amount')", run: "click" },
         { trigger: ".o_prop_measure_display:contains('amount_untaxed')" },
-        { trigger: ".o_prop_domain .o_domain_selector a:contains('New Rule')", run: "click" },
+        { trigger: ".o_prop_domain .o_domain_selector button:contains('New Rule')", run: "click" },
         { trigger: ".o_prop_domain .o_tree_editor_condition" },
         { trigger: ".o_dashboard_widget.o_chart_ready:contains('New Pie Chart')" },
 

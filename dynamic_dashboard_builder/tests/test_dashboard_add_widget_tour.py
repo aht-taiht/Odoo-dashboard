@@ -12,6 +12,6 @@ class TestDashboardAddWidgetTour(DashboardEnglishUiTourCase):
         self.env['dynamic.dashboard.builder'].search([]).unlink()
         self.env['dynamic.dashboard.builder'].create({'name': 'Add Widget Dashboard'})
         count_before = self.env['dynamic.dashboard.builder.widget'].search_count([('type', '=', 'kpi')])
-        self.start_tour("/odoo", "dynamic_dashboard_builder_add_widget_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_add_widget_tour", login="admin")
         count_after = self.env['dynamic.dashboard.builder.widget'].search_count([('type', '=', 'kpi')])
         self.assertEqual(count_after, count_before + 1)

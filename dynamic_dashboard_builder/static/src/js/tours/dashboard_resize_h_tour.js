@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_resize_h_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -9,7 +8,7 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_resize_h_tour
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('Widget Resize H')",
+            trigger: ".o_dashboard_widget:contains('Widget Resize H') .o_widget_resize_h",
             async run() {
                 const widget = Array.from(document.querySelectorAll(".o_dashboard_widget")).find((el) =>
                     el.textContent.includes("Widget Resize H")

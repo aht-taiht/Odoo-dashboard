@@ -2,7 +2,6 @@ import { registry } from "@web/core/registry";
 
 // Widget Danh sách: click một dòng → form view của ĐÚNG bản ghi đó.
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_list_record_drilldown_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -29,7 +28,6 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_list_record_d
 // Widget Bảng: mỗi dòng là một nhóm → click mở danh sách bản ghi của nhóm đó,
 // lọc theo query AND điều kiện group by.
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_table_group_drilldown_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -57,7 +55,6 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_table_group_d
 // Widget KPI: con số tổng hợp trên toàn query → click mở danh sách các bản ghi
 // tạo nên con số đó (lọc theo domain của query).
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_kpi_drilldown_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -84,7 +81,6 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_kpi_drilldown
 
 // Widget Tiến độ: cũng là một con số trên toàn query, hành xử như KPI.
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_progress_drilldown_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {
@@ -108,7 +104,6 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_progress_dril
 
 // Widget Cảnh báo: click → danh sách các bản ghi khớp điều kiện cảnh báo.
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_alert_drilldown_tour", {
-    test: true,
     url: "/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder",
     steps: () => [
         {

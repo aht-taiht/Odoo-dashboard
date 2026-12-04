@@ -27,7 +27,7 @@ class TestDashboardReuseQueryTour(DashboardEnglishUiTourCase):
             'title': 'Widget B No Query',
         })
         query_count_before = self.env['dynamic.dashboard.builder.query'].search_count([])
-        self.start_tour("/odoo", "dynamic_dashboard_builder_reuse_query_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_reuse_query_tour", login="admin")
         query_count_after = self.env['dynamic.dashboard.builder.query'].search_count([])
         self.assertEqual(query_count_after, query_count_before, "Không được tạo thêm query mới")
         self.assertEqual(widget_b.query_id, shared_query)

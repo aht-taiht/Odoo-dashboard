@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -70,3 +70,13 @@ msgstr "Công việc theo giai đoạn"
 #: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_project.widget_project_table_assignee
 msgid "Workload by assignee"
 msgstr "Khối lượng theo người phụ trách"
+
+#. module: dynamic_dashboard_builder_project
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder_project
+msgid "Dynamic Dashboard Builder - Project"
+msgstr "Dynamic Dashboard Builder - Dự án"
+
+#. module: dynamic_dashboard_builder_project
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder_project
+msgid "Ready-made Project dashboard: tasks by stage, project and assignee"
+msgstr "Dashboard Dự án dựng sẵn: công việc theo giai đoạn, dự án và người được giao"

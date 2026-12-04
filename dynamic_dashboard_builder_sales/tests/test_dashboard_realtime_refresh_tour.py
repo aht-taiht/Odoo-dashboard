@@ -24,4 +24,4 @@ class TestDashboardRealtimeRefreshTour(DashboardEnglishUiTourCase):
             'query_id': query.id,
             'refresh_interval': '5',
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_realtime_refresh_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_realtime_refresh_tour", login="admin")

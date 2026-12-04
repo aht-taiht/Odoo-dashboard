@@ -20,4 +20,4 @@ class TestDashboardKpiRenderTour(DashboardEnglishUiTourCase):
             'title': 'Widget KPI Real Data',
             'query_id': query.id,
         })
-        self.start_tour("/odoo", "dynamic_dashboard_builder_kpi_render_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_kpi_render_tour", login="admin")

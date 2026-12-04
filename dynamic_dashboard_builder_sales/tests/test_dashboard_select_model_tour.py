@@ -17,6 +17,6 @@ class TestDashboardSelectModelTour(DashboardEnglishUiTourCase):
             'title': 'Widget No Query',
         })
         self.assertFalse(widget.query_id)
-        self.start_tour("/odoo", "dynamic_dashboard_builder_select_model_tour", login="admin")
+        self.start_tour("/odoo/action-dynamic_dashboard_builder.action_dynamic_dashboard_builder", "dynamic_dashboard_builder_select_model_tour", login="admin")
         self.assertTrue(widget.query_id)
         self.assertEqual(widget.query_id.model_id.model, 'sale.order')

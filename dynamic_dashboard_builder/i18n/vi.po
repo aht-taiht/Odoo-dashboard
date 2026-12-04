@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -826,3 +826,18 @@ msgstr "widget này"
 #: code:addons/dynamic_dashboard_builder/static/src/components/dashboard_widget.js:0
 msgid "up to %s"
 msgstr "đến %s"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder
+msgid "Dynamic Dashboard Builder"
+msgstr "Dynamic Dashboard Builder"
+
+#. module: dynamic_dashboard_builder
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder
+msgid "No-code drag & drop dashboards on any model: KPIs, charts, tables, top lists, alerts and drill-down"
+msgstr "Dựng dashboard kéo-thả không cần code trên mọi model: KPI, biểu đồ, bảng, danh sách top, cảnh báo và drill-down"
+
+#. module: dynamic_dashboard_builder
+#: model:res.groups.privilege,placeholder:dynamic_dashboard_builder.res_groups_privilege_dashboard
+msgid "No"
+msgstr "Không"

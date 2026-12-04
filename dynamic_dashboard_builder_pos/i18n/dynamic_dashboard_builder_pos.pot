@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -78,4 +78,14 @@ msgstr ""
 #. module: dynamic_dashboard_builder_pos
 #: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_pos.widget_pos_alert_draft
 msgid "Unfinished orders"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_pos
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder_pos
+msgid "Dynamic Dashboard Builder - Point of Sale"
+msgstr ""
+
+#. module: dynamic_dashboard_builder_pos
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder_pos
+msgid "Ready-made POS dashboard: daily revenue, biggest orders, sales by session"
 msgstr ""

@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 08:39+0000\n"
 "PO-Revision-Date: 2026-12-04 08:39+0000\n"
@@ -80,3 +80,13 @@ msgstr "Tổng doanh thu hoá đơn"
 #: model:dynamic.dashboard.builder.widget,title:dynamic_dashboard_builder_accounting.widget_acc_kpi_vendor
 msgid "Total purchase costs"
 msgstr "Tổng chi phí mua vào"
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:ir.module.module,shortdesc:base.module_dynamic_dashboard_builder_accounting
+msgid "Dynamic Dashboard Builder - Accounting"
+msgstr "Dynamic Dashboard Builder - Kế toán"
+
+#. module: dynamic_dashboard_builder_accounting
+#: model:ir.module.module,summary:base.module_dynamic_dashboard_builder_accounting
+msgid "Ready-made Accounting dashboard: invoiced revenue, receivables and overdue invoices"
+msgstr "Dashboard Kế toán dựng sẵn: doanh thu đã xuất hoá đơn, công nợ phải thu và hoá đơn quá hạn"

@@ -1,72 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
     <t t-name="dynamic_dashboard_builder.DashboardWidget">
-        <div class="o_dashboard_widget" t-ref="root" t-att-style="widgetStyle" t-att-data-widget-id="props.widget.id" t-att-class="{ o_widget_selected: props.isSelected, o_widget_compact: isCompact }" t-on-click="onWidgetClick">
+        <div class="o_dashboard_widget" t-ref="this.rootRef" t-att-style="this.widgetStyle" t-att-data-widget-id="this.props.widget.id" t-att-class="{ o_widget_selected: this.props.isSelected, o_widget_compact: this.isCompact }" t-on-click="this.onWidgetClick">
             <div class="o_dashboard_widget_header">
-                <span t-if="props.isEditMode" class="o_widget_drag_handle" title="Drag to reorder">
-                    <i class="fa fa-bars"/>
+                <span t-if="this.props.isEditMode" class="o_widget_drag_handle" title="Drag to reorder">
+                    <i class="oi" data-icon="drag_indicator"/>
                 </span>
-                <i t-att-class="iconClass"/>
-                <h3 t-esc="props.widget.title"/>
-                <button t-if="props.isEditMode" class="o_widget_delete" t-on-click="onDeleteClick" title="Delete widget">
-                    <i class="fa fa-trash"/>
+                <i t-att-class="this.iconClass" t-att-data-icon="this.iconSymbol"/>
+                <h3 t-out="this.props.widget.title"/>
+                <button t-if="this.props.isEditMode" class="o_widget_delete" t-on-click="this.onDeleteClick" title="Delete widget">
+                    <i class="oi" data-icon="delete"/>
                 </button>
             </div>
             <div class="o_dashboard_widget_body">
-                <div t-if="state.error" class="o_widget_error" role="alert">
-                    <i class="fa fa-exclamation-circle" aria-hidden="true"/>
-                    <span t-esc="state.error"/>
+                <div t-if="this.state.error" class="o_widget_error" role="alert">
+                    <i class="oi" data-icon="error" aria-hidden="true"/>
+                    <span t-out="this.state.error"/>
                 </div>
-                <div t-if="props.widget.type === 'chart'" class="o_chart_box">
-                    <canvas t-ref="canvas"/>
+                <div t-if="this.props.widget.type === 'chart'" class="o_chart_box">
+                    <canvas t-ref="this.canvasRef"/>
                 </div>
                 <!-- KPI / Tiến độ là một con số trên toàn query → click mở
                      danh sách các bản ghi tạo nên con số đó. -->
-                <div t-elif="props.widget.type === 'kpi'" class="o_kpi_box o_dashboard_clickable_row"
-                     t-on-click="openQueryRecords">
-                    <span class="o_kpi_value" t-esc="state.kpiValue"/>
+                <div t-elif="this.props.widget.type === 'kpi'" class="o_kpi_box o_dashboard_clickable_row"
+                     t-on-click="this.openQueryRecords">
+                    <span class="o_kpi_value" t-out="this.state.kpiValue"/>
                 </div>
-                <div t-elif="props.widget.type === 'progress'" class="o_progress_box o_dashboard_clickable_row"
-                     t-on-click="openQueryRecords">
+                <div t-elif="this.props.widget.type === 'progress'" class="o_progress_box o_dashboard_clickable_row"
+                     t-on-click="this.openQueryRecords">
                     <div class="o_progress_bar_track">
-                        <div class="o_progress_bar_fill" t-att-style="'width: ' + state.progressPercent + '%'"/>
+                        <div class="o_progress_bar_fill" t-att-style="'width: ' + this.state.progressPercent + '%'"/>
                     </div>
-                    <span class="o_progress_label" t-esc="progressLabel"/>
+                    <span class="o_progress_label" t-out="this.progressLabel"/>
                 </div>
                 <!-- Mỗi dòng là một nhóm → click mở danh sách bản ghi của nhóm
                      đó (lọc theo query AND điều kiện nhóm), giống cột biểu đồ. -->
-                <table t-elif="props.widget.type === 'table'" class="o_table_box">
-                    <tr t-foreach="state.tableRows" t-as="row" t-key="row.index"
+                <table t-elif="this.props.widget.type === 'table'" class="o_table_box">
+                    <tr t-foreach="this.state.tableRows" t-as="row" t-key="row.index"
                         class="o_dashboard_clickable_row"
                         t-on-click="() => this.openTableRow(row)">
-                        <td t-esc="row.label"/>
-                        <td t-esc="row.value"/>
+                        <td t-out="row.label"/>
+                        <td t-out="row.value"/>
                     </tr>
                 </table>
                 <!-- Click một dòng mở form view của chính bản ghi đó. Không chặn
                      nổi bọt: ở chế độ sửa openRecord thoát sớm và sự kiện vẫn
                      lên tới widget để chọn widget như trước. -->
-                <ul t-elif="props.widget.type === 'list'" class="o_list_box">
-                    <li t-foreach="state.listRows" t-as="row" t-key="row.id"
+                <ul t-elif="this.props.widget.type === 'list'" class="o_list_box">
+                    <li t-foreach="this.state.listRows" t-as="row" t-key="row.id"
                         class="o_dashboard_clickable_row"
                         t-on-click="() => this.openRecord(row.id)">
-                        <span class="o_list_name" t-esc="row.name"/>
-                        <span class="o_list_value" t-esc="row.value"/>
+                        <span class="o_list_name" t-out="row.name"/>
+                        <span class="o_list_value" t-out="row.value"/>
                     </li>
                 </ul>
-                <ul t-elif="props.widget.type === 'activity'" class="o_activity_box">
-                    <li t-foreach="state.activityRows" t-as="row" t-key="row.id"
+                <ul t-elif="this.props.widget.type === 'activity'" class="o_activity_box">
+                    <li t-foreach="this.state.activityRows" t-as="row" t-key="row.id"
                         class="o_dashboard_clickable_row"
                         t-on-click="() => this.openRecord(row.id)"
-                        t-esc="row.name"/>
+                        t-out="row.name"/>
                 </ul>
-                <div t-elif="props.widget.type === 'alert'" class="o_alert_box o_dashboard_clickable_row"
-                     t-on-click="openQueryRecords" t-esc="alertMessage"/>
-                <div t-elif="props.widget.type === 'text'" class="o_text_box" t-esc="props.widget.content"/>
-                <span t-else="" class="text-muted" t-esc="props.widget.type"/>
+                <div t-elif="this.props.widget.type === 'alert'" class="o_alert_box o_dashboard_clickable_row"
+                     t-on-click="this.openQueryRecords" t-out="this.alertMessage"/>
+                <div t-elif="this.props.widget.type === 'text'" class="o_text_box" t-out="this.props.widget.content"/>
+                <span t-else="" class="text-muted" t-out="this.props.widget.type"/>
             </div>
-            <span t-if="props.isEditMode" class="o_widget_resize_h" t-on-mousedown="onResizeHStart" title="Drag to change the width"/>
-            <span t-if="props.isEditMode" class="o_widget_resize_v" t-on-mousedown="onResizeVStart" title="Drag to change the height"/>
+            <span t-if="this.props.isEditMode" class="o_widget_resize_h" t-on-mousedown="this.onResizeHStart" title="Drag to change the width"/>
+            <span t-if="this.props.isEditMode" class="o_widget_resize_v" t-on-mousedown="this.onResizeVStart" title="Drag to change the height"/>
         </div>
     </t>
 </templates>
