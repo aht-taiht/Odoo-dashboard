@@ -12,7 +12,9 @@ registry.category("web_tour.tours").add("dynamic_dashboard_builder_resize_v_tour
             run: "click",
         },
         {
-            trigger: ".o_dashboard_widget:contains('Widget Resize V')",
+            // Chờ chính tay cầm: widget có sẵn từ trước khi bật chế độ sửa, nên
+            // trigger chỉ là widget sẽ khớp trước khi tay cầm kịp vẽ ra.
+            trigger: ".o_dashboard_widget:contains('Widget Resize V') .o_widget_resize_v",
             async run() {
                 const widget = Array.from(document.querySelectorAll(".o_dashboard_widget")).find((el) =>
                     el.textContent.includes("Widget Resize V")

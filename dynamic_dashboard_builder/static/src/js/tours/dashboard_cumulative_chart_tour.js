@@ -4,27 +4,18 @@ import { registry } from "@web/core/registry";
 import { steps17 } from "./tour_compat";
 
 /** Đọc dữ liệu Chart.js đang vẽ của widget theo tiêu đề. Chart.js vẽ lên canvas
- * nên không có DOM để assert — phải hỏi thẳng instance qua Owl devtools.
+ * nên không có DOM để assert — phải hỏi thẳng instance của Chart.js.
  */
 function chartValues(title) {
-    const apps = window.__OWL_DEVTOOLS__?.apps || [];
-    for (const app of apps) {
-        const stack = [app.root];
-        while (stack.length) {
-            const node = stack.pop();
-            if (!node) continue;
-            const comp = node.component;
-            if (
-                comp?.constructor?.name === "DashboardWidget" &&
-                comp.props?.widget?.title === title &&
-                comp.chart
-            ) {
-                return comp.chart.data.datasets[0].data;
-            }
-            if (node.children) stack.push(...Object.values(node.children));
-        }
-    }
-    return null;
+    // Hỏi thẳng Chart.js: Chart.getChart(canvas) trả instance đang vẽ trên canvas.
+    // Không đi qua cây component của __OWL_DEVTOOLS__ — cấu trúc nội bộ đó đổi
+    // giữa OWL 2 (Odoo 17–19) và OWL 3 (Odoo 20), tour sẽ hỏng khi nâng cấp.
+    const widget = [...document.querySelectorAll(".o_dashboard_widget")].find(
+        (el) => el.querySelector("h3")?.textContent.trim() === title
+    );
+    const canvas = widget?.querySelector("canvas");
+    const chart = canvas && window.Chart?.getChart(canvas);
+    return chart ? chart.data.datasets[0].data : null;
 }
 
 registry.category("web_tour.tours").add("dynamic_dashboard_builder_cumulative_chart_tour", {
