@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder - CRM',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
+    'live_test_url': 'https://odoo19.innovasol.tech',
     'category': 'Sales/CRM',
     'summary': 'Ready-made CRM dashboard: pipeline by stage, expected revenue, top opportunities',
     'author': 'RobertHoang',
