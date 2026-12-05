@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder - Sales',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.2.1',
+    'live_test_url': 'https://odoo18.innovasol.tech',
     'category': 'Sales/Sales',
     'summary': 'Ready-made Sales dashboard: revenue, average order, sales by month, team, salesperson and customer',
     'author': 'RobertHoang',

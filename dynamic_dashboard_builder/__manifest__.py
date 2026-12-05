@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.2.1',
+    'live_test_url': 'https://odoo18.innovasol.tech',
     'category': 'Productivity',
     'summary': 'No-code drag & drop dashboards on any model: KPIs, charts, tables, top lists, alerts and drill-down',
     'author': 'RobertHoang',
