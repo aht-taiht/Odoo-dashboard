@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder - Project',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.2.1',
+    'live_test_url': 'https://odoo20.innovasol.tech',
     'category': 'Services/Project',
     'summary': 'Ready-made Project dashboard: tasks by stage, project and assignee',
     'author': 'RobertHoang',

@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder - Point of Sale',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.2.1',
+    'live_test_url': 'https://odoo20.innovasol.tech',
     'category': 'Sales/Point of Sale',
     'summary': 'Ready-made POS dashboard: daily revenue, biggest orders, sales by session',
     'author': 'RobertHoang',

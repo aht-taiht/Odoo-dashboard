@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder - Employees',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.2.1',
+    'live_test_url': 'https://odoo20.innovasol.tech',
     'category': 'Human Resources/Employees',
     'summary': 'Ready-made HR dashboard: headcount by department and job position',
     'author': 'RobertHoang',

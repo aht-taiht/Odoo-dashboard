@@ -1,6 +1,7 @@
 {
     'name': 'Dynamic Dashboard Builder - Inventory',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.2.1',
+    'live_test_url': 'https://odoo20.innovasol.tech',
     'category': 'Inventory/Inventory',
     'summary': 'Ready-made Inventory dashboard: stock by product and location, open transfers, low-stock alerts',
     'author': 'RobertHoang',
