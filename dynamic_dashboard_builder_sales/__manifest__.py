@@ -8,7 +8,7 @@
     'maintainer': 'RobertHoang',
     'website': 'https://innovasol.tech',
     'support': 'support@innovasol.tech',
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     # sale_management, KHÔNG phải sale: `sale` tạo menu gốc Sales ở trạng thái
     # tắt, chỉ app Sales (sale_management) mới bật nó. Phụ thuộc `sale` thì module
     # này tự cài cả trên DB không có app Sales (vd chỉ eCommerce) và treo mục
