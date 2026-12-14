@@ -8,7 +8,7 @@
     'maintainer': 'RobertHoang',
     'website': 'https://innovasol.tech',
     'support': 'support@innovasol.tech',
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     'depends': ['dynamic_dashboard_builder', 'stock'],
     'data': [
         'data/dashboard_data.xml',
